@@ -1,3 +1,5 @@
+#define SO_ARRAY_VECTOR_PRIMARY_EXTERN
+#define FT_POOL_ROOT_NONPOLYMORPHIC
 #define SO_GENERAL_WORK_BOUNDED_CLEAR
 #define FT_SOUND_GENERATOR_DTOR_NOINLINE
 #define SO_ARRAY_SPLIT_VECTOR_CTOR
@@ -446,7 +448,7 @@ void ftRobot::notifyEventChangeSituation(SituationKind kind, SituationKind prevK
     Fighter::notifyEventChangeSituation(kind, prevKind, acc);
 }
 
-bool ftRobot::notifyEventAnimCmd(acAnimCmd* cmd, soModuleAccesser* acc, int index) {
+bool ftRobot::notifyEventAnimCmd(acAnimCmd* cmd, soModuleAccesser* acc, s32 index) {
     bool result;
     s8 group = cmd->getGroup();
     if (!isObserv(group)) {
@@ -551,6 +553,17 @@ bool ftRobotArticleActivator<wnRobotGyroHolder>::activate(wnRobotGyroHolder* wea
     return true;
 }
 
+// The founder's ids and the volley count are read after the selection (the native keeps them in saved registers).
+static inline void ftRobotActivateFinalBeam(wnRobotFinalBeam* weapon, soModuleAccesser* acc, Vec3f* position, float lr, s32 selection) {
+    const soModuleEnumeration* modules = acc->m_enumerationStart;
+    void* teamModule = modules->m_teamModule;
+    soResourceModule& resources = *modules->m_resourceModule;
+    s32 founderTaskId = acc->m_stageObject->getTaskId();
+    weapon->activate(founderTaskId, resources.getResourceIdAccesser()->getEtcResId(),
+                     reinterpret_cast<ftRobotTeamModuleAbiView*>(teamModule)->getTeam()->getTeam(), position, lr,
+                     soValueAccesser::getConstantInt(acc, 0x5DCB, 0), selection);
+}
+
 bool ftRobotArticleActivator<wnRobotFinalBeam>::activate(wnRobotFinalBeam* weapon, soModuleAccesser* acc) {
     float lr = acc->getPostureModule().getLr();
     Vec3f position(0.0f, 0.0f, 0.0f);
@@ -561,14 +574,7 @@ bool ftRobotArticleActivator<wnRobotFinalBeam>::activate(wnRobotFinalBeam* weapo
             acc->getControllerModule().setRumble(2, 0, false, 8);
         }
     }
-    const soModuleEnumeration* modules = acc->m_enumerationStart;
-    void* teamModule = modules->m_teamModule;
-    soResourceModule& resources = *modules->m_resourceModule;
-    s32 founderTaskId = acc->m_stageObject->m_taskId;
-    s32 count = soValueAccesser::getConstantInt(acc, 0x5DCB, 0);
-    s32 team = reinterpret_cast<ftRobotTeamModuleAbiView*>(teamModule)->getTeam()->getTeam();
-    u32 resourceId = resources.getResourceIdAccesser()->getEtcResId();
-    weapon->activate(founderTaskId, resourceId, team, &position, lr, count, selection);
+    ftRobotActivateFinalBeam(weapon, acc, &position, lr, selection);
     return true;
 }
 
@@ -639,12 +645,10 @@ extern "C" {
 void fn_120_C48C() {}
 } // extern "C"
 
-// TODO: clean up, give variables real names
-namespace jj_9E7C {
-extern "C" s32 g_soValueVariation;
+// ftManager::setParamPattern selects the shared parameter-table variation.
+extern int g_soValueVariation;
+#pragma dont_inline on
+int soValueAccesser::getValueVariation() { return g_soValueVariation; }
+#pragma dont_inline off
 
-extern "C" s32 getValueVariation__15soValueAccesserFv() {
-    return g_soValueVariation;
-}
-}
-
+ftKineticEnergyController::~ftKineticEnergyController() { }
