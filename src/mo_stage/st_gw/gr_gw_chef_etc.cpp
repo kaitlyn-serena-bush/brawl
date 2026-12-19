@@ -1,4 +1,6 @@
 #define MT_VEC3F_MUL_INLINE
+#define MT_VEC3F_ADD_OPERAND_ORDER_REGS // BYTES: the flight of the chef colours its sum in operand order
+#define MT_VEC3F_SUB_FRESH_REGS // BYTES: ... and of its difference
 #define MT_VEC3F_SCALE_FRESH_REGS
 #define MT_VEC3F_IMPLICIT_ASSIGN // BYTES: this unit copies Vec3f as an aggregate (word moves), see mt_vector.h
 #define YK_STAGE_INLINE // inline members of the shared SO headers that the stage RELs emit themselves
@@ -299,6 +301,18 @@ void grGWChefEtc::updateActive(float deltaFrame) {
     }
 }
 
+// The length of the flight line; the squares are summed z + (x + y), unlike gwLength (gr_gw_item.h).
+static inline float gwChefFlightLength(const Vec3f& v) {
+    float lengthSq = v.m_z * v.m_z + (v.m_x * v.m_x + v.m_y * v.m_y);
+    float length;
+    if ((float)__fabs(lengthSq) <= 1.17549435e-38f) {
+        length = 0.0f;
+    } else {
+        length = lengthSq * rsqrtf(lengthSq);
+    }
+    return length;
+}
+
 // The chef moves to another place now and then; after the player hit him enough he flies away (state 8) along a line.
 void grGWChefEtc::updateChef(float deltaFrame) {
     float* data = static_cast<float*>(getStageData());
@@ -320,15 +334,15 @@ void grGWChefEtc::updateChef(float deltaFrame) {
             break;
         case 7:
             if (m_timerChef == 0.0f) {
-                u32 pos = m_posChef;
-                setNodeVisibility(false, 0, m_nodeChef[pos][1], true, false);
-                setNodeVisibility(true, 0, m_nodeChef[pos][2], true, false);
+                u32 node = m_posChef * 3;
+                setNodeVisibility(false, 0, getNodeChef(node + 1), true, false);
+                setNodeVisibility(true, 0, getNodeChef(node + 2), true, false);
                 m_timerChef = data[28];
                 m_stateChef = 6;
             }
             break;
         case 8: {
-            m_rot.m_z = m_rot.m_z + 25.0f;
+            m_rot.m_z += 25.0f;
             if (m_rot.m_z > 360.0f) {
                 m_rot.m_z = m_rot.m_z - 360.0f;
             }
@@ -343,14 +357,19 @@ void grGWChefEtc::updateChef(float deltaFrame) {
                 setNodeVisibility(false, 0, m_nodeFly, true, false);
                 *m_sceneWork = 4;
             }
-            Vec3f dir = m_posEnd - m_posStart;
-            float len = gwLength(dir);
+            Vec3f dir;
+            Vec3f diff = m_posEnd - m_posStart;
+            dir.m_x = diff.m_x;
+            dir.m_y = diff.m_y;
+            dir.m_z = diff.m_z;
+            float len = gwChefFlightLength(dir);
             dir.normalize();
-            float dist = len * t;
+            dir.scale(len * t);
+            Vec3f pos = m_posStart + dir;
             m_flying = 1;
-            m_posNow.m_x = m_posStart.m_x + dir.m_x * dist;
-            m_posNow.m_y = m_posStart.m_y + dir.m_y * dist;
-            m_posNow.m_z = m_posStart.m_z + dir.m_z * dist;
+            m_posNow.m_x = pos.m_x;
+            m_posNow.m_y = pos.m_y;
+            m_posNow.m_z = pos.m_z;
             break;
         }
         }
@@ -574,7 +593,7 @@ void grGWChefEtc::setAttackChef(u32 index) {
     offset.m_z = 0.0f;
     // MATCH-ONLY: a [pos][2] subscript folds the +2 into the load displacement; a flat index keeps it in the index
     u32 nodeIndex = m_posChef * 3 + 2;
-    setAttackGimmickDetails(&attack, 10.0f, 1.0f, 1.0f, 1.0f, 0, &offset, 90, 70, 100, 70, (&m_nodeChef[0][0])[nodeIndex],
+    setAttackGimmickDetails(&attack, 10.0f, 1.0f, 1.0f, 1.0f, 0, &offset, 90, 70, 100, 70, getNodeChef(nodeIndex),
                             0x3FF, 7, false, 15, soCollisionAttackData::Attribute_Normal, soCollisionAttackData::Sound_Level_Small,
                             soCollisionAttackData::Sound_Attribute_None, false, false, false, true, false, false, 0, 60, false,
                             false, false, soCollisionAttackData::Lr_Check_Pos, false, false, false, false, false,
@@ -599,11 +618,10 @@ void grGWChefEtc::setAttackMeal(u32 index) {
 
 // The chef goes to a place next to the one he is at (the places are in a row); the pan and the hit are moved with him.
 void grGWChefEtc::selectPosChef() {
-    // MATCH-ONLY: the original indexes the nodes as one flat list (like m_nodeMeal); [pos][i] folds to mulli
     u32 node = m_posChef * 3;
-    setNodeVisibility(false, 0, m_nodeChef[0][node + 0], true, false);
-    setNodeVisibility(false, 0, m_nodeChef[0][node + 1], true, false);
-    setNodeVisibility(false, 0, m_nodeChef[0][node + 2], true, false);
+    setNodeVisibility(false, 0, getNodeChef(node + 0), true, false);
+    setNodeVisibility(false, 0, getNodeChef(node + 1), true, false);
+    setNodeVisibility(false, 0, getNodeChef(node + 2), true, false);
     disableHit(m_posChef, 0);
     float r = randf();
     switch (m_posChef) {
@@ -641,8 +659,8 @@ void grGWChefEtc::selectPosChef() {
         break;
     }
     node = m_posChef * 3;
-    setNodeVisibility(true, 0, m_nodeChef[0][node + 0], true, false);
-    setNodeVisibility(true, 0, m_nodeChef[0][node + 1], true, false);
+    setNodeVisibility(true, 0, getNodeChef(node + 0), true, false);
+    setNodeVisibility(true, 0, getNodeChef(node + 1), true, false);
     if (m_played == 1) {
         enableHit(m_posChef, 0);
     }
@@ -685,24 +703,26 @@ void grGWChefEtc::onDamage(int index, soDamage* damage, soDamageAttackerInfo* at
         disableHit(m_posChef, 0);
         if (damage->unk7c == -1.0f) {
             Vec3f* limit = m_posLimitWork;
-            float r = randf();
-            m_posEnd.m_x = limit[0].m_x;
+            float y = limit[0].m_y - limit[1].m_y * randf();
+            float x = limit[0].m_x;
+            m_posEnd.m_x = x;
+            m_posEnd.m_y = y;
             m_posEnd.m_z = 0.0f;
-            m_posEnd.m_y = limit[0].m_y - limit[1].m_y * r;
         } else {
             Vec3f* limit = m_posLimitWork;
-            float r = randf();
-            m_posEnd.m_x = limit[1].m_x;
+            float y = limit[0].m_y - limit[1].m_y * randf();
+            float x = limit[1].m_x;
+            m_posEnd.m_x = x;
+            m_posEnd.m_y = y;
             m_posEnd.m_z = 0.0f;
-            m_posEnd.m_y = limit[0].m_y - limit[1].m_y * r;
         }
-        m_nodeFly = m_nodeChef[m_posChef][0];
+        m_nodeFly = getNodeChef(m_posChef * 3);
         getNodePosition(&m_posNow, 0, m_nodeFly);
         m_posStart.m_x = m_posNow.m_x;
         m_posStart.m_y = m_posNow.m_y;
         m_posStart.m_z = m_posNow.m_z;
-        setNodeVisibility(false, 0, m_nodeChef[m_posChef][1], true, false);
-        setNodeVisibility(false, 0, m_nodeChef[m_posChef][2], true, false);
+        setNodeVisibility(false, 0, getNodeChef(m_posChef * 3 + 1), true, false);
+        setNodeVisibility(false, 0, getNodeChef(m_posChef * 3 + 2), true, false);
     }
 }
 
