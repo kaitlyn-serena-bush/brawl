@@ -289,15 +289,16 @@ void stDxGreens::updateBlockDrop(float deltaFrame) {
         }
         if (m_dropTimer == 0.0f) {
             float* data = static_cast<float*>(m_stageData);
+            stDxGreensBlockData* block;
             if (data != NULL) {
                 u8 level = getBlockLevel();
-                float range = (&data[2])[level] * data[1];
+                float levelRange = (&data[2])[level];
+                float range = data[1] * levelRange;
                 float rnd = randf();
                 m_dropTimer = data[0] + rnd * range;
                 u8 column = (u8)(randf() * 6.0f);
-                nw4r::ut::LinkList<SListNode, 0>* list = &m_list[column];
-                if (list->GetSize() != 5) {
-                    SListNode* last = getListEnd(list);
+                if (m_list[column].GetSize() != 5) {
+                    SListNode* last = getListEnd(&m_list[column]);
                     if (last != NULL) {
                         if (m_posBlock[column][4].m_y == m_block[column][last->m_index].m_posTgt.m_y) {
                             return;
@@ -311,7 +312,7 @@ void stDxGreens::updateBlockDrop(float deltaFrame) {
                         }
                     }
                     if (slot != 5) {
-                        stDxGreensBlockData* block = &blocks[slot];
+                        block = &blocks[slot];
                         u8 row;
                         if (last != NULL) {
                             row = blocks[last->m_index].m_index + 1;
@@ -327,7 +328,7 @@ void stDxGreens::updateBlockDrop(float deltaFrame) {
                         } else {
                             block->m_hard = 0;
                         }
-                        addList(slot, list);
+                        addList(slot, &m_list[column]);
                     }
                 }
             }
@@ -398,7 +399,7 @@ void stDxGreens::updateJoint(float deltaFrame) {
                             flags0 |= 0x4000;
                         }
                         break;
-                    case 1:
+                    case 2:
                         if (m_block[column][row].m_index <= 1) {
                             flags1 |= 0x2000;
                         }
