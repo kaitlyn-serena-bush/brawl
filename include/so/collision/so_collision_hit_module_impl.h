@@ -180,27 +180,12 @@ public:
     soCollisionHitModuleBuildConfig(soModuleAccesser* moduleAccesser,
                                     int taskId,
                                     gfTask::Category taskCategory,
-                                    soEventObserverRegistrationDesc* registrationDesc)
-#ifdef SO_HIT_BUILD_CONFIG_CTOR_LATE
-                                    ; // defined after the class (SO_HIT_BUILD_CONFIG_CTOR_LATE)
-#else
-                                    :
+                                    soEventObserverRegistrationDesc* registrationDesc) :
                                     m_hitPartArrayVector(TNumParts, soCollisionHitPart(TSelfCategory, TOpponentCategoryMask), 0),
                                     m_collisionGroupArrayVector(TNumGroups, 0),
                                     m_hitGroupArrayVector(TNumGroups, 0),
                                     m_hitModule(moduleAccesser, taskId, taskCategory, &m_hitPartArrayVector, &m_collisionGroupArrayVector, &m_hitGroupArrayVector, registrationDesc, TBool1) {};
-#endif
 };
-
-#ifdef SO_HIT_BUILD_CONFIG_CTOR_LATE
-template <soCollision::Category TSelfCategory, u32 TNumParts, u32 TNumGroups, class TCollisionHitModule, u32 TOpponentCategoryMask, bool TBool1>
-soCollisionHitModuleBuildConfig<TSelfCategory, TNumParts, TNumGroups, TCollisionHitModule, TOpponentCategoryMask, TBool1>::soCollisionHitModuleBuildConfig(
-    soModuleAccesser* moduleAccesser, int taskId, gfTask::Category taskCategory, soEventObserverRegistrationDesc* registrationDesc) :
-    m_hitPartArrayVector(TNumParts, soCollisionHitPart(TSelfCategory, TOpponentCategoryMask), 0),
-    m_collisionGroupArrayVector(TNumGroups, 0),
-    m_hitGroupArrayVector(TNumGroups, 0),
-    m_hitModule(moduleAccesser, taskId, taskCategory, &m_hitPartArrayVector, &m_collisionGroupArrayVector, &m_hitGroupArrayVector, registrationDesc, TBool1) { }
-#endif
 
 template <class TCollisionHitBuildConfig>
 class soCollisionHitModuleBuilder {

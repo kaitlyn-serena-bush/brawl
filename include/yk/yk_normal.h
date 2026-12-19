@@ -43,22 +43,14 @@ class ykDamageModuleBuilder {
     // MATCH-ONLY: the extra level makes the inlined destructor test the array's address once more, as the original does
     struct DamageArray {
         soArrayVector<soDamage, N> m_vector;
-#ifdef YK_DAMAGE_ARRAY_CTOR_LATE
-        DamageArray(s32 a, s32 b);
-#else
         DamageArray(s32 a, s32 b) : m_vector(a, b) { }
-#endif
     };
     DamageArray m_damageArray;
     ykDamageModuleImpl m_damageModule;
 
 public:
-#ifdef YK_DAMAGE_BUILDER_CTOR_LATE
-    ykDamageModuleBuilder(soModuleAccesser* moduleAccesser, void* unk, soEventObserverRegistrationDesc* registrationDesc);
-#else
     ykDamageModuleBuilder(soModuleAccesser* moduleAccesser, void* unk, soEventObserverRegistrationDesc* registrationDesc)
         : m_damageArray(N, 0), m_damageModule(moduleAccesser, &m_damageArray.m_vector, unk, getNullTransactor(), registrationDesc) { }
-#endif
     ykDamageModuleImpl* getModule() { return &m_damageModule; }
 
 private:
@@ -67,16 +59,6 @@ private:
         return &sNull;
     }
 };
-
-#ifdef YK_DAMAGE_ARRAY_CTOR_LATE
-template <u32 N>
-ykDamageModuleBuilder<N>::DamageArray::DamageArray(s32 a, s32 b) : m_vector(a, b) { }
-#endif
-#ifdef YK_DAMAGE_BUILDER_CTOR_LATE
-template <u32 N>
-ykDamageModuleBuilder<N>::ykDamageModuleBuilder(soModuleAccesser* moduleAccesser, void* unk, soEventObserverRegistrationDesc* registrationDesc)
-    : m_damageArray(N, 0), m_damageModule(moduleAccesser, &m_damageArray.m_vector, unk, getNullTransactor(), registrationDesc) { }
-#endif
 
 template <soCollision::Category Cat, u32 P, u32 G, class M, u32 Mask, bool b1>
 class ykNormal<soCollisionAttackModuleBuildConfigNull, soCollisionHitModuleBuildConfig<Cat, P, G, M, Mask, b1> > : public Yakumono {
