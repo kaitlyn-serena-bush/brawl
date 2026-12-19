@@ -254,13 +254,7 @@ void grGreenhillCheck::updateActive(float deltaFrame) {
         } else {
             switch (unk15C[0]) {
             case 3:
-                // MATCH-ONLY: the team number of the attacker lives in the collision log of the damage (a signed byte at 0x30).
-struct CheckDamageView {
-    u8 unk00[0x30];
-    s8 m_teamNo;
-};
-
-// A fighter hit the ball: roll.
+                // A fighter hit the ball: roll.
                 setMotion(3, true, true, &m_motionEndFrame);
                 unk17C = 0.0f;
                 disableHit(0, 0);
@@ -514,22 +508,16 @@ void grGreenhillCheck::setMotion(u32 animId, bool shouldLoop, bool force, float*
     }
 }
 
-// MATCH-ONLY: the team number of the attacker lives in the collision log of the damage (a signed byte at 0x30).
-struct CheckDamageView {
-    u8 unk00[0x30];
-    s8 m_teamNo;
-};
-
 // A fighter hit the ball: remember the attacker's team and let the ball react (state work 3).
 void grGreenhillCheck::onDamage(int index, soDamage* damage, soDamageAttackerInfo* attackerInfo) {
     m_yakumono->getDamage();
     unk15C[0] = 3;
     m_sndGenerator.playSE(static_cast<SndID>(0x1d16), 0, 0, -1);
     m_sndGenerator.setPos(&unk164[m_order[0]]);
-    int team = reinterpret_cast<CheckDamageView*>(damage)->m_teamNo;
-    m_hitTeam = team;
+    u8 team = damage->unk30;
+    m_hitTeam = static_cast<s8>(team);
     if (m_yakumono != NULL) {
-        m_yakumono->setTeam(team);
+        m_yakumono->setTeam(static_cast<s8>(team));
     }
 }
 

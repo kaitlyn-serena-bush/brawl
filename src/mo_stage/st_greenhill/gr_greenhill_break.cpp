@@ -339,7 +339,6 @@ void grGreenhillBreak::setHit() {
     unk190[3] = new (Heaps::StageInstance) ykDataGroup;
     unk190[4] = new (Heaps::StageInstance) ykData;
 
-    {
     Vec3f nodePos;
     getNodePosition(&nodePos, 0, unk184);
     BREAK_HIT[0].m_startOffsetPos.m_x = -10.0f;
@@ -395,7 +394,6 @@ void grGreenhillBreak::setHit() {
     BREAK_COPY(0)
     BREAK_COPY(1)
     BREAK_COPY(2)
-    }
 
     BREAK_HIT_SET->m_elements = BREAK_HIT_SIMPLE;
     BREAK_HIT_SET->m_size = 3;
@@ -407,14 +405,14 @@ void grGreenhillBreak::setHit() {
     ykInitInfo info = { 0, 0, 0x10, 0, 0 };
     info.m_ground = this;
     info.m_node = ykDynamicCastScnMdl(m_sceneModels[0]);
-    Vec3f pos = getPos();
-    info.m_pos = &pos;
+    info.m_pos = &nodePos;
     info.m_work = BREAK_DATA;
     typedef ykNormal<soCollisionAttackModuleBuildConfig<soCollision::Category_Gimmick, 3, 0, soCollisionAttackModuleImpl, 1, false, true>,
                      soCollisionHitModuleBuildConfig<soCollision::Category_Wall, 3, 1, soCollisionHitModuleImpl, 0x3FF, true> >
         Config;
     Config* yakumono = new (Heaps::StageInstance) Config(&info);
     setYakumono(yakumono);
+    yakumono->setReactionFrame(0);
 }
 
 // Arms the three hit pieces once.
