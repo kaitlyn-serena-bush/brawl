@@ -439,7 +439,7 @@ void grGWOilGuestAngerW::updateActive(float deltaFrame) {
             } else {
                 if (m_dataGuest->unk60 == 1) {
                     m_timer = data[27];
-                    m_timerTurn = 120.0f;
+                    m_timerTurn = 30.0f;
                     m_state = 5;
                 } else {
                     if (getMotionFrame(0) > m_frameLast && m_motion == 0) {
@@ -448,15 +448,6 @@ void grGWOilGuestAngerW::updateActive(float deltaFrame) {
                         m_frameLast = getMotionFrame(0);
                     }
                 }
-            }
-            break;
-        case 4:
-            if (getMotionFrame(0) >= m_frameCount) {
-                if (m_dangerZone != -1) {
-                    g_aiMgr->delDangerZone(m_dangerZone);
-                    m_dangerZone = -1;
-                }
-                m_state = 0;
             }
             break;
         case 5:
@@ -484,7 +475,7 @@ void grGWOilGuestAngerW::updateActive(float deltaFrame) {
                 } else {
                     if (m_timerTurn == 0.0f) {
                         m_dataGuest->unk61 += 4;
-                        if (m_dataGuest->unk61 > 7) {
+                        if (m_dataGuest->unk61 >= 8) {
                             m_dataGuest->unk61 -= 8;
                         }
                         if (m_dataGuest->unk61 < 4) {
@@ -495,17 +486,30 @@ void grGWOilGuestAngerW::updateActive(float deltaFrame) {
                             setVisibility(1);
                             setAttack();
                         }
-                        m_timerTurn = 120.0f;
+                        m_timerTurn = 30.0f;
                     }
-                    Vec3f* pos = &m_dataGuest->unk0[m_dataGuest->unk61];
-                    Vec2f min;
-                    Vec2f max;
-                    min.m_x = pos->m_x - 20.0f;
-                    max.m_y = pos->m_y - 30.0f;
-                    max.m_x = pos->m_x + 20.0f;
-                    min.m_y = pos->m_y + 30.0f;
-                    m_dangerZone = g_aiMgr->setDangerZone(&min, &max, m_dangerZone, false, false);
+                    Vec3f pos;
+                    Vec2f zone[2]; // the corners
+                    pos = m_dataGuest->unk0[m_dataGuest->unk61];
+                    float minY = 30.0f + pos.m_y;
+                    float minX = pos.m_x - 20.0f;
+                    float maxY = pos.m_y - 30.0f;
+                    float maxX = 20.0f + pos.m_x;
+                    zone[0].m_x = minX;
+                    zone[0].m_y = minY;
+                    zone[1].m_x = maxX;
+                    zone[1].m_y = maxY;
+                    m_dangerZone = g_aiMgr->setDangerZone(&zone[0], &zone[1], m_dangerZone, false, false);
                 }
+            }
+            break;
+        case 4:
+            if (getMotionFrame(0) >= m_frameCount) {
+                if (m_dangerZone != -1) {
+                    g_aiMgr->delDangerZone(m_dangerZone);
+                    m_dangerZone = -1;
+                }
+                m_state = 0;
             }
             break;
         }
