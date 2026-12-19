@@ -44,6 +44,7 @@ void ftRobotTransactor::init(soModuleAccesser* moduleAccesser) {
     }
 }
 
+
 void ftRobotTransactor::initTransact(soModuleAccesser* moduleAccesser) {
     moduleAccesser->getWorkManageModule().setFloat(moduleAccesser->getConstantFloatKirby(0xfa4), 0x11000013);
     int lampKind = getLampEffectKind(moduleAccesser->getWorkManageModule().getFloat(0x11000013), moduleAccesser);
@@ -160,6 +161,12 @@ bool ftRobotTransactor::activeArticle(soArticle* article, soModuleAccesser* modu
     return result;
 }
 
+// The work int is read through a helper with a local (it is coloured as a temporary).
+static inline s32 rbWorkInt(soWorkManageModule* work, int id) {
+    s32 value = work->getInt(id);
+    return value;
+}
+
 bool ftRobotTransactor::activeArticle1(wnRobotBeam* weapon, soModuleAccesser* acc, u32 resourceId) {
     g_ftKirbyCopyAbilityIdConverter.convCorrectToOrigId(0, acc->getStatusModule().getStatusKind(), acc, true);
     float lr = acc->getPostureModule().getLr();
@@ -187,10 +194,10 @@ bool ftRobotTransactor::activeArticle1(wnRobotBeam* weapon, soModuleAccesser* ac
     if (acc->getWorkManageModule().getFloat(0x11000013) >= acc->getConstantFloatKirby(0xfa6)) {
         fullCharge = true;
     }
-    work = &acc->getWorkManageModule();
     teamModule = &acc->getTeamModule();
-    founderTaskId = acc->getStageObject().m_taskId;
-    variant = work->getInt(0x10000044);
+    founderTaskId = acc->getStageObject().getTaskId();
+    work = &acc->getWorkManageModule();
+    variant = rbWorkInt(work, 0x10000044);
     float angle = work->getFloat(0x21000004);
     s32 team = teamModule->getTeam()->getNo();
     weapon->activate(lr, angle, founderTaskId, resourceId, team, &muzzle, fullCharge, variant);

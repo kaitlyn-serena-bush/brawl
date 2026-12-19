@@ -21,6 +21,7 @@ struct wnGameWatchSausageParam {
     s32 unk4;
     s32 unk8;
     const wnGameWatchSausageSpeed* m_speeds; // +0xC
+    u32 m_speedNum;                          // +0x10, entries of m_speeds
 };
 
 #ifdef WN_WEAPON_BUILDER
