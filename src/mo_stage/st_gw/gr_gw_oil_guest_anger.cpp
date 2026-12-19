@@ -525,25 +525,18 @@ void grGWOilGuestAngerW::updateCallBack(float deltaFrame) {
                 scnMdl->m_nodeIndex = calcWorldCallBack->m_nodeCallbackDatas[0].m_nodeIndex;
             }
             u32 index = m_dataGuest->unk61;
-            if (index > 3) {
+            if (index >= 4) {
                 index -= 4;
             }
-            grNodeCallbackData* data = calcWorldCallBack->m_nodeCallbackDatas;
-            Vec3f* pos = &m_dataGuest->unk0[index];
-            data->m_pos.m_x = pos->m_x;
-            float y = pos->m_y;
-            data->m_pos.m_y = y;
-            data->m_pos.m_z = pos->m_z;
-            Vec3f scale = m_scale * 0.9f;
-            data = calcWorldCallBack->m_nodeCallbackDatas;
-            data->m_scale.m_x = scale.m_x;
-            data->m_scale.m_y = scale.m_y;
-            data->m_scale.m_z = scale.m_z;
-            float posY = m_pos.m_y;
-            data = &calcWorldCallBack->m_nodeCallbackDatas[1];
-            data->m_pos.m_x = 0.0f;
-            data->m_pos.m_y = posY - y;
-            data->m_pos.m_z = m_pos.m_z;
+            Vec3f pos;
+            pos = m_dataGuest->unk0[index];
+            calcWorldCallBack->m_nodeCallbackDatas[0].m_pos = pos;
+            calcWorldCallBack->m_nodeCallbackDatas[0].m_scale = m_scale * 0.9f;
+            Vec3f offset;
+            offset = m_pos;
+            offset.m_x = 0.0f;
+            offset.m_y -= pos.m_y;
+            calcWorldCallBack->m_nodeCallbackDatas[1].m_pos = offset;
         }
     }
 }
