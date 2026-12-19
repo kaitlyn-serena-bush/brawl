@@ -381,10 +381,14 @@ inline void grGWChefEtc::setDangerZoneMeal(u8 i) {
     Vec2f zone[2]; // the corners
     Vec3f pos;
     getNodePosition(&pos, 0, m_nodeMeal[i * 5 + m_meal[i].m_stage]);
-    zone[0].m_y = 20.0f + pos.m_y;
-    zone[0].m_x = pos.m_x - 20.0f;
-    zone[1].m_y = pos.m_y - 20.0f;
-    zone[1].m_x = 20.0f + pos.m_x;
+    float minY = 20.0f + pos.m_y;
+    float minX = pos.m_x - 20.0f;
+    float maxY = pos.m_y - 20.0f;
+    float maxX = 20.0f + pos.m_x;
+    zone[0].m_x = minX;
+    zone[0].m_y = minY;
+    zone[1].m_x = maxX;
+    zone[1].m_y = maxY;
     m_dangerZone[i] = g_aiMgr->setDangerZone(&zone[0], &zone[1], m_dangerZone[i], false, false);
 }
 
@@ -461,10 +465,10 @@ void grGWChefEtc::updateMeal(float deltaFrame) {
                 }
                 break;
             case 5:
-                if (m_meal[i].m_timer <= 2.0f) {
-                    setNodeVisibility(false, 0, m_nodeMeal[i * 5 + m_meal[i].m_stage], true, false);
+                if (m_meal[i].m_timer > 2.0f) {
+                    setNodeVisibility(true, 0, m_nodeMeal[m_meal[i].m_stage + i * 5], true, false);
                 } else {
-                    setNodeVisibility(true, 0, m_nodeMeal[i * 5 + m_meal[i].m_stage], true, false);
+                    setNodeVisibility(false, 0, m_nodeMeal[m_meal[i].m_stage + i * 5], true, false);
                 }
                 if (m_dangerZone[i] != -1) {
                     g_aiMgr->delDangerZone(m_dangerZone[i]);
