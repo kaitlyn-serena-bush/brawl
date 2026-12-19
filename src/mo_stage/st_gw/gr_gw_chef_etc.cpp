@@ -301,18 +301,6 @@ void grGWChefEtc::updateActive(float deltaFrame) {
     }
 }
 
-// The length of the flight line; the squares are summed z + (x + y), unlike gwLength (gr_gw_item.h).
-static inline float gwChefFlightLength(const Vec3f& v) {
-    float lengthSq = v.m_z * v.m_z + (v.m_x * v.m_x + v.m_y * v.m_y);
-    float length;
-    if ((float)__fabs(lengthSq) <= 1.17549435e-38f) {
-        length = 0.0f;
-    } else {
-        length = lengthSq * rsqrtf(lengthSq);
-    }
-    return length;
-}
-
 // The chef moves to another place now and then; after the player hit him enough he flies away (state 8) along a line.
 void grGWChefEtc::updateChef(float deltaFrame) {
     float* data = static_cast<float*>(getStageData());
@@ -362,7 +350,7 @@ void grGWChefEtc::updateChef(float deltaFrame) {
             dir.m_x = diff.m_x;
             dir.m_y = diff.m_y;
             dir.m_z = diff.m_z;
-            float len = gwChefFlightLength(dir);
+            float len = gwLength(dir);
             dir.normalize();
             dir.scale(len * t);
             Vec3f pos = m_posStart + dir;

@@ -50,7 +50,7 @@ struct grGWMarker {
 // HYPOTHESIS: the original uses its own inline length helper (float FLT_MIN compare and inline fabs) instead of
 // Vec3f::length from the shared header (the same helper as in the glide statuses).
 static inline float gwLength(const Vec3f& v) {
-    float lengthSq = v.m_z * v.m_z + v.m_x * v.m_x + v.m_y * v.m_y;
+    float lengthSq = v.m_z * v.m_z + (v.m_x * v.m_x + v.m_y * v.m_y);
     float length;
     if ((float)__fabs(lengthSq) <= 1.17549435e-38f) {
         length = 0.0f;
