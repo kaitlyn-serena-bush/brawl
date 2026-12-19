@@ -1095,6 +1095,8 @@ public:
 #if defined(WN_PIKACHU_THUNDER_ARRAY_CTOR) || defined(SO_ARRAY_VECTOR_PRIMARY_EXTERN)
     // MATCH-ONLY: the element constructor lives in sora_melee; this unit only calls it.
     soArrayVector(s32 size, const T& element, s32);
+#elif defined(SO_ARRAY_VECTOR_CTOR_SWEEP)
+    soArrayVector(s32 size, const T& element, s32); // defined after the class, see SO_ARRAY_VECTOR_CTOR_SWEEP
 #else
 #if defined(YK_STAGE_INLINE) || defined(WN_MARIO_FIREBALL_UNIT)
     soArrayVector(s32 size, const T& element, s32) : m_topIndex(0), m_lastIndex(0), m_size(0), m_isFull(false) {
@@ -1126,14 +1128,31 @@ public:
 #if defined(SO_ARRAY_SPLIT_VECTOR_CTOR) && !defined(SO_ARRAY_VECTOR_PRIMARY_EXTERN)
 // MATCH-ONLY: defined out of the class so that a capacity whose constructor lives in sora_melee can declare an
 // explicit specialization of just this constructor (see ft/builder/ft_dol_array_list.h).
+// SO_ARRAY_VECTOR_CTOR_SWEEP (opt-in, with SO_ARRAY_SPLIT_VECTOR_CTOR): the constructors are not inline, so MWCC
+// instantiates them in the template sweep and the vector vtables they store go to the end of .data (stage hit objects).
+#ifdef SO_ARRAY_VECTOR_CTOR_SWEEP
+#define SO_ARRAY_VECTOR_CTOR_INLINE
+#else
+#define SO_ARRAY_VECTOR_CTOR_INLINE inline
+#endif
 template <class T, s32 C>
-inline soArrayVector<T, C>::soArrayVector(s32 size) : m_topIndex(0), m_lastIndex(0), m_size(size), m_isFull(false) {
+SO_ARRAY_VECTOR_CTOR_INLINE soArrayVector<T, C>::soArrayVector(s32 size) : m_topIndex(0), m_lastIndex(0), m_size(size), m_isFull(false) {
     soArrayVectorCalculator::postInitialize(*this, size, C);
 }
 
 template <class T, s32 C>
-inline soArrayVector<T, C>::soArrayVector(s32 size, s32) : m_topIndex(0), m_lastIndex(0), m_size(size), m_isFull(false) {
+SO_ARRAY_VECTOR_CTOR_INLINE soArrayVector<T, C>::soArrayVector(s32 size, s32) : m_topIndex(0), m_lastIndex(0), m_size(size), m_isFull(false) {
     soArrayVectorCalculator::postInitialize(*this, size, C);
+}
+#endif
+
+#if defined(SO_ARRAY_VECTOR_CTOR_SWEEP) && !defined(WN_PIKACHU_THUNDER_ARRAY_CTOR) && !defined(SO_ARRAY_VECTOR_PRIMARY_EXTERN)
+template <class T, s32 C>
+soArrayVector<T, C>::soArrayVector(s32 size, const T& element, s32) : m_topIndex(0), m_lastIndex(0), m_size(0), m_isFull(false) {
+    size = soArrayVectorCalculator::resize(*this, size, this->isEmpty(), this->isFull(), this->capacity(), this->getTopIndex(), this->getLastIndex());
+    for (s32 i = 0; i < size; i++) {
+        this->push(element);
+    }
 }
 #endif
 

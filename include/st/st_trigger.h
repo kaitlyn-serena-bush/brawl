@@ -7,7 +7,14 @@
 #include <st/st_trigger_observe.h>
 #include <types.h>
 #include <ut/ut_list.h>
+#ifdef GR_YAKUMONO_FORWARD_YK // see gr/gr_yakumono.h
+#include <so/area/so_area_module_impl.h>
+#include <so/event/so_gimmick_event_presenter.h>
+class Yakumono;
+struct ykAreaData;
+#else
 #include <yk/yakumono.h>
+#endif
 
 class stTriggerCB;
 struct stEarthBeltData;

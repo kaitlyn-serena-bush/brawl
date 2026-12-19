@@ -5,7 +5,13 @@
 #include <mt/mt_vector.h>
 #include <so/collision/so_collision_hit_part.h>
 #include <types.h>
+#ifdef GR_YAKUMONO_FORWARD_YK // the unit includes the yk headers after its ground classes (RTTI / vtable order of the REL)
+class Yakumono;
+struct ykData;
+struct ykDataGroup;
+#else
 #include <yk/yakumono.h>
+#endif
 
 // Yoster Island (DX) grounds: Yakumono grounds with a state byte and a timer. The stage hands them the pointers to the
 // data they share through the virtual set...Work functions right after it creates them.

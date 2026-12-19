@@ -8,7 +8,11 @@
 #include <so/collision/so_collision_log.h>
 #include <so/damage/so_damage.h>
 #include <so/damage/so_damage_attacker_info.h>
+#ifdef GR_YAKUMONO_FORWARD_YK // the unit includes the yk headers after its ground classes (RTTI / vtable order of the REL)
+class Yakumono;
+#else
 #include <yk/yakumono.h>
+#endif
 
 class grYakumono : public grGimmick {
 

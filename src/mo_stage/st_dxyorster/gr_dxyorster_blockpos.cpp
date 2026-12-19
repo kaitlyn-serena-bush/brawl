@@ -1,3 +1,7 @@
+#define GR_YAKUMONO_FORWARD_YK // the original includes the yk headers after the ground classes, see gr_yakumono.h
+#define SO_ARRAY_SPLIT_VECTOR_CTOR
+#define SO_ARRAY_VECTOR_CTOR_SWEEP // the vector constructors are template-sweep functions here, see so_array.h
+#define SO_EFFECT_ARRAY_DTOR_EXTERN // the array base destructors are defined below (out of class: emitted in the template sweep)
 #define SO_ARRAY_FIXED_PURE_IS_NULL // BYTES: the native soArray/Contractible/Fixed vtables have a null isNull slot (no isNull copies)
 #define SO_ARRAY_VECTOR_NATIVE // BYTES: native declaration order of the array overriders (weak copy order of the hit-object arrays)
 #define SO_ARRAY_VECTOR_STAGE_ORDER // BYTES: ... in the order the stage RELs emit them, see so_array.h
@@ -23,10 +27,12 @@
 
 // Yakumono::getDamage (sora_melee, unnamed)
 
-// MATCH-ONLY: a position copied as three words
-struct dxyorsterWords3 {
-    u32 w0, w1, w2;
-};
+template <typename T>
+soArray<T>::~soArray() { }
+template <typename T>
+soArrayContractible<T>::~soArrayContractible() { }
+template <typename T>
+soArrayFixed<T>::~soArrayFixed() { }
 
 grDxYorsterBlockPos* grDxYorsterBlockPos::create(int mdlIndex, const char* tgtNodeName, const char* taskName) {
     grDxYorsterBlockPos* ground = new (Heaps::StageInstance) grDxYorsterBlockPos(taskName);
@@ -183,6 +189,6 @@ bool grDxYorsterBlockPos::setNode() {
 void grDxYorsterBlockPos::onDamage(int index, soDamage* damage, soDamageAttackerInfo* attackerInfo) {
     m_yakumono->getDamage();
     if (m_dmgWork != NULL) {
-        m_dmgWork[reinterpret_cast<u8*>(damage)[0x35]] = 1;
+        m_dmgWork[damage->unk35] = 1; // unk35 = m_collisionLog.m_damageIndex of the SDK soDamage
     }
 }
