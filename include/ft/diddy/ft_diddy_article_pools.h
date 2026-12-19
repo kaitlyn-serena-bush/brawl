@@ -19,6 +19,16 @@ struct wnDiddyExplosionData;
 #define WN_WEAPON_BUILDER
 #define WN_DIDDY_GUN_FIGHTER_TU
 #include <wn/wn_module_accesser_builder.h>
+// The popgun's teardown calls sora_melee's event unit teardown for these observer lists out of line (the same declarations
+// as ft/koopa/ft_koopa_event_units.h and ft_donkey_article_pools.h).
+#include <ft/koopa/ft_koopa_event_units.h>
+template <> class soEventUnitWithWorkArea<soModelEventObserver, 5> : public soEventUnitImpl<soModelEventObserver> {
+    soInstanceManagerFullPropertyVector<soModelEventObserver*, 5> m_observerList;
+public:
+    soEventUnitWithWorkArea(s16 managerId, s16 eventId) : soEventUnitImpl<soModelEventObserver>(managerId, eventId) { }
+    virtual ~soEventUnitWithWorkArea();
+    virtual u32 getObserverNum() const { return m_observerList.size(); }
+};
 #include <wn/diddy/wn_diddy_gun.h>
 
 // The barrel rocket (the class is in the REL, wn_diddy_barrel). Opaque shell for the same reason.

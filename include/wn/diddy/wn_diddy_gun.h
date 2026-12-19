@@ -62,6 +62,9 @@ public:
 #endif
 
 #ifdef WN_DIDDY_GUN_FIGHTER_TU
+#include <ft/builder/ft_dol_instances.h>
+// The three status-process slots are the sora_melee vector: the popgun teardown calls its destructor.
+FT_DOL_ARRAY_VECTOR(soStatusUniqProcess*, 3);
 // The popgun's three-status builder is followed by the empty null kinetic builder, so it ends without the tail word (what
 // WN_STATUS_NO_TAIL selects for a whole unit; wn/snake/wn_snake_status_builder.h). Specialized for this config so
 // ft_diddy.cpp keeps the tail word of the fighter's own status builder.
