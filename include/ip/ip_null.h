@@ -27,7 +27,7 @@ public:
         return trigger;
     }
 // (Some units' originals inherit Input's copy: their IpNull vtable points at Input::getContNo.)
-#if !defined(WN_ARTICLE_NATIVE_BUILDERS) && !defined(IP_NULL_INPUT_CONT_NO)
+#if !defined(WN_ARTICLE_NATIVE_BUILDERS) && !defined(IP_NULL_INPUT_CONT_NO) && !defined(IP_NULL_CONT_NO_LAST)
     virtual s32 getContNo() const { return -1; }
 #endif
     virtual void setRumble(u32, u32, s32, u8) { }
@@ -35,4 +35,8 @@ public:
     virtual void removeRumble() { }
     virtual void removeRumbleId(s32, s32) { }
     virtual void removeRumbleMask(u32) { }
+#ifdef IP_NULL_CONT_NO_LAST
+    // BYTES: declared last (an override, the vtable slot comes from Input): this unit emits it first of the IpNull copies
+    virtual s32 getContNo() const { return -1; }
+#endif
 };
