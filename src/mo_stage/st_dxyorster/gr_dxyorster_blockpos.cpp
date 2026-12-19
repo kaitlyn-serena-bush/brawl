@@ -21,6 +21,16 @@
 // TODO(link): updateYakumono is 99.45 percent, and the weak soArrayFixed isNull stubs and soArray destructors are
 // folded by the original linker (identical-code folding), so .text is 0x3C and .data 0x40 away from the original.
 #include <so/so_array.h>
+// The original completes the collision arrays in this order before the attack part's clTarget vector, and the hit part
+// vector base before the search module's group vector: the template sweep emits the instances last completed first.
+class soCollisionGroup;
+class soCollisionHitPart;
+class soCollisionHitGroup;
+static_assert(sizeof(soArray<soCollisionGroup>) == 0x4, "Class is wrong size!");
+static_assert(sizeof(soArray<soCollisionHitPart>) == 0x4, "Class is wrong size!");
+static_assert(sizeof(soArray<soCollisionHitGroup>) == 0x4, "Class is wrong size!");
+#include <so/collision/so_collision_attack_part.h>
+static_assert(sizeof(soArrayVectorAbstract<soCollisionHitPart>) == 0x8, "Class is wrong size!");
 #include <ip/ip_null.h>
 #include <gr/gr_calc_world_callback.h>
 #include <memory.h>
