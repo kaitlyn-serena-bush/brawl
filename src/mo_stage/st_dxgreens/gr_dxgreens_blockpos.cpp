@@ -26,13 +26,6 @@
 // Yakumono::deactivate, Yakumono::clearAttack and Yakumono::getDamage (sora_melee, unnamed)
 extern "C" void fn_27_263750(Yakumono* yakumono);
 
-// MATCH-ONLY: a flag of the Yakumono the gimmick switches on after creating it
-struct dxgreensYakumonoFlags {
-    u8 _pad[0xA4];
-    unsigned char m_flag : 1;
-    unsigned char m_rest : 7;
-};
-
 grDxGreensBlockPos* grDxGreensBlockPos::create(int mdlIndex, const char* tgtNodeName, const char* taskName) {
     grDxGreensBlockPos* ground = new (Heaps::StageInstance) grDxGreensBlockPos(taskName);
     if (ground != NULL) {
@@ -178,37 +171,51 @@ bool grDxGreensBlockPos::setNode() {
     if (!grGimmick::setNode()) {
         return false;
     }
-    m_node[0] = getNodeIndex(0, "BlockN3");
-    m_node[1] = getNodeIndex(0, "BlockN4");
-    m_node[2] = getNodeIndex(0, "BlockN9");
-    m_node[3] = getNodeIndex(0, "BlockN10");
-    m_node[4] = getNodeIndex(0, "BlockN15");
-    m_node[5] = getNodeIndex(0, "BlockN2");
-    m_node[6] = getNodeIndex(0, "BlockN5");
-    m_node[7] = getNodeIndex(0, "BlockN8");
-    m_node[8] = getNodeIndex(0, "BlockN11");
-    m_node[9] = getNodeIndex(0, "BlockN14");
-    m_node[10] = getNodeIndex(0, "BlockN1");
-    m_node[11] = getNodeIndex(0, "BlockN6");
-    m_node[12] = getNodeIndex(0, "BlockN7");
-    m_node[13] = getNodeIndex(0, "BlockN12");
-    m_node[14] = getNodeIndex(0, "BlockN13");
-    m_node[15] = getNodeIndex(0, "BlockN28");
-    m_node[16] = getNodeIndex(0, "BlockN27");
-    m_node[17] = getNodeIndex(0, "BlockN22");
-    m_node[18] = getNodeIndex(0, "BlockN21");
-    m_node[19] = getNodeIndex(0, "BlockN16");
-    m_node[20] = getNodeIndex(0, "BlockN29");
-    m_node[21] = getNodeIndex(0, "BlockN26");
-    m_node[22] = getNodeIndex(0, "BlockN23");
-    m_node[23] = getNodeIndex(0, "BlockN20");
-    m_node[24] = getNodeIndex(0, "BlockN17");
-    m_node[25] = getNodeIndex(0, "BlockN30");
-    m_node[26] = getNodeIndex(0, "BlockN25");
-    m_node[27] = getNodeIndex(0, "BlockN24");
-    m_node[28] = getNodeIndex(0, "BlockN19");
-    m_node[29] = getNodeIndex(0, "BlockN18");
+    m_node[0][0] = getNodeIndex(0, "BlockN3");
+    m_node[0][1] = getNodeIndex(0, "BlockN4");
+    m_node[0][2] = getNodeIndex(0, "BlockN9");
+    m_node[0][3] = getNodeIndex(0, "BlockN10");
+    m_node[0][4] = getNodeIndex(0, "BlockN15");
+    m_node[1][0] = getNodeIndex(0, "BlockN2");
+    m_node[1][1] = getNodeIndex(0, "BlockN5");
+    m_node[1][2] = getNodeIndex(0, "BlockN8");
+    m_node[1][3] = getNodeIndex(0, "BlockN11");
+    m_node[1][4] = getNodeIndex(0, "BlockN14");
+    m_node[2][0] = getNodeIndex(0, "BlockN1");
+    m_node[2][1] = getNodeIndex(0, "BlockN6");
+    m_node[2][2] = getNodeIndex(0, "BlockN7");
+    m_node[2][3] = getNodeIndex(0, "BlockN12");
+    m_node[2][4] = getNodeIndex(0, "BlockN13");
+    m_node[3][0] = getNodeIndex(0, "BlockN28");
+    m_node[3][1] = getNodeIndex(0, "BlockN27");
+    m_node[3][2] = getNodeIndex(0, "BlockN22");
+    m_node[3][3] = getNodeIndex(0, "BlockN21");
+    m_node[3][4] = getNodeIndex(0, "BlockN16");
+    m_node[4][0] = getNodeIndex(0, "BlockN29");
+    m_node[4][1] = getNodeIndex(0, "BlockN26");
+    m_node[4][2] = getNodeIndex(0, "BlockN23");
+    m_node[4][3] = getNodeIndex(0, "BlockN20");
+    m_node[4][4] = getNodeIndex(0, "BlockN17");
+    m_node[5][0] = getNodeIndex(0, "BlockN30");
+    m_node[5][1] = getNodeIndex(0, "BlockN25");
+    m_node[5][2] = getNodeIndex(0, "BlockN24");
+    m_node[5][3] = getNodeIndex(0, "BlockN19");
+    m_node[5][4] = getNodeIndex(0, "BlockN18");
     return true;
+}
+
+// gfTask::addChild (sora_melee; our gfTask header lacks it): hangs the child at the end of the parent's attached tasks.
+static inline void addChild(gfTask* parent, gfTask* child) {
+    child->m_connectedTask = parent;
+    if (parent->m_attachedTask == NULL) {
+        parent->m_attachedTask = child;
+        return;
+    }
+    gfTask* task = parent->m_attachedTask;
+    while (task->m_nextTask != NULL) {
+        task = task->m_nextTask;
+    }
+    task->m_nextTask = child;
 }
 
 // Builds the hit objects: the first one has a hit sphere on every block node (and the damage module that tells which one
@@ -222,28 +229,27 @@ void grDxGreensBlockPos::setHit() {
     m_dataGroups = new (Heaps::StageInstance) ykDataGroup[30];
     m_data = new (Heaps::StageInstance) ykData;
     Vec3f pos(0.0f, 0.0f, 0.0f);
+    u8 column;
+    u8 row;
     u8 index = 0;
-    for (u8 column = 0; column < 6; column++) {
-        for (u8 row = 0; row < 5; row++) {
+    for (column = 0; column < 6; column++) {
+        for (row = 0; row < 5; row++) {
             u8 idx = index;
             index++;
-            soCollisionHitData* hit = &m_hitData[idx];
-            hit->m_startOffsetPos.m_x = 0.0f;
-            hit->m_startOffsetPos.m_y = 3.75f;
-            hit->m_startOffsetPos.m_z = 0.0f;
-            hit->m_endOffsetPos.m_x = 0.0f;
-            hit->m_endOffsetPos.m_y = 3.75f;
-            hit->m_endOffsetPos.m_z = 0.0f;
-            hit->m_size = 6.0f;
-            hit->m_shapeType = soCollision::Shape_Capsule;
-            soCollisionHitData::Simple* simple = &m_hitSimple[idx];
-            *simple = *hit;
-            simple->m_height = soCollisionHitData::Height_Low;
-            simple->m_nodeIndex = m_node[column * 5 + row];
-            soSet<soCollisionHitData::Simple>* set = m_simpleSets + idx;
-            set->m_elements = simple;
-            set->m_size = 1;
-            m_dataGroups[idx].m_hitDataSimpleSet = set;
+            m_hitData[idx].m_startOffsetPos.m_x = 0.0f;
+            m_hitData[idx].m_startOffsetPos.m_y = 3.75f;
+            m_hitData[idx].m_startOffsetPos.m_z = 0.0f;
+            m_hitData[idx].m_endOffsetPos.m_x = 0.0f;
+            m_hitData[idx].m_endOffsetPos.m_y = 3.75f;
+            m_hitData[idx].m_endOffsetPos.m_z = 0.0f;
+            m_hitData[idx].m_size = 6.0f;
+            m_hitData[idx].m_shapeType = soCollision::Shape_Capsule;
+            m_hitSimple[idx] = m_hitData[idx];
+            m_hitSimple[idx].m_height = soCollisionHitData::Height_Low;
+            m_hitSimple[idx].m_nodeIndex = m_node[column][row];
+            m_simpleSets[idx].m_elements = &m_hitSimple[idx];
+            m_simpleSets[idx].m_size = 1;
+            m_dataGroups[idx].m_hitDataSimpleSet = &m_simpleSets[idx];
             m_dataGroups[idx].m_hitGroupIndex = idx;
         }
     }
@@ -273,18 +279,9 @@ void grDxGreensBlockPos::setHit() {
         AttackConfig;
     AttackConfig* attack = new (Heaps::StageInstance) AttackConfig(&infoAttack);
     m_yakumonoAttack = attack;
-    reinterpret_cast<dxgreensYakumonoFlags*>(attack)->m_flag = 1;
-    attack->initAttackPosXWork(reinterpret_cast<int>(m_posX), 30);
-    attack->m_connectedTask = this;
-    if (m_attachedTask == NULL) {
-        m_attachedTask = attack;
-    } else {
-        gfTask* last = m_attachedTask;
-        while (last->m_nextTask != NULL) {
-            last = last->m_nextTask;
-        }
-        last->m_nextTask = attack;
-    }
+    attack->m_syncAttackPosX = true;
+    m_yakumonoAttack->initAttackPosXWork(reinterpret_cast<int>(m_posX), 30);
+    addChild(this, m_yakumonoAttack);
 }
 
 // The block breaks: it makes the stage shake and burns an attack of its own when it is a hard one.

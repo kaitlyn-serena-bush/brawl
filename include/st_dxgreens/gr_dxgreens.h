@@ -81,7 +81,7 @@ class grDxGreensBlockPos : public grDxGreens {
     grDxGreensWork* m_workAttack;                // 0x208 the (empty) data of the Yakumono with the attacks
     Yakumono* m_yakumonoAttack;                  // 0x20C the Yakumono with the attacks
     union {
-        u32 m_node[30];                // 0x210 node indices of "BlockN1".."BlockN30" (in the order of the nodes)
+        u32 m_node[6][5];              // 0x210 node indices of "BlockN1".."BlockN30" (column, row)
         u32 m_nodeGrid[6][5];          // 0x210 the same indices by column and row
     };
 
