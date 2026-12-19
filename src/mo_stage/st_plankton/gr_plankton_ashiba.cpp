@@ -1,3 +1,7 @@
+#define SO_ARRAY_VECTOR_NATIVE
+#define SO_ARRAY_LATE_BODIES // the array base bodies are defined at the end of the unit, see so/so_array_late.h
+#define IP_NULL_INPUT_CONT_NO // the REL emits Input::getContNo inline (and with it the vtable of Input)
+#define SO_ARRAY_FIXED_PURE_IS_NULL // BYTES: the original soArrayFixed leaves isNull pure (its vtable slot is 0 in the array vtables)
 #define SO_HIT_PLAIN_POS // the hit sphere positions are plain records: copied as words, see so_collision_hit_part.h
 #define MT_VEC3F_SUB_FRESH_REGS // the vector subtractions of this unit give each load and difference its own register
 #define YK_STAGE_INLINE // inline members of the shared SO headers that the stage RELs emit themselves
@@ -8,6 +12,11 @@
 #define SO_COLLISION_GROUP_MEMBERWISE // ... and copies the group member by member
 #define SO_COLLISION_GROUP_MEMBERWISE_PAIRS // BYTES: the original copies eight word pairs of the group as two-word aggregates
 
+#include <so/so_array.h>
+#include <ip/ip_null.h>
+#include <so/collision/so_collision_hit_part.h>
+// BYTES: the hit part vector is instantiated before the group vector of the module headers (weak copy order)
+typedef char planktonHitPartVectorSize[sizeof(soArrayVector<soCollisionHitPart, 1>)];
 #include <ec/ec_mgr.h>
 #include <gm/gm_global.h>
 #include <gr/gr_calc_world_callback.h>
@@ -551,3 +560,6 @@ void grPlanktonAshiba::receiveCollMsg_Landing(grCollStatus* collStatus, grCollis
         }
     }
 }
+
+
+#include <so/so_array_late.h>

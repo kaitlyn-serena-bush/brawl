@@ -45,13 +45,15 @@ public:
     virtual T& at(s32 index) = 0;
     virtual const T& at(s32 index) const = 0;
     virtual s32 size() const = 0;
-#ifdef SO_ARRAY_FIXED_EXTERNAL_IS_EMPTY
+#if defined(SO_ARRAY_FIXED_EXTERNAL_IS_EMPTY) || defined(SO_ARRAY_LATE_BODIES)
     virtual bool isEmpty() const;
 #else
     virtual bool isEmpty() const { return this->size() == 0; }
 #endif
-#ifdef SO_EFFECT_ARRAY_DTOR_EXTERN
+#if defined(SO_EFFECT_ARRAY_DTOR_EXTERN) || defined(SO_ARRAY_LATE_BODIES)
     // BYTES: soEffectModuleImpl emits this destructor out of line and still inlines it into the list destructor.
+    // SO_ARRAY_LATE_BODIES (opt-in): the unit defines these bodies at its end (so/so_array_late.h), so their weak
+    // copies come out with the end-of-unit batch instead of right after the first function that builds an array.
     virtual ~soArrayFixed();
 #else
     virtual ~soArrayFixed() { };
@@ -82,7 +84,7 @@ public:
 template <class T>
 class soArrayContractible : public soArrayFixed<T> {
 public:
-#ifdef SO_EFFECT_ARRAY_DTOR_EXTERN
+#if defined(SO_EFFECT_ARRAY_DTOR_EXTERN) || defined(SO_ARRAY_LATE_BODIES)
     // BYTES: soEffectModuleImpl emits this destructor out of line and still inlines it into the list destructor.
     virtual ~soArrayContractible();
 #elif defined(SO_ARRAY_CONTRACTIBLE_DTORS_NOINLINE)
@@ -224,7 +226,7 @@ public:
 template <class T>
 class soArray : public soArrayContractible<T> {
 public:
-#ifdef SO_EFFECT_ARRAY_DTOR_EXTERN
+#if defined(SO_EFFECT_ARRAY_DTOR_EXTERN) || defined(SO_ARRAY_LATE_BODIES)
     // BYTES: soEffectModuleImpl emits this destructor out of line and still inlines it into the list destructor.
     virtual ~soArray();
 #else
@@ -1080,6 +1082,8 @@ public:
 #ifdef SO_ARRAY_SPLIT_VECTOR_CTOR
     soArrayVector(s32 size);
     soArrayVector(s32 size, s32);
+#elif defined(SO_ARRAY_LATE_BODIES)
+    soArrayVector(s32 size, s32 = 0); // defined at the end of the unit (so/so_array_late.h)
 #else
     soArrayVector(s32 size, s32 = 0)
 #ifdef WN_SIMPLE_UNIT
@@ -1095,6 +1099,8 @@ public:
 #if defined(WN_PIKACHU_THUNDER_ARRAY_CTOR) || defined(SO_ARRAY_VECTOR_PRIMARY_EXTERN)
     // MATCH-ONLY: the element constructor lives in sora_melee; this unit only calls it.
     soArrayVector(s32 size, const T& element, s32);
+#elif defined(SO_ARRAY_LATE_BODIES) && defined(YK_STAGE_INLINE)
+    soArrayVector(s32 size, const T& element, s32); // defined at the end of the unit (so/so_array_late.h)
 #else
 #if defined(YK_STAGE_INLINE) || defined(WN_MARIO_FIREBALL_UNIT)
     soArrayVector(s32 size, const T& element, s32) : m_topIndex(0), m_lastIndex(0), m_size(0), m_isFull(false) {
