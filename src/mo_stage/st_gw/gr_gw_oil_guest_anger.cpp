@@ -158,15 +158,6 @@ void grGWOilGuestAngerM::updateActive(float deltaFrame) {
                 }
             }
             break;
-        case 4:
-            if (getMotionFrameMatCol() >= m_frameCount) {
-                if (m_dangerZone != -1) {
-                    g_aiMgr->delDangerZone(m_dangerZone);
-                    m_dangerZone = -1;
-                }
-                m_state = 0;
-            }
-            break;
         case 5:
             if (*m_sceneWork != m_sceneNo) {
                 setMotion(1, false, true, &m_frameCount);
@@ -193,15 +184,28 @@ void grGWOilGuestAngerM::updateActive(float deltaFrame) {
                 } else if (m_timer == 0.0f) {
                     m_dataGuest->unk60 = 0;
                 } else {
-                    Vec3f* pos = &m_dataGuest->unk0[m_dataGuest->unk61];
-                    Vec2f min;
-                    Vec2f max;
-                    min.m_x = pos->m_x - 20.0f;
-                    max.m_y = pos->m_y - 30.0f;
-                    max.m_x = pos->m_x + 20.0f;
-                    min.m_y = pos->m_y + 30.0f;
-                    m_dangerZone = g_aiMgr->setDangerZone(&min, &max, m_dangerZone, false, false);
+                    Vec3f pos;
+                    Vec2f zone[2]; // the corners
+                    pos = m_dataGuest->unk0[m_dataGuest->unk61];
+                    float minY = 30.0f + pos.m_y;
+                    float minX = pos.m_x - 20.0f;
+                    float maxY = pos.m_y - 30.0f;
+                    float maxX = 20.0f + pos.m_x;
+                    zone[0].m_x = minX;
+                    zone[0].m_y = minY;
+                    zone[1].m_x = maxX;
+                    zone[1].m_y = maxY;
+                    m_dangerZone = g_aiMgr->setDangerZone(&zone[0], &zone[1], m_dangerZone, false, false);
                 }
+            }
+            break;
+        case 4:
+            if (getMotionFrameMatCol() >= m_frameCount) {
+                if (m_dangerZone != -1) {
+                    g_aiMgr->delDangerZone(m_dangerZone);
+                    m_dangerZone = -1;
+                }
+                m_state = 0;
             }
             break;
         }
