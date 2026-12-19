@@ -497,7 +497,9 @@ void grGreenhillBreak::setMotion(u32 animId, bool shouldLoop, bool force, float*
 }
 
 // A fighter hit the piece: the damage wears the piece down, and while it is hit the dust effect is replayed.
-void grGreenhillBreak::onDamage(int index, soDamage* damage, soDamageAttackerInfo* attackerInfo) {
+// BYTES: the original loads the damage above the prologue saves, which MWCC schedules only for a restrict pointer (a
+// const pointer, locals and inline getters do not move it; same as ftStatusUniqProcessIce::checkDamage).
+void grGreenhillBreak::onDamage(int index, soDamage* __restrict damage, soDamageAttackerInfo* attackerInfo) {
     float damageAdd = damage->unk4;
     m_yakumono->getDamage();
 
