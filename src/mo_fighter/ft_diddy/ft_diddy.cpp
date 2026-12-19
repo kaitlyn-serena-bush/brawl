@@ -1,4 +1,5 @@
 // TODO: clean up - raw offset accesses into fighter/module structs; add named fields to the fighter class (or a local struct) instead of *(T*)(p + 0x..)
+#define SO_CATCH_MODULE_CLING_SLOTS
 #define FT_POOL_ROOT_NONPOLYMORPHIC
 #define SO_GENERAL_WORK_BOUNDED_CLEAR
 #define FT_SOUND_GENERATOR_DTOR_NOINLINE
@@ -10,6 +11,7 @@
 #define FT_PARAM_ACCESSER_TYPED_DTOR
 #define FT_TEAM_TYPED_INTERFACE
 #define FT_KINETIC_IMPL_DTOR_INLINE
+#define FT_MODULE_ACCESSER_BUILDER_BASE_BUILD_DATA // the builder takes the base build data: its slope limit literal (20.0) stays in the pool
 #include <ft/builder/ft_dol_array_list.h>
 #include <ft/ft_class_info_impl.h>
 #include <ft/diddy/ft_diddy.h>
@@ -19,6 +21,8 @@
 #include <so/so_value_accesser.h>
 #include <ft/diddy/ft_diddy_transactor.h>
 #include <ft/ft_owner.h>
+#include <so/catch/so_catch_module.h>
+#include <so/link/so_link_event_throw.h>
 #include <math.h>
 
 #define FT_BC ftDiddyBuildConfig
@@ -108,6 +112,53 @@ int soValueAccesser::getValueVariation() { return g_soValueVariation; }
 
 ftDiddy::~ftDiddy() { }
 
+// The barrel throw (event 8, request 0xd6) catches the target in the two jet statuses; the cling ends (0x24) or is cut (0xe) in
+// the two cling statuses: Diddy keeps his rotation, drops the constraint and stops sending the cut event.
+void ftDiddy::notifyEventLink(soLinkEventArgs* eventInfo, soModuleAccesser* moduleAccesser, StageObject* stageObj, int unk4) {
+    switch (eventInfo->m_eventKind) {
+    case 8: {
+        soLinkEventThrow* event = static_cast<soLinkEventThrow*>(eventInfo);
+        if (event->unkC == 0xd6 &&
+            (m_moduleAccesser->getStatusModule().getStatusKind() == 0x11b ||
+             m_moduleAccesser->getStatusModule().getStatusKind() == 0x124)) {
+            m_moduleAccesser->getStatusModule().changeStatusRequest(0x11e, m_moduleAccesser);
+            event->_0x4 = true;
+            event->unk1C = false;
+            static_cast<soCatchModule*>(m_moduleAccesser->m_enumerationStart->m_catchModule)->setCatch(stageObj->m_taskId);
+            return;
+        }
+        break;
+    }
+    case 0x24:
+        if (m_moduleAccesser->getStatusModule().getStatusKind() == 0x11f ||
+            m_moduleAccesser->getStatusModule().getStatusKind() == 0x121) {
+            Vec3f rot = m_moduleAccesser->getPostureModule().getRot(0);
+            m_moduleAccesser->getLinkModule().adjustModelConstraintPosture(&Vec3f(0.0f, 0.0f, 0.0f), &Vec3f(0.0f, 0.0f, 0.0f));
+            m_moduleAccesser->getPostureModule().setRot(&rot, 0);
+            m_moduleAccesser->getPostureModule().initRotYLr();
+            m_moduleAccesser->getStageObject().updateNodeSRT();
+            static_cast<soCatchModule*>(m_moduleAccesser->m_enumerationStart->m_catchModule)->setSendCutEvent(false);
+            static_cast<soCatchModule*>(m_moduleAccesser->m_enumerationStart->m_catchModule)->clingCut(false);
+            return;
+        }
+        break;
+    case 0xe:
+        if (m_moduleAccesser->getStatusModule().getStatusKind() == 0x11f ||
+            m_moduleAccesser->getStatusModule().getStatusKind() == 0x121) {
+            Vec3f rot = m_moduleAccesser->getPostureModule().getRot(0);
+            m_moduleAccesser->getLinkModule().adjustModelConstraintPosture(&Vec3f(0.0f, 0.0f, 0.0f), &Vec3f(0.0f, 0.0f, 0.0f));
+            m_moduleAccesser->getPostureModule().setRot(&rot, 0);
+            m_moduleAccesser->getPostureModule().initRotYLr();
+            m_moduleAccesser->getStageObject().updateNodeSRT();
+            static_cast<soCatchModule*>(m_moduleAccesser->m_enumerationStart->m_catchModule)->setSendCutEvent(false);
+            static_cast<soCatchModule*>(m_moduleAccesser->m_enumerationStart->m_catchModule)->clingCut(false);
+            m_moduleAccesser->getStatusModule().changeStatusRequest(0xe, m_moduleAccesser);
+        }
+        break;
+    }
+    Fighter::notifyEventLink(eventInfo, moduleAccesser, stageObj, unk4);
+}
+
 void ftDiddy::notifyEventChangeStatus(int statusKind, int prevStatusKind, const soStatusData* statusData, soModuleAccesser* moduleAccesser) {
     // Entering the two Peanut/Barrel-held states tells the linked articles about the change.
     switch (statusKind) {
@@ -125,10 +176,12 @@ void ftDiddy::notifyEventChangeStatus(int statusKind, int prevStatusKind, const 
     Fighter::notifyEventChangeStatus(statusKind, prevStatusKind, statusData, moduleAccesser);
 }
 
-// MATCH-ONLY: a pool entry of a weak function the linker dropped (20.0 sits between the 1.0 of the constructor and the first 0.0).
-#pragma force_active on
-extern const float g_ftDiddyDroppedWeakPool = 20.0f;
-#pragma force_active reset
+// A motion with the flag 0x8 in its second byte turns the physics on.
+void ftDiddy::notifyEventChangeMotion(int motionKind, int prevMotionKind, void* motionData, soModuleAccesser* moduleAccesser) {
+    if (static_cast<u8*>(motionData)[1] & 0x8) {
+        getPhysicsModule(m_moduleAccesser).unk4C(1);
+    }
+}
 
 void ftDiddy::notifyEventOnDamage(soDamage* damage, bool isDamage, soModuleAccesser* moduleAccesser) {
     if (isDamage) {
@@ -477,7 +530,6 @@ extern "C" {
 
 u8 fn_115_672C(u8* p) { return *(u8*)(p + 0x4); }
 void fn_115_8734() {}
-void fn_115_9A18() {}
 void fn_115_9A1C() {}
 int fn_115_9B48() { return 0x0; }
 void fn_115_9D5C() {}
@@ -630,22 +682,3 @@ void ftDiddy::processUpdate() {
     }
     Fighter::processUpdate();
 }
-
-// TODO: clean up, give variables real names
-namespace jj_D968 {
-extern "C" void fn_115_950C(void*);
-
-extern "C" void fn_115_D968(void* self) {
-    fn_115_950C(reinterpret_cast<u8*>(self) - 0x54);
-}
-}
-
-// TODO: clean up, give variables real names
-namespace jj_DA40 {
-extern "C" void fn_115_99EC(void*);
-
-extern "C" void fn_115_DA40(void* self) {
-    fn_115_99EC(reinterpret_cast<u8*>(self) - 0xdc);
-}
-}
-
