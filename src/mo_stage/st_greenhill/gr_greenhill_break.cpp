@@ -4,6 +4,7 @@
 #define YK_CLTARGET_4_FIRST // the clTarget constructor writes the second member first in this REL
 #define SO_COLLISION_GROUP_ALIGNED // the hit object embeds soArrayVector<soCollisionGroup, 1> with 4-byte aligned elements
 #define SO_COLLISION_GROUP_MEMBERWISE // ... and copies the group member by member
+#define MT_VEC3F_IMPLICIT_ASSIGN // the hit spheres are copied to their simple form with the implicit (word-wise) Vec3f assignment
 
 #include <st_greenhill/gr_greenhill.h>
 #include <st_greenhill/gr_greenhill_anim.h>
@@ -291,44 +292,29 @@ void grGreenhillBreak::updateBreak(float deltaFrame) {
     }
 }
 
-// MATCH-ONLY: the stage's node name strings ("DanmenBrk02", "DanmenBrk03", "DanmenBrk01", then one per piece type).
-extern const char g_greenhillBreakNodeNames[][12];
-
 // Looks up the node the hit boxes of this piece are attached to.
 bool grGreenhillBreak::setNode() {
-    const char (*names)[12] = g_greenhillBreakNodeNames;
     bool result = grGimmick::setNode();
     switch (m_type) {
     case 0:
-        getNodeIndex(&unk184, 0, names[3]);
+        getNodeIndex(&unk184, 0, "brk_gake01");
         break;
     case 1:
-        getNodeIndex(&unk184, 0, names[4]);
+        getNodeIndex(&unk184, 0, "brk_gake02");
         break;
     case 2:
-        getNodeIndex(&unk184, 0, names[5]);
+        getNodeIndex(&unk184, 0, "brk_gake03");
         break;
     }
     return result;
 }
-
-// MATCH-ONLY: the hit sphere is copied to its simple form as plain words (the two offsets, the size, the shape byte).
-struct BreakHitWords {
-    u32 m_x, m_y, m_z;
-};
-struct BreakHitCopy {
-    BreakHitWords m_start;
-    BreakHitWords m_end;
-    float m_size;
-    u8 m_shape;
-};
 
 #define BREAK_HIT (static_cast<soCollisionHitData*>(unk190[0]))
 #define BREAK_HIT_SIMPLE (static_cast<soCollisionHitData::Simple*>(unk190[1]))
 #define BREAK_HIT_SET (static_cast<soSet<soCollisionHitData::Simple>*>(unk190[2]))
 #define BREAK_DATA_GROUP (static_cast<ykDataGroup*>(unk190[3]))
 #define BREAK_DATA (static_cast<ykData*>(unk190[4]))
-#define BREAK_COPY(i)     *reinterpret_cast<BreakHitCopy*>(&BREAK_HIT_SIMPLE[i]) = *reinterpret_cast<BreakHitCopy*>(&BREAK_HIT[i]);     BREAK_HIT_SIMPLE[i].m_height = soCollisionHitData::Height_Low;     BREAK_HIT_SIMPLE[i].m_nodeIndex = unk184;
+#define BREAK_COPY(i)     BREAK_HIT_SIMPLE[i] = BREAK_HIT[i];     BREAK_HIT_SIMPLE[i].m_height = soCollisionHitData::Height_Low;     BREAK_HIT_SIMPLE[i].m_nodeIndex = unk184;
 
 // The hit object of the piece: three hit spheres side by side along it (the height of each depends on how the piece is
 // mounted) and the damage module (it reports its damage to onDamage).
