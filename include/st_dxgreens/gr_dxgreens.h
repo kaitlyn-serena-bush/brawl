@@ -65,7 +65,7 @@ class grDxGreensBlockPos : public grDxGreens {
     stDxGreensBlockData* m_blockData;  // 0x150 (from the stage)
     Vec3f* m_posBlock;                 // 0x154 the positions of the blocks (to the stage)
     u8 m_posMade;                      // 0x158
-    u8 m_attackOn[30];                 // 0x159 1 = the attack of the block is on
+    u8 m_attackOn[6][5];               // 0x159 1 = the attack of the block (column, row) is on
     char _177;
     union {
         float m_posX[30];              // 0x178 x position of the nodes (for the attacks)
