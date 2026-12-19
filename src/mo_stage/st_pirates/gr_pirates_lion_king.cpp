@@ -53,11 +53,19 @@ void grPiratesLionKing::update(float deltaFrame) {
 // the lion is up (steps 5 and 6) and the joint of the lion while it is shown.
 void grPiratesLionKing::updateJoint(float deltaFrame) {
     if (unk178 != NULL && unk17C != NULL) {
-        int state = *m_stateWork;
-        if (state >= 5 && state < 7) {
+        switch (*m_stateWork) {
+        case 5:
+        case 6:
             unk178->m_0x55_3 = true;
-        } else {
+            break;
+        case 0:
+        case 1:
+        case 2:
+        case 3:
+        case 4:
+        default:
             unk178->m_0x55_3 = false;
+            break;
         }
         switch (*m_stateWork) {
         case 6:
@@ -80,8 +88,9 @@ void grPiratesLionKing::updateJoint(float deltaFrame) {
     } else {
         grCollision* collision = m_collision;
         if (collision != NULL) {
+            u32 i = 0;
             u32 jointLen = (u16)collision->m_jointLen;
-            for (u32 i = 0; i != jointLen; i++) {
+            for (; i != jointLen; i++) {
                 grCollisionJoint* joint = collision->getJoint(i);
                 if (joint == NULL) {
                     break;
@@ -91,8 +100,8 @@ void grPiratesLionKing::updateJoint(float deltaFrame) {
                     if (nodeIndex == getNodeIndex(0, "B_RED_SHIP")) {
                         unk178 = joint;
                     } else {
-                        u16 nodeIndex2 = joint->m_nodeIndex;
-                        if (nodeIndex2 == getNodeIndex(0, "RedRotateN")) {
+                        nodeIndex = joint->m_nodeIndex;
+                        if (nodeIndex == getNodeIndex(0, "RedRotateN")) {
                             unk17C = joint;
                             joint->m_0x56_7 = true;
                         }
