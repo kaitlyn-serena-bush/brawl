@@ -1,3 +1,4 @@
+#define MT_VEC3F_IMPLICIT_ASSIGN // BYTES: this unit copies Vec3f as an aggregate (word moves), see mt_vector.h
 #define MT_VEC3F_MUL_INLINE
 #define MT_VEC3F_SCALE_FRESH_REGS
 #define YK_STAGE_INLINE // inline members of the shared SO headers that the stage RELs emit themselves
@@ -20,22 +21,6 @@
 
 static grGWMarker sMarkerA(0xFF, 0);
 static grGWMarker sMarkerB(0xFF, 1);
-
-// Yakumono::getDamage (sora_melee, unnamed)
-// MATCH-ONLY: the members of soSet are private
-
-// MATCH-ONLY: the copy of a hit sphere to its simple form in blocks. The real form is `*simple = *hit` (the implicit
-// soCollisionHitSphere assignment, see so/collision/templates/so_collision_hit_part.h), which needs the aggregate Vec3f
-// copy (MT_VEC3F_IMPLICIT_ASSIGN), but the other Vec3f assignments of this unit are float-wise.
-static inline void gwCopyHit(soCollisionHitData::Simple* dst, soCollisionHitData* src) {
-    u32* srcWords = reinterpret_cast<u32*>(src);
-    u32* dstWords = reinterpret_cast<u32*>(dst);
-    struct F3 { float x, y, z; };
-    struct F6 { F3 a, b; };
-    *reinterpret_cast<F6*>(dstWords) = *reinterpret_cast<F6*>(srcWords);
-    dst->m_size = src->m_size;
-    reinterpret_cast<u8*>(dst)[0x1C] = reinterpret_cast<u8*>(src)[0x1C];
-}
 
 grGWOilGuest::grGWOilGuest(const char* taskName) : grGW(taskName), m_snd() {
     m_dataGuest = NULL;
@@ -221,7 +206,10 @@ void grGWOilGuest::updateActive(float deltaFrame) {
             }
             break;
         }
-        m_pos = m_dataGuest->unk0[m_dataGuest->unk61];
+        Vec3f* pos = &m_dataGuest->unk0[m_dataGuest->unk61];
+        m_pos.m_x = pos->m_x;
+        m_pos.m_y = pos->m_y;
+        m_pos.m_z = pos->m_z;
     }
 }
 
@@ -266,7 +254,7 @@ void grGWOilGuest::setHit() {
     m_hitData->m_endOffsetPos.m_z = 0.0f;
     m_hitData->m_size = 10.0f;
     m_hitData->m_shapeType = soCollision::Shape_Capsule;
-    gwCopyHit(m_hitSimple, m_hitData);
+    *m_hitSimple = *m_hitData;
     m_hitSimple->m_height = soCollisionHitData::Height_Low;
     m_hitSimple->m_nodeIndex = 0;
     m_hitSet->m_elements = m_hitSimple;

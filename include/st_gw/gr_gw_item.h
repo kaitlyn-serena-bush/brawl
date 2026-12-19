@@ -4,39 +4,15 @@
 #include <math.h>
 #include <mt/mt_common.h>
 #include <mt/mt_vector.h>
+#include <so/so_module_accesser.h>
+#include <so/situation/so_situation_module_impl.h>
 #include <types.h>
 
-// HYPOTHESIS: BaseItem members of sora_melee that have no names yet.
-extern "C" BaseItem* fn_27_2A8A00(itManager* manager, int index); // itManager::getSafeItemFromIndex
-
-// MATCH-ONLY: views of parts of the item and of the item manager that the grounds read (nothing names them: the holder
-// of the item (at 0x1a4 / 0x14) tells how the item is carried, 2 means it is held by a fighter; the list of the manager
-// (at 0x6d8) tells how many items there are).
-class gwItemHolder {
-public:
-    virtual void unk8();
-    virtual void unkC();
-    virtual void unk10();
-    virtual int getCarryKind();
-};
-struct gwItemHolderBox {
-    u8 _pad[0x14];
-    gwItemHolder* m_holder;
-};
+// MATCH-ONLY: BaseItem's header has only padding at 0x1A4, where the item keeps the module enumeration of its
+// module accesser (the grounds read its situation module); BaseItem belongs to sora_melee, so the view stays here.
 struct gwItemView {
     u8 _pad[0x1A4];
-    gwItemHolderBox* m_box;
-};
-class gwItemList {
-public:
-    virtual void unk8();
-    virtual void unkC();
-    virtual void unk10();
-    virtual int getCount();
-};
-struct gwItemManagerView {
-    u8 _pad[0x6D8];
-    gwItemList* m_list;
+    soModuleEnumeration* m_moduleEnumeration;
 };
 
 // HYPOTHESIS: two static objects of the original (the constants {0xFF, 0} and {0xFF, 1}; nothing refers to them in the

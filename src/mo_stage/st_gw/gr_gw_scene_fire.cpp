@@ -516,7 +516,7 @@ bool grGWSceneFire::isRemoveItem(int itemId) {
     if (!item->isPickUp()) {
         return false;
     }
-    if (reinterpret_cast<gwItemView*>(item)->m_box->m_holder->getCarryKind() == 2) {
+    if (reinterpret_cast<gwItemView*>(item)->m_moduleEnumeration->m_situationModule->getKind() == Situation_Air) {
         return false;
     }
     if (item->getParamFloat(0x3EE) != 0.0f) {
