@@ -1019,6 +1019,14 @@ public:
     // BYTES: native declaration order (see soArrayVectorAbstract), and the default constructor defined below the
     // class like the other members: the instance's vtable is then requested when the pending template functions
     // are generated, after the first data batch.
+#ifdef SO_ARRAY_VECTOR_CTORS_FIRST
+    // BYTES: the constructors are declared before the destructor: the template sweep emits the pending members of an
+    // instance in declaration order (constructor references before the destructor).
+    soArrayVector();
+    soArrayVector(s32 size);
+    soArrayVector(s32 size, s32);
+    soArrayVector(s32 size, const T& element, s32);
+#endif
     virtual ~soArrayVector();
 #ifdef SO_ARRAY_VECTOR_STAGE_ORDER
     // BYTES: the stage RELs emit the weak copies of the hit-object arrays in this order (accessors the destructor path
@@ -1051,7 +1059,9 @@ public:
     virtual void setSize(s32 size);
 #endif
 
+#ifndef SO_ARRAY_VECTOR_CTORS_FIRST
     soArrayVector();
+#endif
 #else
     virtual s32 size() const;
     virtual ~soArrayVector();
@@ -1077,7 +1087,8 @@ public:
 
     // NOTE: shadows the BrawlHeaders copy; the bitfields are set by the mem-initializer list
     // (before m_elements is constructed), as seen in soCollisionShieldPart's constructor.
-#ifdef SO_ARRAY_SPLIT_VECTOR_CTOR
+#ifdef SO_ARRAY_VECTOR_CTORS_FIRST
+#elif defined(SO_ARRAY_SPLIT_VECTOR_CTOR)
     soArrayVector(s32 size);
     soArrayVector(s32 size, s32);
 #else
@@ -1095,6 +1106,7 @@ public:
 #if defined(WN_PIKACHU_THUNDER_ARRAY_CTOR) || defined(SO_ARRAY_VECTOR_PRIMARY_EXTERN)
     // MATCH-ONLY: the element constructor lives in sora_melee; this unit only calls it.
     soArrayVector(s32 size, const T& element, s32);
+#elif defined(SO_ARRAY_VECTOR_CTORS_FIRST)
 #elif defined(SO_ARRAY_VECTOR_CTOR_SWEEP)
     soArrayVector(s32 size, const T& element, s32); // defined after the class, see SO_ARRAY_VECTOR_CTOR_SWEEP
 #else

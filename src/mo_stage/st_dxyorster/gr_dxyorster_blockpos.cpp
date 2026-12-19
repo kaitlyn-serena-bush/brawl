@@ -1,3 +1,4 @@
+#define SO_ARRAY_VECTOR_CTORS_FIRST // the vector constructors are declared before the destructor (sweep order), see so_array.h
 #define SO_ARRAY_VECTOR_RESIZE_ACCESSORS_INLINE
 #define GR_YAKUMONO_FORWARD_YK // the original includes the yk headers after the ground classes, see gr_yakumono.h
 #define SO_ARRAY_SPLIT_VECTOR_CTOR
