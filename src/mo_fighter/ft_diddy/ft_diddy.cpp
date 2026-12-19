@@ -12,6 +12,26 @@
 #define FT_TEAM_TYPED_INTERFACE
 #define FT_KINETIC_IMPL_DTOR_INLINE
 #define FT_MODULE_ACCESSER_BUILDER_BASE_BUILD_DATA // the builder takes the base build data: its slope limit literal (20.0) stays in the pool
+#include <so/so_instance_manager.h>
+class soAnimCmdControlUnit;
+// BYTES: the control-unit manager's base teardown is a call (the map names the 0x40-byte copy at 0x3C4C
+// soInstanceManagerFullProperty<soAnimCmdControlUnit>::~; the 11-unit manager destructor is 0x70 bytes) while both kinetic
+// energy managers inline theirs (0x60 bytes, no copy). SO_INSTANCE_MANAGER_FULL_PROPERTY_DTOR_OUT_OF_LINE is unit-wide and
+// MWCC rejects an explicit specialization of the destructor alone, so the base is specialized for this element type
+// (same form as ft_purin.cpp).
+template <>
+class soInstanceManagerFullProperty<soAnimCmdControlUnit> : public soInstanceManager<soAnimCmdControlUnit>,
+                                                            public soInstanceManagerPriorityPolicy<soAnimCmdControlUnit>,
+                                                            public soInstanceManagerAttributePolicy<soAnimCmdControlUnit> {
+public:
+    ~soInstanceManagerFullProperty() __attribute__((never_inline)) { }
+    virtual s32 add(soAnimCmdControlUnit& p1, s32 p2) { return add(p1, p2, soAttributeFlag(), -1); }
+    virtual s32 add(soAnimCmdControlUnit&, s32, soAttributeFlag, s16) = 0;
+    virtual u32 capacity() = 0;
+    virtual soAnimCmdControlUnit& atIndexFast(s32 index) { return this->at(index); }
+    virtual soInstanceUnitFullProperty<soAnimCmdControlUnit>& atUnitIndexFast(s32 index) = 0;
+    virtual s32 getIndex(s32 index) const = 0;
+};
 #include <ft/builder/ft_dol_array_list.h>
 #include <ft/ft_class_info_impl.h>
 #include <ft/diddy/ft_diddy.h>
@@ -643,7 +663,6 @@ void fn_115_D9D0(u8* self, soCollisionAttackModule* attackModule, float power, s
 
 // Leaf functions shared with other fighter modules (same module-map names and bodies).
 extern "C" {
-void* fn_115_3C4C(void* p, s16 flags) { if (p != 0 && flags > 0) { ::operator delete(p); } return p; }
 void* __dt__6soTeamFv(void* p, s16 flags) { if (p != 0 && flags > 0) { ::operator delete(p); } return p; }
 void* __dt__17soArticleMediatorFv(void* p, s16 flags) { if (p != 0 && flags > 0) { ::operator delete(p); } return p; }
 void* fn_115_470C(void* p, s16 flags) { if (p != 0 && flags > 0) { ::operator delete(p); } return p; }
