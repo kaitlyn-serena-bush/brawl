@@ -15,14 +15,11 @@ struct wnDiddyBarrelData;
 struct wnDiddyPeanutsData;
 struct wnDiddyExplosionData;
 
-// The peanut popgun (the class is in sora_melee). Opaque shell: the full class is a weapon builder that cannot coexist with this unit.
-class wnDiddyGun : public Weapon {
-    u8 m_unreconstructed[0x1CB4 - sizeof(Weapon)];
-public:
-    wnDiddyGun(s32 articleId, const wnArticleBuildInfo& info, const wnDiddyGunData* data);
-    virtual ~wnDiddyGun();
-};
-static_assert(sizeof(wnDiddyGun) == 0x1CB4, "wnDiddyGun layout is wrong!");
+// The peanut popgun (the class is in sora_melee): the full type, so that the fighter owns the weak copy of its destructor.
+#define WN_WEAPON_BUILDER
+#define WN_DIDDY_GUN_FIGHTER_TU
+#include <wn/wn_module_accesser_builder.h>
+#include <wn/diddy/wn_diddy_gun.h>
 
 // The barrel rocket (the class is in the REL, wn_diddy_barrel). Opaque shell for the same reason.
 class wnDiddyBarrel : public Weapon {

@@ -7,6 +7,7 @@
 #define MT_VEC3F_ASSIGN_NOINLINE
 #define SO_ARRAY_SPLIT_VECTOR_CTOR
 #define FT_DIDDY_ARTICLE_POOLS
+#define WN_WEAPON_NO_COMMON_ENERGIES // the popgun has no kinetic module, so its weapon builder adds no energies
 #define WN_ARTICLE_MANAGE_BUILDER_OUT_OF_LINE
 #define FT_PARAM_ACCESSER_TYPED_DTOR
 #define FT_TEAM_TYPED_INTERFACE

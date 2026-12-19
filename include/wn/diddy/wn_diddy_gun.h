@@ -2,8 +2,12 @@
 
 #include <wn/wn_weapon_builder.h>
 
-#ifdef WN_DIDDY_GUN_UNIT // the article unit builds the real class; every other unit sees the call-side view below
+#if defined(WN_DIDDY_GUN_UNIT) || defined(WN_DIDDY_GUN_FIGHTER_TU)
+// The article unit (WN_DIDDY_GUN_UNIT) and the fighter unit (WN_DIDDY_GUN_FIGHTER_TU, which owns a weak copy of the
+// destructor) build the real class; every other unit sees the call-side view below.
+#ifdef WN_DIDDY_GUN_UNIT
 #include <wn/zelda/wn_zelda_lighting_bow.h>
+#endif
 
 // HYPOTHESIS: layout of the untouched part of the static article data (as the other articles' data blocks); the
 // constructor reads only the resource group number.
@@ -36,9 +40,12 @@ public:
     typedef soKineticModuleBuildConfigNull KineticModuleBuildConfig;
     typedef soColorBlendModuleBuildConfig<-1, 0, soColorBlendModuleImpl> ColorBlendModuleBuildConfig;
     typedef wnAnimCmdModuleSubBuildConfigDefault<1, 3, 0, 0, 1, 3, 0, 0, 1, 3, 0, 0, 1, 3, 0, 0> AnimCmdModuleSubBuildConfig;
+#ifdef WN_DIDDY_GUN_UNIT
     typedef soGenerateArticleManageModuleBuilder<soGenerateArticleManageModuleBuildConfigNull> GenerateArticleManageModuleBuilder;
+#endif
 };
 
+#ifdef WN_DIDDY_GUN_UNIT
 // The generic builder's member layout, spelled out so that the constructor can be defined by hand
 // (wn_zelda_lighting_bow_builder_ctor.h).
 template <>
@@ -52,11 +59,37 @@ public:
     ~soModuleAccesserBuilder() __attribute__((never_inline)) { }
     soModuleAccesser* getModuleAccesser(); // BYTES: defined in wn_zelda_lighting_bow_builder_ctor.h (emission order)
 };
+#endif
+
+#ifdef WN_DIDDY_GUN_FIGHTER_TU
+// The popgun's three-status builder is followed by the empty null kinetic builder, so it ends without the tail word (what
+// WN_STATUS_NO_TAIL selects for a whole unit; wn/snake/wn_snake_status_builder.h). Specialized for this config so
+// ft_diddy.cpp keeps the tail word of the fighter's own status builder.
+template <>
+class soStatusModuleBuilder<wnDiddyGunModuleAccesserBuildConfig::StatusModuleBuildConfig> {
+    soArrayContractibleTable<const soStatusData> m_statusTable;
+    soGeneralWorkBuilder<soGeneralWorkBuildConfig<2, 2, 1> > m_generalWorkBuilder;
+    soTransitionModuleBuilder<soTransitionModuleBuildConfig<wnStatusTransitionTypeList> > m_transitionBuilder;
+    soArraySelectHolder<1, soArrayVector<soStatusUniqProcess*, 3>, soSingletonHolder<soArrayNull<soStatusUniqProcess*> > > m_uniqProcs;
+    soArrayQueueImpl<soArrayVector<s32, 1> > m_changeRequests;
+    soStatusModuleImpl m_module;
+public:
+    soStatusModuleBuilder(soModuleAccesser* acc, const soStatusData* statusData, void* preCheckData) :
+        m_statusTable(statusData, 3), m_generalWorkBuilder(), m_transitionBuilder(), m_uniqProcs(), m_changeRequests(-1),
+        m_module(acc, &m_statusTable, (soArray<soStatusUniqProcess*>*)m_uniqProcs.get(), m_generalWorkBuilder.getModule(),
+                 m_transitionBuilder.getModule(), &m_changeRequests, preCheckData, 3, 1) { }
+    soStatusModule* getModule() { return &m_module; }
+};
+#endif
 
 class wnDiddyGun : public wnWeaponBuilder<wnDiddyGunModuleAccesserBuildConfig> {
 public:
     wnDiddyGun(s32 articleId, const wnArticleBuildInfo& info, const wnDiddyGunData* data);
+#ifdef WN_DIDDY_GUN_UNIT
     virtual ~wnDiddyGun();
+#else
+    virtual ~wnDiddyGun() { }
+#endif
     void activate(int founderTaskId, int resourceId, bool constraint, int nodeId);
     virtual void notifyEventLink(soLinkEventArgs* event, soModuleAccesser* moduleAccesser, StageObject* sender, int selector);
 };
@@ -79,4 +112,6 @@ public:
     virtual void notifyEventLink(soLinkEventArgs* event, soModuleAccesser* moduleAccesser, StageObject* sender, int selector);
 };
 #endif
+#ifndef WN_DIDDY_GUN_FIGHTER_TU
 static_assert(sizeof(wnDiddyGun) == 0x1CB4, "Diddy popgun article extent");
+#endif
