@@ -1,3 +1,13 @@
+#define SO_DAMAGE_MEMBER_INIT // the soDamage constructor and destructor are the implicit ones here (emitted last), see so_damage.h
+#define IP_NULL_CONT_NO_LAST // getContNo is the first IpNull copy here, see ip_null.h
+#define SO_ARRAY_VECTOR_CTORS_FIRST // the vector constructors are declared before the destructor (sweep order), see so_array.h
+#define SO_ARRAY_VECTOR_RESIZE_ACCESSORS_INLINE
+#define GR_YAKUMONO_FORWARD_YK // the original includes the yk headers after the ground classes, see gr_yakumono.h
+#define SO_ARRAY_SPLIT_VECTOR_CTOR
+#define SO_ARRAY_VECTOR_CTOR_SWEEP // the vector constructors are template-sweep functions here, see so_array.h
+#define SO_EFFECT_ARRAY_DTOR_EXTERN // the array base destructors are defined below (out of class: emitted in the template sweep)
+#define SO_ARRAY_FIXED_PURE_IS_NULL // BYTES: the native soArray/Contractible/Fixed vtables have a null isNull slot (no isNull copies)
+#define SO_ARRAY_VECTOR_NATIVE // BYTES: native declaration order of the array overriders (weak copy order of the hit-object arrays)
 #define YK_STAGE_NO_BIND_TAIL // BYTES: the original soDamageTransactorNull vtable of this REL has no isBindStatus/isBuryStatus/isSpeedDamage slots
 #define MT_VEC3F_IMPLICIT_ASSIGN // BYTES: this unit copies Vec3f as an aggregate (word moves), see mt_vector.h
 #define YK_DATA_INLINE_CTOR // the ykData / ykDataGroup constructors are inline in this REL
@@ -12,6 +22,22 @@
 // TODO(link): updateYakumono, setHit and setAttack are not exact (97.9 / 94.3 / 75.3 percent), and the exact weak
 // soArrayFixed isNull stubs and soArray destructors are folded by the original linker (identical-code folding), so .text
 // is 0x1C and .data 0x40 away from the original.
+#include <so/so_array.h>
+// The original completes the collision arrays in this order before the attack part's clTarget vector, and the hit part
+// vector base before the search module's group vector: the template sweep emits the instances last completed first.
+class soCollisionGroup;
+class soCollisionHitPart;
+class soCollisionHitGroup;
+static_assert(sizeof(soArray<soCollisionGroup>) == 0x4, "Class is wrong size!");
+static_assert(sizeof(soArray<soCollisionHitPart>) == 0x4, "Class is wrong size!");
+static_assert(sizeof(soArray<soCollisionHitGroup>) == 0x4, "Class is wrong size!");
+#include <so/collision/so_collision_attack_part.h>
+static_assert(sizeof(soArrayVectorAbstract<soCollisionHitPart>) == 0x8, "Class is wrong size!");
+// The event, anim command, input and link headers come before the ground headers (the original's .data order).
+#include <so/event/so_event_system.h>
+#include <so/anim/so_anim_cmd_event_presenter.h>
+#include <ip/ip_null.h>
+#include <so/link/so_link_event_presenter.h>
 #include <cm/cm_quake.h>
 #include <ec/ec_mgr.h>
 #include <gr/gr_calc_world_callback.h>
@@ -22,6 +48,13 @@
 #include <yk/yk_normal.h>
 
 #include <st_dxgreens/gr_dxgreens.h>
+
+template <typename T>
+soArray<T>::~soArray() { }
+template <typename T>
+soArrayContractible<T>::~soArrayContractible() { }
+template <typename T>
+soArrayFixed<T>::~soArrayFixed() { }
 
 // Yakumono::deactivate, Yakumono::clearAttack and Yakumono::getDamage (sora_melee, unnamed)
 extern "C" void fn_27_263750(Yakumono* yakumono);
