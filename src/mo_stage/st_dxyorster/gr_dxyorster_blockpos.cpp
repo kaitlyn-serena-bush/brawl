@@ -1,3 +1,6 @@
+#define SO_ARRAY_FIXED_PURE_IS_NULL // BYTES: the native soArray/Contractible/Fixed vtables have a null isNull slot (no isNull copies)
+#define SO_ARRAY_VECTOR_NATIVE // BYTES: native declaration order of the array overriders (weak copy order of the hit-object arrays)
+#define SO_ARRAY_VECTOR_STAGE_ORDER // BYTES: ... in the order the stage RELs emit them, see so_array.h
 #define YK_STAGE_NO_BIND_TAIL // BYTES: the original soDamageTransactorNull vtable of this REL has no isBindStatus/isBuryStatus/isSpeedDamage slots
 #define MT_VEC3F_IMPLICIT_ASSIGN // BYTES: this unit copies Vec3f as an aggregate (word moves), see mt_vector.h
 #define YK_DATA_INLINE_CTOR // the ykData / ykDataGroup constructors are inline in this REL
@@ -136,9 +139,7 @@ void grDxYorsterBlockPos::updateYakumono(float deltaFrame) {
             m_hitData[idx].m_endOffsetPos.m_z = 0.0f;
             m_hitData[idx].m_size = 5.0f;
             m_hitData[idx].m_shapeType = soCollision::Shape_Sphere;
-            soCollisionHitData* hit = &m_hitData[idx];
-            soCollisionHitData::Simple* simple = &m_hitSimple[idx];
-            *simple = *hit;
+            m_hitSimple[idx] = m_hitData[idx];
             m_hitSimple[idx].m_height = soCollisionHitData::Height_Low;
             m_hitSimple[idx].m_nodeIndex = m_node[idx];
         }
