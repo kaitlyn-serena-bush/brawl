@@ -1161,6 +1161,13 @@ template <class T, s32 C>
 soArrayVector<T, C>::soArrayVector() : m_topIndex(0), m_lastIndex(0), m_size(0), m_isFull(false) { }
 #endif
 
+// SO_ARRAY_VECTOR_RESIZE_INLINE (opt-in): the four accessors the element constructor calls are inline, so they are emitted
+// where that constructor is instantiated (the stage hit objects).
+#ifdef SO_ARRAY_VECTOR_RESIZE_ACCESSORS_INLINE
+#define SO_ARRAY_VECTOR_RESIZE_INLINE inline
+#else
+#define SO_ARRAY_VECTOR_RESIZE_INLINE
+#endif
 // Individual member definitions permit explicit accessor instantiations.
 // BYTES: split-unit weak-copy ownership: Allow isolated callers to retain the existing helper owner.
 #ifndef SO_ARRAY_EXTERNAL_VECTOR_SIZE
@@ -1173,7 +1180,7 @@ s32 soArrayVector<T, C>::size() const {
 // BYTES: split-unit weak-copy ownership: Allow isolated callers to retain the existing helper owner.
 #ifndef SO_ARRAY_EXTERNAL_VECTOR_CAPACITY
 template <class T, s32 C>
-s32 soArrayVector<T, C>::capacity() const {
+SO_ARRAY_VECTOR_RESIZE_INLINE s32 soArrayVector<T, C>::capacity() const {
     return C;
 }
 #endif
@@ -1181,7 +1188,7 @@ s32 soArrayVector<T, C>::capacity() const {
 // BYTES: split-unit weak-copy ownership: Preserve the separately owned capacity check.
 #ifndef SO_ARRAY_EXTERNAL_VECTOR_IS_FULL
 template <class T, s32 C>
-bool soArrayVector<T, C>::isFull() const {
+SO_ARRAY_VECTOR_RESIZE_INLINE bool soArrayVector<T, C>::isFull() const {
     return m_isFull;
 }
 #endif
@@ -1197,12 +1204,12 @@ T& soArrayVector<T, C>::getArrayValueConst(s32 index) {
 }
 
 template <class T, s32 C>
-s32 soArrayVector<T, C>::getTopIndex() const {
+SO_ARRAY_VECTOR_RESIZE_INLINE s32 soArrayVector<T, C>::getTopIndex() const {
     return m_topIndex;
 }
 
 template <class T, s32 C>
-s32 soArrayVector<T, C>::getLastIndex() const {
+SO_ARRAY_VECTOR_RESIZE_INLINE s32 soArrayVector<T, C>::getLastIndex() const {
     return m_lastIndex;
 }
 
@@ -1251,5 +1258,8 @@ extern soArrayNull<soGeneralFlag<s32> > g_s32GeneralFlagArrayNull;
 
 #ifndef SO_ARRAY_VECTOR_PRIMARY_EXTERN
 template<class T, s32 C>
+#ifdef SO_ARRAY_VECTOR_DTOR_INLINE
+inline
+#endif
 soArrayVector<T,C>::~soArrayVector() { }
 #endif

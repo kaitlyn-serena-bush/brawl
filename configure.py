@@ -7941,7 +7941,7 @@ config.libs = [
             Object(Matching, "mo_stage/st_dxyorster/st_dxyorster.cpp"),
             Object(Matching, "mo_stage/st_dxyorster/gr_dxyorster.cpp"),
             Object(Matching, "mo_stage/st_dxyorster/gr_dxyorster_block.cpp"),
-            Object(Matching, "mo_stage/st_dxyorster/gr_dxyorster_blockpos.cpp"),
+            Object(NonMatching, "mo_stage/st_dxyorster/gr_dxyorster_blockpos.cpp"),
         ],
     },
     {

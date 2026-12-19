@@ -1,10 +1,10 @@
+#define SO_ARRAY_VECTOR_RESIZE_ACCESSORS_INLINE
 #define GR_YAKUMONO_FORWARD_YK // the original includes the yk headers after the ground classes, see gr_yakumono.h
 #define SO_ARRAY_SPLIT_VECTOR_CTOR
 #define SO_ARRAY_VECTOR_CTOR_SWEEP // the vector constructors are template-sweep functions here, see so_array.h
 #define SO_EFFECT_ARRAY_DTOR_EXTERN // the array base destructors are defined below (out of class: emitted in the template sweep)
 #define SO_ARRAY_FIXED_PURE_IS_NULL // BYTES: the native soArray/Contractible/Fixed vtables have a null isNull slot (no isNull copies)
 #define SO_ARRAY_VECTOR_NATIVE // BYTES: native declaration order of the array overriders (weak copy order of the hit-object arrays)
-#define SO_ARRAY_VECTOR_STAGE_ORDER // BYTES: ... in the order the stage RELs emit them, see so_array.h
 #define YK_STAGE_NO_BIND_TAIL // BYTES: the original soDamageTransactorNull vtable of this REL has no isBindStatus/isBuryStatus/isSpeedDamage slots
 #define MT_VEC3F_IMPLICIT_ASSIGN // BYTES: this unit copies Vec3f as an aggregate (word moves), see mt_vector.h
 #define YK_DATA_INLINE_CTOR // the ykData / ykDataGroup constructors are inline in this REL
