@@ -63,7 +63,7 @@ void grGWSceneFire::processAnim() {
     if (m_posGimmickWork != NULL) {
         for (u32 i = 0; i < 20; i++) {
             char name[0x88];
-            strcpy(name, "_FIRE_STEP_POSITION__");
+            strcpy(name, "");
             sprintf(name, "_FIRE_STEP_POSITION__%.2d", i + 1);
             getNodePosition(&m_posGimmickWork[i], 0, name);
         }
@@ -367,20 +367,27 @@ void grGWSceneFire::selectStep() {
 void grGWSceneFire::selectStepManhore() {
     u8* table = reinterpret_cast<u8*>(m_tblStep->getData(*m_ctrlStepWork));
     if (table != NULL) {
-        for (u32 i = 0; i != 20; i++) {
-            u8 entry = table[i & 0xFF];
-            if (entry < 15 && entry > 9) {
+        u32 i;
+        for (i = 0; i != 20; i++) {
+            switch (table[i & 0xFF]) {
+            case 10:
+            case 11:
+            case 12:
+            case 13:
+            case 14: {
                 StepNode* node = new (Heaps::StageInstance) StepNode;
                 if (node == NULL) {
                     return;
                 }
                 node->m_index = i;
                 m_steps.PushBack(node);
+                break;
+            }
             }
         }
         selectStepManhoreDetails();
         u32 count = m_steps.GetSize();
-        for (u32 i = 0; (i & 0xFF) != (count & 0xFF); i++) {
+        for (i = 0; (i & 0xFF) != (count & 0xFF); i++) {
             StepNode* node = &m_steps.GetFront();
             m_steps.Erase(m_steps.GetBeginIter());
             delete node;

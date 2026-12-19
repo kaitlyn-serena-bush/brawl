@@ -523,8 +523,9 @@ void grGWChefEtc::updateCallBack(float deltaFrame) {
 // The hit object: a capsule for each of the four chefs (the chef of the current place is the only one that is on), and the
 // attacks of the pans and of the chef.
 void grGWChefEtc::setHit() {
-    m_hitData = new (Heaps::StageInstance) soCollisionHitData[4];
-    m_hitSimple = new (Heaps::StageInstance) soCollisionHitData::Simple[4];
+    // The hit data arrays are raw allocations (no constructor runs), as in grDxGreensBlockPos::setHit.
+    m_hitData = reinterpret_cast<soCollisionHitData*>(new (Heaps::StageInstance) u8[sizeof(soCollisionHitData) * 4]);
+    m_hitSimple = reinterpret_cast<soCollisionHitData::Simple*>(new (Heaps::StageInstance) u8[sizeof(soCollisionHitData::Simple) * 4]);
     m_hitSet = new (Heaps::StageInstance) soSet<soCollisionHitData::Simple>;
     m_dataGroup = new (Heaps::StageInstance) ykDataGroup;
     m_data = new (Heaps::StageInstance) ykData;
