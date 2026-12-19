@@ -18,8 +18,8 @@
 #define SO_COLLISION_GROUP_MEMBERWISE_PAIRS // BYTES: the original copies eight word pairs of the group as two-word aggregates
 
 
-// TODO(link): updateYakumono is 99.45 percent, and the weak soArrayFixed isNull stubs and soArray destructors are
-// folded by the original linker (identical-code folding), so .text is 0x3C and .data 0x40 away from the original.
+// TODO(link): every function is exact; the text order is 4 runs (the soDamage constructor and destructor sit after the
+// soArrayFixed destructors in the original) and the .data order of the observer / transactor / ground vtables still differs.
 #include <so/so_array.h>
 // The original completes the collision arrays in this order before the attack part's clTarget vector, and the hit part
 // vector base before the search module's group vector: the template sweep emits the instances last completed first.
@@ -31,7 +31,11 @@ static_assert(sizeof(soArray<soCollisionHitPart>) == 0x4, "Class is wrong size!"
 static_assert(sizeof(soArray<soCollisionHitGroup>) == 0x4, "Class is wrong size!");
 #include <so/collision/so_collision_attack_part.h>
 static_assert(sizeof(soArrayVectorAbstract<soCollisionHitPart>) == 0x8, "Class is wrong size!");
+// The event, anim command, input and link headers come before the ground headers (the original's .data order).
+#include <so/event/so_event_system.h>
+#include <so/anim/so_anim_cmd_event_presenter.h>
 #include <ip/ip_null.h>
+#include <so/link/so_link_event_presenter.h>
 #include <gr/gr_calc_world_callback.h>
 #include <memory.h>
 #include <string.h>
