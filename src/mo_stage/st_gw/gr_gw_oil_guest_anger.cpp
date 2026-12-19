@@ -83,8 +83,6 @@ void grGWOilGuestAnger::setHit() {
 // ----- the angry man -----
 
 inline grGWOilGuestAngerM::grGWOilGuestAngerM(const char* taskName) : grGWOilGuestAnger(taskName) {
-    m_attackOn = 0;
-    m_dangerZone = -1;
     grCalcWorldCallBack* callback = &m_calcWorldCallBack;
     if (callback == NULL) {
         return;
@@ -236,6 +234,49 @@ void grGWOilGuestAngerM::updateCallBack(float deltaFrame) {
     }
 }
 
+// The angry man hurts with a fist: 13 percent, from 18 units over the guest, 10 wide, knocking fighters away.
+void grGWOilGuestAngerM::setAttack() {
+    if (m_attackOn != 1) {
+        soCollisionAttackData attack;
+        grGWAttackBits* bits = reinterpret_cast<grGWAttackBits*>(reinterpret_cast<u8*>(&attack) + 0x30);
+        attack.m_vector = 70;
+        attack.m_power = 13;
+        attack.m_reactionEffect = 70;
+        attack.m_reactionFix = 0;
+        attack.m_reactionAdd = 60;
+        bits->m_nodeIndex = 0;
+        bits->m_attribute = soCollisionAttackData::Attribute_Normal;
+        bits->m_targetSituation = 7;
+        attack.m_size = 10.0f;
+        bits->m_targetCategory = 0x3FF;
+        bits->m_targetLr = 0;
+        bits->m_targetPart = 0xF;
+        attack.m_offsetPos.m_x = 0.0f;
+        attack.m_offsetPos.m_y = 18.0f;
+        attack.m_offsetPos.m_z = 0.0f;
+        bits->m_setOffKind = 0;
+        bits->m_noScale = 0;
+        bits->m_soundLevel = soCollisionAttackData::Sound_Level_Large;
+        bits->m_soundAttribute = soCollisionAttackData::Sound_Attribute_Punch;
+        bits->m_isShieldable = 1;
+        bits->m_isReflectable = 0;
+        bits->m_isAbsorbable = 0;
+        bits->m_isDirect = 0;
+        bits->m_serialHitFrame = 60;
+        bits->m_isInvalidInvincible = 0;
+        bits->m_isInvalidXlu = 0;
+        bits->m_lrCheck = soCollisionAttackData::Lr_Check_Pos;
+        bits->m_isCatch = 0;
+        bits->m_noTeam = 0;
+        bits->m_noHitStop = 0;
+        bits->m_noEffect = 0;
+        bits->m_noTransaction = 0;
+        bits->m_shapeType = soCollision::Shape_Capsule;
+        m_yakumono->setAttack(0, 0, &attack);
+        m_attackOn = 1;
+    }
+}
+
 // The animation is split in parts: 0 is the angry one (only the visibility), 1 the rest (visibility and color), 2 hides.
 void grGWOilGuestAngerM::setMotion(u32 animId, bool loop, bool force, float* frameCount) {
     nw4r::g3d::ScnMdl* sceneMdl;
@@ -316,49 +357,6 @@ void grGWOilGuestAngerM::setMotion(u32 animId, bool loop, bool force, float* fra
     }
 }
 
-// The angry man hurts with a fist: 13 percent, from 18 units over the guest, 10 wide, knocking fighters away.
-void grGWOilGuestAngerM::setAttack() {
-    if (m_attackOn != 1) {
-        soCollisionAttackData attack;
-        grGWAttackBits* bits = reinterpret_cast<grGWAttackBits*>(reinterpret_cast<u8*>(&attack) + 0x30);
-        attack.m_reactionEffect = 70;
-        attack.m_reactionFix = 0;
-        attack.m_reactionAdd = 60;
-        attack.m_power = 13;
-        attack.m_vector = 70;
-        bits->m_nodeIndex = 0;
-        bits->m_attribute = soCollisionAttackData::Attribute_Normal;
-        bits->m_targetSituation = 7;
-        attack.m_size = 10.0f;
-        bits->m_targetCategory = 0x3FF;
-        bits->m_targetLr = 0;
-        bits->m_targetPart = 0xF;
-        attack.m_offsetPos.m_x = 0.0f;
-        attack.m_offsetPos.m_y = 18.0f;
-        attack.m_offsetPos.m_z = 0.0f;
-        bits->m_setOffKind = 0;
-        bits->m_noScale = 0;
-        bits->m_soundLevel = soCollisionAttackData::Sound_Level_Large;
-        bits->m_soundAttribute = soCollisionAttackData::Sound_Attribute_Punch;
-        bits->m_isShieldable = 1;
-        bits->m_isReflectable = 0;
-        bits->m_isAbsorbable = 0;
-        bits->m_serialHitFrame = 60;
-        bits->m_isDirect = 0;
-        bits->m_isInvalidInvincible = 0;
-        bits->m_isInvalidXlu = 0;
-        bits->m_lrCheck = soCollisionAttackData::Lr_Check_Pos;
-        bits->m_isCatch = 0;
-        bits->m_noTeam = 0;
-        bits->m_noHitStop = 0;
-        bits->m_noEffect = 0;
-        bits->m_noTransaction = 0;
-        bits->m_shapeType = soCollision::Shape_Capsule;
-        m_yakumono->setAttack(0, 0, &attack);
-        m_attackOn = 1;
-    }
-}
-
 // The frame of the color animation (0 when the ground has none).
 float grGWOilGuestAngerM::getMotionFrameMatCol() {
     gfModelAnimation* modelAnim = *m_modelAnims;
@@ -371,8 +369,6 @@ float grGWOilGuestAngerM::getMotionFrameMatCol() {
 // ----- the angry woman -----
 
 inline grGWOilGuestAngerW::grGWOilGuestAngerW(const char* taskName) : grGWOilGuestAnger(taskName) {
-    m_attackOn = 0;
-    m_dangerZone = -1;
     m_timerTurn = 0.0f;
     grCalcWorldCallBack* callback = &m_calcWorldCallBack;
     if (callback == NULL) {
@@ -579,8 +575,8 @@ void grGWOilGuestAngerW::setAttack() {
         bits->m_isShieldable = 1;
         bits->m_isReflectable = 0;
         bits->m_isAbsorbable = 0;
-        bits->m_serialHitFrame = 60;
         bits->m_isDirect = 0;
+        bits->m_serialHitFrame = 60;
         bits->m_isInvalidInvincible = 0;
         bits->m_isInvalidXlu = 0;
         bits->m_lrCheck = soCollisionAttackData::Lr_Check_Pos;
