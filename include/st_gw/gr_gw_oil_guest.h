@@ -31,7 +31,7 @@ public:
     grGWOilGuest(const char* taskName);
     virtual ~grGWOilGuest();
     virtual void update(float deltaFrame);
-    virtual void onDamage(int index, soDamage* damage, soDamageAttackerInfo* attackerInfo);
+    virtual void onDamage(int index, const soDamage& damage, soDamageAttackerInfo* attackerInfo);
     virtual void updateCallBack(float deltaFrame);
     virtual void setSceneIDWork(u8* scene);
     virtual void setSceneID(u8 scene);

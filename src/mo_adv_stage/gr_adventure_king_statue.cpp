@@ -195,7 +195,7 @@ public:
     virtual void startup(gfArchive* data, u32 unk1, gfSceneRoot::LayerType layerType);
     virtual void update(float deltaFrame);
     virtual void setAttackMoveGround();
-    virtual void onDamage(int index, soDamage* damage, soDamageAttackerInfo* attackerInfo);
+    virtual void onDamage(int index, const soDamage& damage, soDamageAttackerInfo* attackerInfo);
 };
 static_assert(sizeof(grAdventurKingStatue) == 0x1C4, "Class is wrong size!");
 
@@ -402,7 +402,7 @@ void grAdventurKingStatue::setAttackMoveGround() {
     grYakumono::setAttackGimmick(0, 0, m_statueData->m_attackData.m_nodeIndex, &m_statueData->m_attackData, &details);
 }
 
-void grAdventurKingStatue::onDamage(int index, soDamage* damage, soDamageAttackerInfo* attackerInfo) {
+void grAdventurKingStatue::onDamage(int index, const soDamage& damage, soDamageAttackerInfo* attackerInfo) {
     clearAttackerInfo();
     grYakumono::onDamage(index, damage, attackerInfo);
 }

@@ -266,7 +266,7 @@ void grJungleAshiba05A::requestActive() {
     }
 }
 
-void grJungleAshiba05A::onDamage(int index, soDamage* damage, soDamageAttackerInfo* attackerInfo) {
+void grJungleAshiba05A::onDamage(int index, const soDamage& damage, soDamageAttackerInfo* attackerInfo) {
     float* data = static_cast<float*>(getStageData());
     if (data != NULL) {
         m_yakumono->getDamage();

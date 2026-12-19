@@ -55,7 +55,7 @@ public:
     virtual ~grAdventureAttackSwitch();
     virtual void update(float deltaFrame);
     virtual void startup(gfArchive* data, u32 unk1, gfSceneRoot::LayerType layerType);
-    virtual void onDamage(int index, soDamage* damage, soDamageAttackerInfo* attackerInfo);
+    virtual void onDamage(int index, const soDamage& damage, soDamageAttackerInfo* attackerInfo);
     virtual void setOn(int isTrigger);
     virtual void setOff(int isTrigger);
 

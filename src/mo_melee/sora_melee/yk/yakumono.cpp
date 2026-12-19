@@ -105,7 +105,7 @@ float Yakumono::getHitPosX(int index) {
 
 void Yakumono::onDamage(int index, soDamage* damage, soDamageAttackerInfo* attackerInfo) {
     if (!damage->m_attackData.m_noTransaction) {
-        m_ground->onDamage(index, damage, attackerInfo);
+        m_ground->onDamage(index, *damage, attackerInfo);
     }
 }
 

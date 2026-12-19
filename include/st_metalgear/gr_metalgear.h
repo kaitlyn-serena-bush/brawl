@@ -213,7 +213,7 @@ public:
     virtual ~grMetalgearWall();
     virtual void processAnim();
     virtual void update(float deltaFrame);
-    virtual void onDamage(int index, soDamage* damage, soDamageAttackerInfo* attackerInfo);
+    virtual void onDamage(int index, const soDamage& damage, soDamageAttackerInfo* attackerInfo);
     virtual void updateYakumono(float deltaFrame);
     virtual void updateBreak(float deltaFrame);
     virtual void updateShake(float deltaFrame);

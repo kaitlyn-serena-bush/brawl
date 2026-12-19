@@ -208,10 +208,10 @@ bool grPlanktonAshibaLeft::setNode() {
 }
 
 // A hit turns the leaf (a hard hit twice as far); it changes the direction it turns at its limits.
-void grPlanktonAshibaLeft::onDamage(int index, soDamage* damage, soDamageAttackerInfo* attackerInfo) {
+void grPlanktonAshibaLeft::onDamage(int index, const soDamage& damage, soDamageAttackerInfo* attackerInfo) {
     stPlanktonData* data = static_cast<stPlanktonData*>(getStageData());
     if (data != NULL) {
-        float amount = damage->unk4;
+        float amount = damage.unk4;
         m_yakumono->getDamage();
         if (amount != 0.0f) {
             Vec3f next;

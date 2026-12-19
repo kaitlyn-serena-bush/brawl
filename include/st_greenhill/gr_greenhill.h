@@ -80,7 +80,7 @@ public:
     virtual ~grGreenhillBreak();
     virtual void update(float deltaFrame);
     virtual bool setNode();
-    virtual void onDamage(int index, soDamage* damage, soDamageAttackerInfo* attackerInfo);
+    virtual void onDamage(int index, const soDamage& damage, soDamageAttackerInfo* attackerInfo);
     static grGreenhillBreak* create(int mdlIndex, const char* nodeName, const char* taskName);
     virtual void updateJoint(float deltaFrame);
     virtual void updateYakumono(float deltaFrame);
@@ -122,7 +122,7 @@ public:
     grGreenhillCheck(const char* taskName);
     virtual ~grGreenhillCheck();
     virtual void update(float deltaFrame);
-    virtual void onDamage(int index, soDamage* damage, soDamageAttackerInfo* attackerInfo);
+    virtual void onDamage(int index, const soDamage& damage, soDamageAttackerInfo* attackerInfo);
     static grGreenhillCheck* create(int mdlIndex, const char* nodeName, const char* taskName);
     virtual void updateYakumono(float deltaFrame);
     virtual void updateActive(float deltaFrame);

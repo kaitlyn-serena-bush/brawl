@@ -532,7 +532,7 @@ inline void grMarioPastBlockPosLite::setHatenaHideBlockCollision(u32 index, int 
 }
 
 // A fighter hits a block from below (the damage record tells which hit sphere of the row it was).
-inline void grMarioPastBlockPosLite::onDamage(int index, soDamage* damage, soDamageAttackerInfo* attackerInfo) {
+inline void grMarioPastBlockPosLite::onDamage(int index, const soDamage& damage, soDamageAttackerInfo* attackerInfo) {
     u32 num = m_num;
     if (static_cast<u32>(index) < num && m_blocks != NULL && m_joints != NULL) {
         stMarioPastBlockDt* block = NULL;
@@ -540,7 +540,7 @@ inline void grMarioPastBlockPosLite::onDamage(int index, soDamage* damage, soDam
         int i = 0;
         stMarioPastBlockDt* b = m_blocks;
         for (; num != 0; num--) {
-            if (static_cast<u32>(index) == b->m_row && reinterpret_cast<u8*>(damage)[0x35] == b->m_index) {
+            if (static_cast<u32>(index) == b->m_row && reinterpret_cast<const u8*>(&damage)[0x35] == b->m_index) {
                 block = &m_blocks[i];
                 joint = reinterpret_cast<grCollisionJoint*>(reinterpret_cast<u8*>(m_joints) + i * 0x60);
                 break;
@@ -962,7 +962,7 @@ inline void blockPosForceUse() {
     g->initCollisionJoint();
     g->initYaku();
     g->drawProcBlocks();
-    g->onDamage(0, NULL, NULL);
+    g->onDamage(0, *static_cast<soDamage*>(NULL), NULL);
     g->receiveCollMsg_Heading(NULL, NULL, false);
     g->startup(NULL, 0, gfSceneRoot::LayerType(0));
 }

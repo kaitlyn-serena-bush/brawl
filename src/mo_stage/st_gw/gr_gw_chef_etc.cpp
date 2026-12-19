@@ -674,15 +674,15 @@ void grGWChefEtc::onInflict(const soCollisionLog* log, u32 unk, float damage) {
 }
 
 // The chef was hit: when his strength is used up he flies away from his place to a random place of the border of the camera.
-void grGWChefEtc::onDamage(int index, soDamage* damage, soDamageAttackerInfo* attackerInfo) {
-    float power = damage->unk4;
+void grGWChefEtc::onDamage(int index, const soDamage& damage, soDamageAttackerInfo* attackerInfo) {
+    float power = damage.unk4;
     m_yakumono->getDamage();
     m_hpChef = m_hpChef - power;
     if (m_hpChef < 0.0f) {
         m_stateChef = 8;
         m_timerChef = 120.0f;
         disableHit(m_posChef, 0);
-        if (damage->unk7c == -1.0f) {
+        if (damage.unk7c == -1.0f) {
             Vec3f* limit = m_posLimitWork;
             float r = randf();
             m_posEnd.m_x = limit[0].m_x;

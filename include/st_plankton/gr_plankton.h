@@ -139,7 +139,7 @@ public:
     virtual void updateCallBack(float deltaFrame);
     virtual void setLeafData(stPlanktonLeaf* leaf) { m_leaf = leaf; }
     virtual bool setNode();
-    virtual void onDamage(int index, soDamage* damage, soDamageAttackerInfo* attackerInfo);
+    virtual void onDamage(int index, const soDamage& damage, soDamageAttackerInfo* attackerInfo);
     virtual void receiveCollMsg_Landing(grCollStatus* collStatus, grCollisionJoint* collisionJoint, bool isFirstContact);
     static grPlanktonAshiba* create(int mdlIndex, const char* tgtNodeName, const char* taskName);
 };
@@ -170,7 +170,7 @@ public:
     virtual void updateRot(float deltaFrame);
     virtual void updateCallback(u32 index);
     virtual bool setNode();
-    virtual void onDamage(int index, soDamage* damage, soDamageAttackerInfo* attackerInfo);
+    virtual void onDamage(int index, const soDamage& damage, soDamageAttackerInfo* attackerInfo);
     virtual void setTgtNodeTop(const char* name);
     virtual const char* getTgtNodeTop() { return m_tgtNodeTop; }
     virtual void initAshibaData();

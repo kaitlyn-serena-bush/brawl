@@ -139,7 +139,7 @@ class grCrayonYakumonoH : public grCrayonYakumono {
     virtual void startup(gfArchive* data, u32 unk1, gfSceneRoot::LayerType layerType);
     virtual void processFixPosition();
     virtual void update(float deltaFrame);
-    virtual void onDamage(int index, soDamage* damage, soDamageAttackerInfo* attackerInfo);
+    virtual void onDamage(int index, const soDamage& damage, soDamageAttackerInfo* attackerInfo);
     virtual void setPosLimitWork(float *posLimitWork) { m_posLimitWork = posLimitWork; }
     void setLinearHeiho(s32 p1, UnkHeihoStruct p2);
     void setFallHeiho(UnkHeihoStruct p1, UnkHeihoStruct p2, s32 p3);

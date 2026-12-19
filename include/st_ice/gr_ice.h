@@ -340,7 +340,7 @@ public:
     grIceTurara(const char* taskName) __attribute__((never_inline));
     virtual ~grIceTurara();
     virtual void update(float deltaFrame);
-    virtual void onDamage(int index, soDamage* damage, soDamageAttackerInfo* attackerInfo);
+    virtual void onDamage(int index, const soDamage& damage, soDamageAttackerInfo* attackerInfo);
     virtual void updateYakumono(float deltaFrame);
     virtual void updateActive(float deltaFrame);
     virtual void updateCallBack(float deltaFrame);
@@ -378,7 +378,7 @@ public:
     grIceBreak(const char* taskName) __attribute__((never_inline));
     virtual ~grIceBreak();
     virtual void update(float deltaFrame);
-    virtual void onDamage(int index, soDamage* damage, soDamageAttackerInfo* attackerInfo);
+    virtual void onDamage(int index, const soDamage& damage, soDamageAttackerInfo* attackerInfo);
     virtual void updateYakumono(float deltaFrame);
     virtual void updatePreBuild(float deltaFrame);
     virtual void updateShake(float deltaFrame);

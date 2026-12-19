@@ -71,7 +71,7 @@ public:
     virtual void startup(gfArchive* data, u32 unk1, gfSceneRoot::LayerType layerType);
     virtual void setSimpleEffectVisibleProduction();
     virtual void setInitializeFlag();
-    virtual void onDamage(int index, soDamage* damage, soDamageAttackerInfo* attackerInfo);
+    virtual void onDamage(int index, const soDamage& damage, soDamageAttackerInfo* attackerInfo);
 
     static grAdventureAttackSwitchOnce* create(s16 mdlIndex, bool* isOn, const char* taskName);
 };

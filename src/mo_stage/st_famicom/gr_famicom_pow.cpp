@@ -341,7 +341,7 @@ void grFamicomPow::pow() {
     }
 }
 
-void grFamicomPow::onDamage(int index, soDamage* damage, soDamageAttackerInfo* attackerInfo) {
+void grFamicomPow::onDamage(int index, const soDamage& damage, soDamageAttackerInfo* attackerInfo) {
     pow();
 }
 

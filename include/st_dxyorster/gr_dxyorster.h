@@ -94,7 +94,7 @@ public:
     virtual void update(float deltaFrame);
     virtual void updateYakumono(float deltaFrame);
     virtual bool setNode();
-    virtual void onDamage(int index, soDamage* damage, soDamageAttackerInfo* attackerInfo);
+    virtual void onDamage(int index, const soDamage& damage, soDamageAttackerInfo* attackerInfo);
     virtual void setPosGimmickWork(Vec3f* posGimmickWork) { m_posGimmickWork = posGimmickWork; }
     virtual void setDmgWork(u8* dmgWork) { m_dmgWork = dmgWork; }
     static grDxYorsterBlockPos* create(int mdlIndex, const char* tgtNodeName, const char* taskName);

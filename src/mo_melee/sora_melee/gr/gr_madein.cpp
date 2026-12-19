@@ -465,15 +465,15 @@ bool grMadein::isFrameOffset(float offset) {
     return false;
 }
 
-void grMadein::onDamage(int index, soDamage* damage, soDamageAttackerInfo* attackerInfo) {
+void grMadein::onDamage(int index, const soDamage& damage, soDamageAttackerInfo* attackerInfo) {
     if (attackerInfo->m_indirectSoKind == 0) {
         int playerNo = g_ftManager->getPlayerNo(attackerInfo->m_indirectEntryId);
         if (playerNo != -1) {
             m_hitPointInfo->m_lastPlayerHit = playerNo;
-            m_hitPointInfo->m_lastDamageTaken = damage->unk4; // damageAdd
-            m_hitPointInfo->m_lastSide = damage->unk7c; // lr
-            m_hitPointInfo->m_hitPos = reinterpret_cast<Vec3f&>(damage->unk80); // pos
-            m_hitPointInfo->m_lastSpeed = reinterpret_cast<Vec2f&>(damage->unk8c); // speed
+            m_hitPointInfo->m_lastDamageTaken = damage.unk4; // damageAdd
+            m_hitPointInfo->m_lastSide = damage.unk7c; // lr
+            m_hitPointInfo->m_hitPos = reinterpret_cast<const Vec3f&>(damage.unk80); // pos
+            m_hitPointInfo->m_lastSpeed = reinterpret_cast<const Vec2f&>(damage.unk8c); // speed
             m_isHit = true;
         }
     }

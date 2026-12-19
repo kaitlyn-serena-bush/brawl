@@ -200,7 +200,7 @@ void grJungleAshiba08::setHit() {
     setYakumono(yakumono);
 }
 
-void grJungleAshiba08::onDamage(int index, soDamage* damage, soDamageAttackerInfo* attackerInfo) {
+void grJungleAshiba08::onDamage(int index, const soDamage& damage, soDamageAttackerInfo* attackerInfo) {
     if (m_stateWork != NULL) {
         m_yakumono->getDamage();
         *m_stateWork = 1;

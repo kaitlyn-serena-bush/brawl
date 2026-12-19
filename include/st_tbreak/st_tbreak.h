@@ -38,7 +38,7 @@ public:
     virtual ~grTargetBreak();
 
     // A hit on the target is remembered for the stage (the damage taken, the attacker and where it came from).
-    virtual void onDamage(int index, soDamage* damage, soDamageAttackerInfo* attackerInfo);
+    virtual void onDamage(int index, const soDamage& damage, soDamageAttackerInfo* attackerInfo);
 
     void thisIsTarget() __attribute__((never_inline));
     void targetBroken() __attribute__((never_inline));

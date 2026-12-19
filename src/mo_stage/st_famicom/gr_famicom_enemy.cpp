@@ -756,8 +756,8 @@ void grFamicomEnemy::setHit() {
 
 // A fighter hit the enemy from the side it is looking at or from behind: the side the hit came from is remembered, and a
 // walking enemy turns around (the rest of the states do nothing).
-void grFamicomEnemy::onDamage(int index, soDamage* damage, soDamageAttackerInfo* attackerInfo) {
-    m_hitDir = damage->unk7c;
+void grFamicomEnemy::onDamage(int index, const soDamage& damage, soDamageAttackerInfo* attackerInfo) {
+    m_hitDir = damage.unk7c;
     switch (m_state) {
     case 0:
     case 1:
@@ -784,7 +784,7 @@ void grFamicomEnemy::onDamage(int index, soDamage* damage, soDamageAttackerInfo*
     default:
         return;
     }
-    if (damage->unk7c == -1.0f) {
+    if (damage.unk7c == -1.0f) {
         if (m_enemyData[m_index].m_dir == 1) {
             m_turnState = 1;
         } else {

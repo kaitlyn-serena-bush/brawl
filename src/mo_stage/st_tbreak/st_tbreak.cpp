@@ -635,11 +635,11 @@ void grTargetBreak::targetBroken() {
 
 // HYPOTHESIS: the hit is only written down for the stage: the attacker is unknown, the damage, the side and the
 // hit position are kept, and the hit flag is set.
-void grTargetBreak::onDamage(int index, soDamage* damage, soDamageAttackerInfo* attackerInfo) {
+void grTargetBreak::onDamage(int index, const soDamage& damage, soDamageAttackerInfo* attackerInfo) {
     m_hitPointInfo->m_lastPlayerHit = -1;
-    m_hitPointInfo->m_lastDamageTaken = damage->m_damageAdd;
-    m_hitPointInfo->m_lastSide = damage->m_lr;
-    m_hitPointInfo->m_hitPos = damage->m_pos;
-    m_hitPointInfo->m_lastSpeed = damage->m_speed;
+    m_hitPointInfo->m_lastDamageTaken = damage.m_damageAdd;
+    m_hitPointInfo->m_lastSide = damage.m_lr;
+    m_hitPointInfo->m_hitPos = damage.m_pos;
+    m_hitPointInfo->m_lastSpeed = damage.m_speed;
     m_isHit = true;
 }

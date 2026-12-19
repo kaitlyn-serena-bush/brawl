@@ -242,11 +242,11 @@ void grPalutenaAshiba::updatePreBuild(float deltaFrame) {
         }
         if (!(unk154 < data->platformRespawnFrames - data->platformStretchFrames)) {
             float rate = (unk154 - (data->platformRespawnFrames - data->platformStretchFrames)) / data->platformStretchFrames;
+            float grown = palutenaClamp(rate, 0.001f, 1.0f);
             m_scale.m_x = 1.0f;
             m_scale.m_z = 1.0f;
             m_offset.m_x = 0.0f;
             m_offset.m_z = 0.0f;
-            float grown = palutenaClamp(rate, 0.001f, 1.0f);
             m_scale.m_y = grown;
             m_offset.m_y = grown * 6.0f + -6.0f;
             *m_hpWork = data->m_hp;
@@ -588,8 +588,8 @@ void grPalutenaAshiba::setMotionCommon(u32 animId, bool loop, bool force, float*
 }
 
 // A fighter hit the platform: it loses life.
-void grPalutenaAshiba::onDamage(int index, soDamage* damage, soDamageAttackerInfo* attackerInfo) {
-    float amount = damage->unk4;
+void grPalutenaAshiba::onDamage(int index, const soDamage& damage, soDamageAttackerInfo* attackerInfo) {
+    float amount = damage.unk4;
     m_yakumono->getDamage();
     *m_hpWork = *m_hpWork - amount;
     if (*m_hpWork < 0.0f) {

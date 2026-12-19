@@ -40,7 +40,7 @@ public:
     grMansionPillar(const char* taskName);
     virtual ~grMansionPillar();
     virtual void update(float deltaFrame);
-    virtual void onDamage(int index, soDamage* damage, soDamageAttackerInfo* attackerInfo);
+    virtual void onDamage(int index, const soDamage& damage, soDamageAttackerInfo* attackerInfo);
     virtual void updateYakumono(float deltaFrame);
     virtual void updateShake(float deltaFrame);
     virtual void updateDestroy(float deltaFrame);

@@ -339,7 +339,7 @@ public:
     grVillageBalloon(const char* taskName);
     virtual ~grVillageBalloon();
     virtual void processFixPosition();
-    virtual void onDamage(int index, soDamage* damage, soDamageAttackerInfo* attackerInfo);
+    virtual void onDamage(int index, const soDamage& damage, soDamageAttackerInfo* attackerInfo);
     virtual bool setNode();
     virtual void updateYakumono(float deltaFrame);
     virtual void updateMove(float deltaFrame);

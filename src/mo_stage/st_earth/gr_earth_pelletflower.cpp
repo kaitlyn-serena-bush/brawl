@@ -316,11 +316,11 @@ void grEarthPelletFlower::setMotion(u32 animId, bool loop, bool force, float* fr
 
 // A hit takes the hit points of the part that was hit (the second hit sphere is the flower, the first the pellet): the
 // pellet is gone (4) when one of the two is used up.
-void grEarthPelletFlower::onDamage(int index, soDamage* damage, soDamageAttackerInfo* attackerInfo) {
+void grEarthPelletFlower::onDamage(int index, const soDamage& damage, soDamageAttackerInfo* attackerInfo) {
     if (m_pelletData != NULL) {
-        float amount = damage->unk4;
+        float amount = damage.unk4;
         m_yakumono->getDamage();
-        if (damage->unk35 == 0) {
+        if (damage.unk35 == 0) {
             m_pelletData->unk0C = m_pelletData->unk0C - amount;
             if (m_pelletData->unk0C < 0.0f) {
                 m_pelletData->unk0C = 0.0f;

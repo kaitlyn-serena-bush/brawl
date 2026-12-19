@@ -271,7 +271,7 @@ public:
     grEarthOniyon(const char* taskName) __attribute__((never_inline));
     virtual ~grEarthOniyon();
     virtual void update(float deltaFrame);
-    virtual void onDamage(int index, soDamage* damage, soDamageAttackerInfo* attackerInfo);
+    virtual void onDamage(int index, const soDamage& damage, soDamageAttackerInfo* attackerInfo);
     virtual void updateYakumono(float deltaFrame);
     virtual void updateMove(float deltaFrame);
     virtual void updateCallBack(float deltaFrame);
@@ -349,7 +349,7 @@ public:
     virtual ~grEarthPelletFlower();
     virtual void processAnim();
     virtual void update(float deltaFrame);
-    virtual void onDamage(int index, soDamage* damage, soDamageAttackerInfo* attackerInfo);
+    virtual void onDamage(int index, const soDamage& damage, soDamageAttackerInfo* attackerInfo);
     virtual void updateYakumono(float deltaFrame);
     virtual void updateState(float deltaFrame);
     virtual void updateMotion(float deltaFrame);

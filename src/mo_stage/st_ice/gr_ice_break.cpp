@@ -241,10 +241,10 @@ void grIceBreak::setHit() {
 
 // The floor was hit: its hit points go down (by the damage, multiplied by the factor of the stage data). When the last one is
 // gone it breaks (the effect, the sound, no collision) for the time of the stage data.
-void grIceBreak::onDamage(int index, soDamage* damage, soDamageAttackerInfo* attackerInfo) {
+void grIceBreak::onDamage(int index, const soDamage& damage, soDamageAttackerInfo* attackerInfo) {
     stIceData* data = static_cast<stIceData*>(getStageData());
     if (data != NULL) {
-        float amount = damage->unk4;
+        float amount = damage.unk4;
         m_yakumono->getDamage();
         float hp = m_hp - amount * data->unk10;
         m_hp = hp;

@@ -179,9 +179,9 @@ bool grDxYorsterBlockPos::setNode() {
 }
 
 // A fighter hit one of the blocks: the stage learns which one from the damage record.
-void grDxYorsterBlockPos::onDamage(int index, soDamage* damage, soDamageAttackerInfo* attackerInfo) {
+void grDxYorsterBlockPos::onDamage(int index, const soDamage& damage, soDamageAttackerInfo* attackerInfo) {
     m_yakumono->getDamage();
     if (m_dmgWork != NULL) {
-        m_dmgWork[reinterpret_cast<u8*>(damage)[0x35]] = 1;
+        m_dmgWork[reinterpret_cast<const u8*>(&damage)[0x35]] = 1;
     }
 }

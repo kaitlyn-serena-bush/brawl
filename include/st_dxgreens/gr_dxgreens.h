@@ -97,7 +97,7 @@ public:
     virtual void setBlockDataWork(stDxGreensBlockData* blockData) { m_blockData = blockData; }
     virtual void setBlockPosWork(Vec3f* posBlock) { m_posBlock = posBlock; }
     virtual bool setNode();
-    virtual void onDamage(int index, soDamage* damage, soDamageAttackerInfo* attackerInfo);
+    virtual void onDamage(int index, const soDamage& damage, soDamageAttackerInfo* attackerInfo);
     static grDxGreensBlockPos* create(int mdlIndex, const char* tgtNodeName, const char* taskName);
 };
 static_assert(sizeof(grDxGreensBlockPos) == 0x288, "Class is wrong size!");

@@ -614,8 +614,8 @@ bool grEarthOniyon::isTakeOff() {
 
 // A pellet that hits the oniyon takes some of its life: the oniyon leaves when none is left, and an item (a pellet of the
 // stage) that hits it makes the items.
-void grEarthOniyon::onDamage(int index, soDamage* damage, soDamageAttackerInfo* attackerInfo) {
-    float amount = damage->unk4;
+void grEarthOniyon::onDamage(int index, const soDamage& damage, soDamageAttackerInfo* attackerInfo) {
+    float amount = damage.unk4;
     m_yakumono->getDamage();
     m_hp = m_hp - amount;
     if (m_hp < 0.0f) {

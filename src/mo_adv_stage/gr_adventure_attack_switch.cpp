@@ -120,10 +120,10 @@ void grAdventureAttackSwitch::setOff(int isTrigger) {
     m_coolTime = 5.0f;
 }
 
-void grAdventureAttackSwitch::onDamage(int index, soDamage* damage, soDamageAttackerInfo* attackerInfo) {
+void grAdventureAttackSwitch::onDamage(int index, const soDamage& damage, soDamageAttackerInfo* attackerInfo) {
     if (!(m_coolTime > 0.0f)) {
-        if (grYakumono::isEnableAttackPersonAttacked((u32)damage, (u32)attackerInfo, (u32)&m_data->m_hit) &&
-            damage->unk4 > 0.0f) {
+        if (grYakumono::isEnableAttackPersonAttacked((u32)&damage, (u32)attackerInfo, (u32)&m_data->m_hit) &&
+            damage.unk4 > 0.0f) {
             setOn(true);
         }
     }

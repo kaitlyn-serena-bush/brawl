@@ -314,7 +314,7 @@ void grDxGreensBlockPos::setAttack(u8 column, u8 row) {
 
 // A fighter hit one of the blocks (the index of the hit sphere tells which one): it breaks, the stage shakes and the hit
 // sphere is switched off.
-void grDxGreensBlockPos::onDamage(int index, soDamage* damage, soDamageAttackerInfo* attackerInfo) {
+void grDxGreensBlockPos::onDamage(int index, const soDamage& damage, soDamageAttackerInfo* attackerInfo) {
     m_yakumono->getDamage();
     disableHit(index, 0);
     u8 column;

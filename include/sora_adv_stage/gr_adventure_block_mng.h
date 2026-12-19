@@ -68,7 +68,7 @@ public:
     virtual bool getInitializeInfo(int initializeInfo);
     virtual void invalidatedByCameraClipping();
     virtual void dbDispInvalidatedByCameraClippingSphere();
-    virtual void onDamage(int index, soDamage* damage, soDamageAttackerInfo* attackerInfo);
+    virtual void onDamage(int index, const soDamage& damage, soDamageAttackerInfo* attackerInfo);
     virtual void requestBuild(u8 index);
     virtual void requestBuild(grGimmickBlock* block);
     virtual void requestBreak(u8 index);

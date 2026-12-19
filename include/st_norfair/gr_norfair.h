@@ -114,7 +114,7 @@ public:
     grNorfairDoor(const char* taskName);
     virtual ~grNorfairDoor();
     virtual void update(float deltaFrame);
-    virtual void onDamage(int index, soDamage* damage, soDamageAttackerInfo* attackerInfo);
+    virtual void onDamage(int index, const soDamage& damage, soDamageAttackerInfo* attackerInfo);
     virtual void setEventIDWork(u8* eventIDWork) { m_eventIDWork = eventIDWork; }
     virtual void updateActive(float deltaFrame);
     virtual void updateCallBack(float deltaFrame);

@@ -181,7 +181,7 @@ void grYakumono::setYakumono(Yakumono* yakumono) {
     }
 }
 
-void grYakumono::onDamage(int index, soDamage* damage, soDamageAttackerInfo* attackerInfo) {
+void grYakumono::onDamage(int index, const soDamage& damage, soDamageAttackerInfo* attackerInfo) {
     m_yakumono->getDamage();
 }
 

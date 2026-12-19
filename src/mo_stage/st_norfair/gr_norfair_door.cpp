@@ -335,7 +335,7 @@ void grNorfairDoor::setHit() {
 #pragma opt_loop_invariants off
 
 // BYTES: the original defines it inline (weak), after the other members: it is emitted behind setHit with the weak virtuals.
-inline void grNorfairDoor::onDamage(int index, soDamage* damage, soDamageAttackerInfo* attackerInfo) {
+inline void grNorfairDoor::onDamage(int index, const soDamage& damage, soDamageAttackerInfo* attackerInfo) {
     m_yakumono->getDamage();
     setMotion(0, false, false, &m_frameCount);
     setEnableCollisionStatus(false);

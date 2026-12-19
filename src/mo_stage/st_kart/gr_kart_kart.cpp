@@ -1064,8 +1064,8 @@ void grKartAttack::setAttackSide() {
 
 // A fighter hit the kart: it loses life, is hit (state 4) and, when the life is gone, is thrown away to the side the fighter
 // came from (5 / 6).
-void grKartAttack::onDamage(int index, soDamage* damage, soDamageAttackerInfo* attackerInfo) {
-    float amount = damage->unk4;
+void grKartAttack::onDamage(int index, const soDamage& damage, soDamageAttackerInfo* attackerInfo) {
+    float amount = damage.unk4;
     m_yakumono->getDamage();
     if (amount != 0.0f) {
         m_kart->m_life = m_kart->m_life - amount;
@@ -1075,7 +1075,7 @@ void grKartAttack::onDamage(int index, soDamage* damage, soDamageAttackerInfo* a
         if (m_kart->m_life == 0.0f) {
             disableHit(0, 0);
             disableAttack(0);
-            float lr = damage->unk7c;
+            float lr = damage.unk7c;
             m_attackEnabled = 0;
             if (lr > 0.0f) {
                 m_kart->m_state = 5;

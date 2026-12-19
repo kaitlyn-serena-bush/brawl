@@ -275,7 +275,7 @@ __ct__129ykNormal<38soCollisionAttackModuleBuildConfigNull,76soCollisionHitModul
 updateBlocks__23grMarioPastBlockPosLiteFf = .text:0x000091D8; // type:function size:0x604
 makeItem__23grMarioPastBlockPosLiteFP18stMarioPastBlockDt = .text:0x000097DC; // type:function size:0x10C
 setHatenaHideBlockCollision__23grMarioPastBlockPosLiteFUli = .text:0x000098E8; // type:function size:0xC0
-onDamage__23grMarioPastBlockPosLiteFiP8soDamageP20soDamageAttackerInfo = .text:0x000099A8; // type:function size:0x35C
+onDamage__23grMarioPastBlockPosLiteFiRC8soDamageP20soDamageAttackerInfo = .text:0x000099A8; // type:function size:0x35C
 receiveCollMsg_Heading__23grMarioPastBlockPosLiteFP12grCollStatusP16grCollisionJointb = .text:0x00009D04; // type:function size:0x34C
 drawBlocks__18stMarioPastBlockDtFiP18stMarioPastBlockDtPUsi = .text:0x0000A050; // type:function size:0x490
 countDrawNum__18stMarioPastBlockDtFiP18stMarioPastBlockDtPiPiPUsPUs = .text:0x0000A4E0; // type:function size:0x144

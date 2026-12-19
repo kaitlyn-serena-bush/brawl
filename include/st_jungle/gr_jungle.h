@@ -189,7 +189,7 @@ public:
     virtual void update(float deltaFrame);
     virtual void updateCallBack(float deltaFrame);
     virtual bool setNode();
-    virtual void onDamage(int index, soDamage* damage, soDamageAttackerInfo* attackerInfo);
+    virtual void onDamage(int index, const soDamage& damage, soDamageAttackerInfo* attackerInfo);
     virtual void setEnableYakumono();
     virtual void setDisableYakumono();
     virtual void setStateWork(u8* stateWork);
@@ -238,7 +238,7 @@ public:
     virtual void updateCallBack(float deltaFrame);
     virtual bool setNode();
     virtual void resetYakumono();
-    virtual void onDamage(int index, soDamage* damage, soDamageAttackerInfo* attackerInfo);
+    virtual void onDamage(int index, const soDamage& damage, soDamageAttackerInfo* attackerInfo);
     virtual void setEnableYakumono();
     virtual void setDisableYakumono();
     virtual void setStateWork(u8* stateWork);
@@ -306,7 +306,7 @@ public:
     virtual void updateCallBack(float deltaFrame);
     virtual bool setNode();
     virtual void resetYakumono();
-    virtual void onDamage(int index, soDamage* damage, soDamageAttackerInfo* attackerInfo);
+    virtual void onDamage(int index, const soDamage& damage, soDamageAttackerInfo* attackerInfo);
     virtual void setEnableYakumono();
     virtual void setDisableYakumono();
     virtual int getCallBackNodeCount();
@@ -368,7 +368,7 @@ public:
     virtual void update(float deltaFrame);
     virtual void updateCallBack(float deltaFrame);
     virtual bool setNode();
-    virtual void onDamage(int index, soDamage* damage, soDamageAttackerInfo* attackerInfo);
+    virtual void onDamage(int index, const soDamage& damage, soDamageAttackerInfo* attackerInfo);
     virtual void setEnableYakumono();
     virtual void setDisableYakumono();
     virtual void setStateWork(u8* stateWork);
@@ -494,7 +494,7 @@ public:
     grJungleN(const char* taskName);
     virtual ~grJungleN();
     virtual void update(float deltaFrame);
-    virtual void onDamage(int index, soDamage* damage, soDamageAttackerInfo* attackerInfo);
+    virtual void onDamage(int index, const soDamage& damage, soDamageAttackerInfo* attackerInfo);
     virtual void updateBreak(float deltaFrame);
     virtual void updateCallBack(float deltaFrame);
     virtual void updateYakumono(float deltaFrame);
@@ -555,7 +555,7 @@ public:
     grJungleS(const char* taskName);
     virtual ~grJungleS();
     virtual void update(float deltaFrame);
-    virtual void onDamage(int index, soDamage* damage, soDamageAttackerInfo* attackerInfo);
+    virtual void onDamage(int index, const soDamage& damage, soDamageAttackerInfo* attackerInfo);
     virtual void updateBreak(float deltaFrame);
     virtual void updateCallBack(float deltaFrame);
     virtual void updateYakumono(float deltaFrame);

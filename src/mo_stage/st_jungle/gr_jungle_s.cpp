@@ -242,9 +242,9 @@ void grJungleS::setHit() {
     setYakumono(yakumono);
 }
 
-void grJungleS::onDamage(int index, soDamage* damage, soDamageAttackerInfo* attackerInfo) {
+void grJungleS::onDamage(int index, const soDamage& damage, soDamageAttackerInfo* attackerInfo) {
     if (m_stateWork != NULL) {
-        float amount = damage->unk4;
+        float amount = damage.unk4;
         m_yakumono->getDamage();
         switch (m_state) {
         case 1:

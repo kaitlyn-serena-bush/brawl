@@ -213,7 +213,7 @@ void grJungleAshiba03::resetYakumono() {
     }
 }
 
-void grJungleAshiba03::onDamage(int index, soDamage* damage, soDamageAttackerInfo* attackerInfo) {
+void grJungleAshiba03::onDamage(int index, const soDamage& damage, soDamageAttackerInfo* attackerInfo) {
     if (m_stateWork != NULL) {
         m_yakumono->getDamage();
         if (index == 0) {

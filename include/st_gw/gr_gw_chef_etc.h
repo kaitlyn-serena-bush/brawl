@@ -54,7 +54,7 @@ public:
     grGWChefEtc(const char* taskName);
     virtual ~grGWChefEtc();
     virtual void update(float deltaFrame);
-    virtual void onDamage(int index, soDamage* damage, soDamageAttackerInfo* attackerInfo);
+    virtual void onDamage(int index, const soDamage& damage, soDamageAttackerInfo* attackerInfo);
     virtual void onInflict(const soCollisionLog* log, u32 unk, float damage);
     virtual void updateCallBack(float deltaFrame);
     virtual void setSceneIDWork(u8* scene);

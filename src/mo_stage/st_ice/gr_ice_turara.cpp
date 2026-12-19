@@ -290,10 +290,10 @@ void grIceTurara::setAttack() {
 
 // The icicle is hit: the hit points of the icicles go down by the damage (they are shared by the three), and a shard flies
 // off the place that was hit.
-void grIceTurara::onDamage(int index, soDamage* damage, soDamageAttackerInfo* attackerInfo) {
+void grIceTurara::onDamage(int index, const soDamage& damage, soDamageAttackerInfo* attackerInfo) {
     stIceData* data = static_cast<stIceData*>(getStageData());
     if (data != NULL) {
-        float amount = damage->unk4;
+        float amount = damage.unk4;
         m_yakumono->getDamage();
         *m_hpWork = *m_hpWork - amount;
         if (*m_hpWork < 0.0f) {

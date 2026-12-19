@@ -220,7 +220,7 @@ public:
     virtual ~grFamicomPow();
     virtual void update(float deltaFrame);
     virtual bool setNode();
-    virtual void onDamage(int index, soDamage* damage, soDamageAttackerInfo* attackerInfo);
+    virtual void onDamage(int index, const soDamage& damage, soDamageAttackerInfo* attackerInfo);
     virtual void receiveCollMsg_Heading(grCollStatus* collStatus, grCollisionJoint* collisionJoint, bool isFirstContact);
     virtual void updateYakumono(float deltaFrame);
     virtual void updatePow(float deltaFrame);
@@ -280,7 +280,7 @@ public:
     virtual ~grFamicomEnemy();
     virtual void update(float deltaFrame);
     virtual void processFixPosition();
-    virtual void onDamage(int index, soDamage* damage, soDamageAttackerInfo* attackerInfo);
+    virtual void onDamage(int index, const soDamage& damage, soDamageAttackerInfo* attackerInfo);
     virtual void onInflict(const soCollisionLog* collisionLog, u32 unk2, float power);
     virtual void updateYakumono(float deltaFrame);
     virtual void updateMove(float deltaFrame);

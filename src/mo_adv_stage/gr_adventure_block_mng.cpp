@@ -203,11 +203,11 @@ void grAdventureBlockMng::update(float deltaFrame) {
     }
 }
 
-void grAdventureBlockMng::onDamage(int index, soDamage* damage, soDamageAttackerInfo* attackerInfo) {
+void grAdventureBlockMng::onDamage(int index, const soDamage& damage, soDamageAttackerInfo* attackerInfo) {
     m_isDamaged = 1;
-    if (grYakumono::isEnableAttackPersonAttacked(reinterpret_cast<u32>(damage), reinterpret_cast<u32>(attackerInfo),
+    if (grYakumono::isEnableAttackPersonAttacked(reinterpret_cast<u32>(&damage), reinterpret_cast<u32>(attackerInfo),
                                      reinterpret_cast<u32>(m_data))) {
-        m_blocks[index]->requestBreak(damage->unk4);
+        m_blocks[index]->requestBreak(damage.unk4);
         if (m_blocks[index]->m_isBroken == 1) {
             requestBreak(index);
         }

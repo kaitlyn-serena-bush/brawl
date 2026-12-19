@@ -65,7 +65,7 @@ public:
     virtual void startup(gfArchive* data, u32 unk1, gfSceneRoot::LayerType layerType);
     virtual void setInitializeFlag();
     virtual void update(float deltaFrame);
-    virtual void onDamage(int index, soDamage* damage, soDamageAttackerInfo* attackerInfo);
+    virtual void onDamage(int index, const soDamage& damage, soDamageAttackerInfo* attackerInfo);
     virtual bool adventureEventGetItem(int genParamId, stTriggerData* triggerData);
     virtual void setVisibilityByClipping(u32 isVisible);
     void requestBreak();
@@ -113,8 +113,8 @@ void grAdventureNewItemBox::update(float deltaFrame) {
     grGimmick::updateCallback(0);
 }
 
-void grAdventureNewItemBox::onDamage(int index, soDamage* damage, soDamageAttackerInfo* attackerInfo) {
-    if (grYakumono::isEnableAttackPersonAttacked(reinterpret_cast<u32>(damage), reinterpret_cast<u32>(attackerInfo),
+void grAdventureNewItemBox::onDamage(int index, const soDamage& damage, soDamageAttackerInfo* attackerInfo) {
+    if (grYakumono::isEnableAttackPersonAttacked(reinterpret_cast<u32>(&damage), reinterpret_cast<u32>(attackerInfo),
                                      reinterpret_cast<u32>(&m_boxData->m_attackFlags))) {
         requestBreak();
     }

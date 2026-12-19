@@ -325,7 +325,7 @@ void grGWOilGuest::setHit() {
 }
 
 // The guest was hit (the oil spilled on it): it turns angry (the guest data says so) and makes a sound.
-void grGWOilGuest::onDamage(int index, soDamage* damage, soDamageAttackerInfo* attackerInfo) {
+void grGWOilGuest::onDamage(int index, const soDamage& damage, soDamageAttackerInfo* attackerInfo) {
     m_yakumono->getDamage();
     if (m_dataGuest != NULL) {
         if (m_dataGuest->unk60 != 1) {

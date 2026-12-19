@@ -41,7 +41,7 @@ public:
     virtual void setValid(u32 unk1);
     virtual void setValidAttachedEffect(u32 unk1);
     virtual void setInitializeFlag();
-    virtual void onDamage(int index, soDamage* damage, soDamageAttackerInfo* attackerInfo);
+    virtual void onDamage(int index, const soDamage& damage, soDamageAttackerInfo* attackerInfo);
 
     static grAdventureEnemyCreator* create(s16 mdlIndex, const char* taskName);
 };

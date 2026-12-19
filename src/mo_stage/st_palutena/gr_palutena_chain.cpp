@@ -1,4 +1,4 @@
-#define MT_VEC3F_SUB_FRESH_REGS // MATCH-ONLY: the chain links subtract their positions in fresh registers
+#define MT_VEC3F_SUB_FRESH_REGS // the chain links subtract their positions in fresh registers (mt_vector.h opt-in)
 #include <gr/gr_calc_world_callback.h>
 #include <math.h>
 #include <memory.h>
@@ -166,7 +166,7 @@ void grPalutenaChain::updatePos(float deltaFrame) {
         }
         float angle = 57.29578f * nw4r::math::Atan2Rad(tangent.m_y, tangent.m_x);
         if (angle < 0.0f) {
-            angle = angle + 360.0f;
+            angle += 360.0f;
         }
         m_rot[i] = angle - 90.0f;
     }
@@ -230,4 +230,3 @@ void grPalutenaChain::updateCallBack(float deltaFrame) {
 namespace jj_B444 {
 extern "C" void __ct__5Vec3fFfff(void) {}
 }
-

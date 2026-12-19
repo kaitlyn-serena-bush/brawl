@@ -453,10 +453,10 @@ bool grPlanktonAshiba::setNode() {
 
 // A hit pushes the leaf: a hard hit twice as far; the leaf changes the way it turns at its limits. Hits also count for the
 // color of the leaf.
-void grPlanktonAshiba::onDamage(int index, soDamage* damage, soDamageAttackerInfo* attackerInfo) {
+void grPlanktonAshiba::onDamage(int index, const soDamage& damage, soDamageAttackerInfo* attackerInfo) {
     stPlanktonData* data = static_cast<stPlanktonData*>(getStageData());
     if (data != NULL) {
-        float amount = damage->unk4;
+        float amount = damage.unk4;
         m_yakumono->getDamage();
         if (amount != 0.0f) {
             float angle = m_leaf->m_angle;
