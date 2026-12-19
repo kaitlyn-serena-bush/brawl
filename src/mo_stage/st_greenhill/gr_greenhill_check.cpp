@@ -385,13 +385,11 @@ void grGreenhillCheck::setAttack() {
     u32 nodeIndex = getNodeIndex(0, "ball");
     Vec3f offset;
     getNodePosition(&offset, 0, nodeIndex);
-    float five = 5.0f;
     offset.m_x = 0.0f;
-    offset.m_y = five;
+    offset.m_y = 5.0f;
     offset.m_z = -offset.m_z;
-    float one = 1.0f;
 
-    setAttackGimmickDetails(&attack, five, one, one, one,
+    setAttackGimmickDetails(&attack, 5.0f, 1.0f, 1.0f, 1.0f,
         10, &offset, 361, 70, 0, 70, nodeIndex,
         0x3FF, 7, false, 15,
         soCollisionAttackData::Attribute_Normal, soCollisionAttackData::Sound_Level_Medium,
