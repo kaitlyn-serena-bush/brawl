@@ -11,8 +11,21 @@
 // of the byte at 0x1c and copy it into the simple form with its implicit assignment (the positions as words, the size,
 // the whole shape byte).
 struct soCollisionHitSphere {
+#ifdef SO_HIT_PLAIN_POS
+    // Opt-in (default off): the two positions are plain three-float records without a user assignment, so the implicit
+    // sphere assignment moves them as words while the unit's Vec3f assignment stays float-wise (Plankton's leaf).
+    // HYPOTHESIS: the record's name; its layout is Vec3f's.
+    struct OffsetPos {
+        float m_x;
+        float m_y;
+        float m_z;
+    };
+    OffsetPos m_startOffsetPos;
+    OffsetPos m_endOffsetPos;
+#else
     Vec3f m_startOffsetPos;
     Vec3f m_endOffsetPos;
+#endif
     float m_size;
     u8 m_shapeType : 1; // soCollision::ShapeType
 };
