@@ -523,30 +523,19 @@ bool ftRobotArticleActivator<wnRobotGyro>::activate(wnRobotGyro* weapon, soModul
 #include <mt/mt_prng.h>
 #include <so/so_value_accesser.h>
 
-// The SDK's team module is opaque. Only these observed virtual slots are used;
-// neither view is constructed, and no fields or replacement vtables are emitted.
-class ftRobotTeamAbiView {
-public:
-    virtual ~ftRobotTeamAbiView();
-    virtual void reserved0C();
-    virtual s32 getTeam(); // +0x10
-};
-class ftRobotTeamModuleAbiView {
-public:
-    virtual ~ftRobotTeamModuleAbiView();
-    virtual void reserved0C();
-    virtual ftRobotTeamAbiView* getTeam(); // +0x10
-};
+#include <so/team/so_team.h>
+#include <so/team/so_team_module.h>
+
 bool ftRobotArticleActivator<wnRobotGyroHolder>::activate(wnRobotGyroHolder* weapon, soModuleAccesser* acc) {
     Fighter& founder = dynamic_cast<Fighter&>(*acc->m_stageObject);
     (void)founder.getOwner()->getFighterColor();
     const soModuleEnumeration* modules = acc->m_enumerationStart;
     soPostureModule& posture = *modules->m_postureModule;
-    void* teamModule = modules->m_teamModule;
+    soTeamModule* teamModule = modules->m_teamModule;
     soResourceModule& resources = *modules->m_resourceModule;
     s32 founderTaskId = acc->m_stageObject->m_taskId;
     weapon->activate(founderTaskId, resources.getResourceIdAccesser()->getMdlResId(),
-                     reinterpret_cast<ftRobotTeamModuleAbiView*>(teamModule)->getTeam()->getTeam(),
+                     teamModule->getTeam()->getNo(),
                      posture.getLr(), Vec3f(0.0f, 0.0f, 0.0f),
                      modules->m_situationModule->getKind());
     return true;
@@ -555,11 +544,11 @@ bool ftRobotArticleActivator<wnRobotGyroHolder>::activate(wnRobotGyroHolder* wea
 // The founder's ids and the volley count are read after the selection (the native keeps them in saved registers).
 static inline void ftRobotActivateFinalBeam(wnRobotFinalBeam* weapon, soModuleAccesser* acc, Vec3f* position, float lr, s32 selection) {
     const soModuleEnumeration* modules = acc->m_enumerationStart;
-    void* teamModule = modules->m_teamModule;
+    soTeamModule* teamModule = modules->m_teamModule;
     soResourceModule& resources = *modules->m_resourceModule;
     s32 founderTaskId = acc->m_stageObject->getTaskId();
     weapon->activate(founderTaskId, resources.getResourceIdAccesser()->getEtcResId(),
-                     reinterpret_cast<ftRobotTeamModuleAbiView*>(teamModule)->getTeam()->getTeam(), position, lr,
+                     teamModule->getTeam()->getNo(), position, lr,
                      soValueAccesser::getConstantInt(acc, 0x5DCB, 0), selection);
 }
 
