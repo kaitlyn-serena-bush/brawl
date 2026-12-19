@@ -29669,7 +29669,7 @@ CC008000:WGPIPE
 27,1,1A36EC:capacity__41soArrayVector<P19soStatusUniqProcess,285>CFv
 27,1,1A36F4:size__41soArrayVector<P19soStatusUniqProcess,285>CFv
 27,1,1A3704:setSize__41soArrayVector<P19soStatusUniqProcess,285>Fl
-27,1,1A3714:__ct__41soArrayVector<P19soStatusUniqProcess,286>Fv
+27,1,1A3714:__ct__41soArrayVector<P19soStatusUniqProcess,286>Fl
 27,1,1A3738:__dt__41soArrayVector<P19soStatusUniqProcess,286>Fv
 27,1,1A3778:getTopIndex__41soArrayVector<P19soStatusUniqProcess,286>CFv
 27,1,1A3784:setTopIndex__41soArrayVector<P19soStatusUniqProcess,286>Fl
@@ -30176,7 +30176,7 @@ CC008000:WGPIPE
 27,1,1A5E88:capacity__36soArrayVector<PC13acAnimCmdConv,285>CFv
 27,1,1A5E90:size__36soArrayVector<PC13acAnimCmdConv,285>CFv
 27,1,1A5EA0:setSize__36soArrayVector<PC13acAnimCmdConv,285>Fl
-27,1,1A5EB0:__ct__36soArrayVector<PC13acAnimCmdConv,286>Fv
+27,1,1A5EB0:__ct__36soArrayVector<PC13acAnimCmdConv,286>Fl
 27,1,1A5ED4:__dt__36soArrayVector<PC13acAnimCmdConv,286>Fv
 27,1,1A5F14:getTopIndex__36soArrayVector<PC13acAnimCmdConv,286>CFv
 27,1,1A5F20:setTopIndex__36soArrayVector<PC13acAnimCmdConv,286>Fl
