@@ -1,3 +1,4 @@
+#define SO_DAMAGE_MEMBER_INIT // the soDamage constructor and destructor are the implicit ones here (emitted last), see so_damage.h
 #define IP_NULL_CONT_NO_LAST // getContNo is the first IpNull copy here, see ip_null.h
 #define SO_ARRAY_VECTOR_CTORS_FIRST // the vector constructors are declared before the destructor (sweep order), see so_array.h
 #define SO_ARRAY_VECTOR_RESIZE_ACCESSORS_INLINE

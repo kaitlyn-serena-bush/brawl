@@ -28,15 +28,35 @@ public:
     struct { u32 unk0, unk4, unk8; } unk40;
     float unk4c;
     u32 unk50, unk54, unk58, unk5c;
+#ifdef SO_DAMAGE_MEMBER_INIT
+    // the constructor and destructor are the implicit ones (member initialisers): the template sweep emits them last
+    struct Mul {
+        float m_x, m_y, m_z;
+        Mul() {
+            m_x = 1.0f;
+            m_y = 1.0f;
+            m_z = 1.0f;
+        }
+        ~Mul() { }
+    } unk60;
+    u32 unk6c, unk70;
+    struct Flags {
+        u32 m_bits;
+        Flags() { m_bits = m_bits & ~0x1F; } // HYPOTHESIS: five flag bits of the word at 0x74 are cleared
+    } unk74;
+    u32 unk78;
+#else
     float unk60, unk64, unk68;
     u32 unk6c, unk70, unk74, unk78;
+#endif
     float unk7c;
     struct { u32 unk0, unk4, unk8; } unk80;
     struct { u32 unk0, unk4; } unk8c;
     float unk94;
     u32 unk98;
     u8 unk9c;
-#ifdef SO_DAMAGE_STAGE_CTOR_OUT_OF_LINE
+#ifdef SO_DAMAGE_MEMBER_INIT
+#elif defined(SO_DAMAGE_STAGE_CTOR_OUT_OF_LINE)
     soDamage();
 #else
     soDamage() {
@@ -46,7 +66,9 @@ public:
         unk74 = unk74 & ~0x1F; // HYPOTHESIS: five flag bits of the word at 0x74 are cleared
     }
 #endif
+#ifndef SO_DAMAGE_MEMBER_INIT
     ~soDamage() { }
+#endif
 #else
     float m_damage;
     float m_damageAdd;
