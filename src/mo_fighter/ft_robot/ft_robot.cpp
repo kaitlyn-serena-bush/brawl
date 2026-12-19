@@ -48,7 +48,7 @@ ftRobot::ftRobot(s32 entryId,
                                         instHeap,
                                         nwModelInstHeap,
                                         nwMotionInstHeap) {
-    m_commonData = g_ftCommonDataAccesser.getData(Fighter_Robot);
+    m_commonData = static_cast<ftRobotData*>(g_ftCommonDataAccesser.getData(Fighter_Robot));
     // Register the character-specific status processes in action order (index 6 is unused).
     soStatusUniqProcess* processes[12] = {0};
     processes[0] = &g_ftRobotStatusUniqProcessSpecialBeam;
@@ -64,20 +64,19 @@ ftRobot::ftRobot(s32 entryId,
     processes[11] = &g_ftRobotStatusUniqProcessSpecialGyro;
     m_moduleAccesser->getStatusModule().addRangeUniqProc(processes, 12);
 
-    // HYPOTHESIS: the common data record points at the reflector shape groups (+0xb0); group index 2 is the one added.
-    soCollisionReflectorGroupData* reflectors = *reinterpret_cast<soCollisionReflectorGroupData**>(reinterpret_cast<u8*>(m_commonData) + 0xb0);
-    m_moduleAccesser->getCollisionReflectorModule().add(reflectors, 2);
+    // HYPOTHESIS: group index 2 is the one added.
+    m_moduleAccesser->getCollisionReflectorModule().add(m_commonData->reflectorGroups, 2);
     m_moduleAccesser->getCollisionReflectorModule().setStatus(0, 0, 2);
     getPhysicsModule(m_moduleAccesser).unk54(0);
     static_cast<soSlopeModule*>(m_moduleAccesser->m_enumerationStart->m_slopeModule)->setPartNode(0x5D);
     static_cast<soSlopeModule*>(m_moduleAccesser->m_enumerationStart->m_slopeModule)->setInvalidStatus(6);
 }
 
-// Emit the event builder and shared resource accesser used by this REL, following
-// the existing fighter translation units until their users are reconstructed.
+// MATCH-ONLY: a user of the inside event builder that the original does not have. Without it MWCC calls
+// getNullArray<soPhysicsIKHandle> out of line in the physics builder and the fighter constructor (2 functions drop);
+// an explicit instantiation of the builder's destructor is rejected (already instantiated). Open work.
 void testBuilder() {
     soInsideEventManageModuleBuilder<ftRobotInsideEventManageModuleBuildConfig, ftInsideEventManageModuleTypes> insideBuilder;
-    soResourceIdAccesserImpl idAccImpl(0, 1, 2);
 }
 
 // The original article ownership chain calls these destructors out of line.
@@ -639,11 +638,6 @@ void ftRobot::updateFinal(soModuleAccesser* acc) {
         }
     }
 }
-
-// Leaf functions shared with other fighter modules (same module-map names and bodies).
-extern "C" {
-void fn_120_C48C() {}
-} // extern "C"
 
 // ftManager::setParamPattern selects the shared parameter-table variation.
 extern int g_soValueVariation;

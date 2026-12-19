@@ -41,9 +41,16 @@ public:
     typedef ftRobotGenerateArticleManageModuleBuilder GenerateArticleManageModuleBuilder;
 };
 
+// R.O.B.'s fighter data: the common header followed by the character section the constructor reads.
+struct ftRobotData : ftData {
+    u8 unk94[0x1C]; // HYPOTHESIS: further character pointers; nothing in this module reads them
+    soCollisionReflectorGroupData* reflectorGroups; // +0xB0: the reflector shape groups the constructor registers
+};
+static_assert(sizeof(ftRobotData) == 0xB4, "Reflector group offset is wrong!");
+
 class ftRobot : public ftFighterBuilder<ftRobotBuildConfig> {
     soArrayContractibleTable<const soStatusData> m_statusTable; // 0x12290
-    ftData* m_commonData; // 0x122a0
+    ftRobotData* m_commonData; // 0x122a0
 public:
     virtual void onActivate();
     virtual void onDeactivate();
