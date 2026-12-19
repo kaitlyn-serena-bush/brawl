@@ -71,5 +71,6 @@ public:
     virtual void selectPosChef();
     virtual bool isTurnMeal(u32 index);
     virtual void setPosLimitWork(Vec3f* limit);
+    void setDangerZoneMeal(u8 index);
 };
 static_assert(sizeof(grGWChefEtc) == 0x2A4, "Class is wrong size!");

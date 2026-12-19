@@ -376,6 +376,18 @@ void grGWChefEtc::updateChef(float deltaFrame) {
     }
 }
 
+// The AI is told to keep away from the square of 40 around the pan's current model.
+inline void grGWChefEtc::setDangerZoneMeal(u8 i) {
+    Vec2f zone[2]; // the corners
+    Vec3f pos;
+    getNodePosition(&pos, 0, m_nodeMeal[i * 5 + m_meal[i].m_stage]);
+    zone[0].m_y = 20.0f + pos.m_y;
+    zone[0].m_x = pos.m_x - 20.0f;
+    zone[1].m_y = pos.m_y - 20.0f;
+    zone[1].m_x = 20.0f + pos.m_x;
+    m_dangerZone[i] = g_aiMgr->setDangerZone(&zone[0], &zone[1], m_dangerZone[i], false, false);
+}
+
 // The pans: each one burns through its five models (stage 0 - 4), hurting fighters on the way, and then blinks and starts again.
 void grGWChefEtc::updateMeal(float deltaFrame) {
     float* data = static_cast<float*>(getStageData());
@@ -389,47 +401,13 @@ void grGWChefEtc::updateMeal(float deltaFrame) {
             case 2:
                 if (m_meal[i].m_timer == 0.0f) {
                     float r = randf();
-                    if (r >= data[34]) {
+                    if (r < data[34]) {
+                        setNodeVisibility(true, 0, m_nodeMeal[i * 5 + m_meal[i].m_stage], true, false);
+                        setDangerZoneMeal(i);
+                        m_meal[i].m_timer = data[31];
+                        m_meal[i].m_state = 4;
+                    } else {
                         m_meal[i].m_timer = data[33];
-                    } else {
-                        setNodeVisibility(true, 0, m_nodeMeal[i * 5 + m_meal[i].m_stage], true, false);
-                        Vec3f pos;
-                        getNodePosition(&pos, 0, m_nodeMeal[i * 5 + m_meal[i].m_stage]);
-                        Vec2f min;
-                        Vec2f max;
-                        min.m_y = 20.0f + pos.m_y;
-                        min.m_x = pos.m_x - 20.0f;
-                        max.m_y = pos.m_y - 20.0f;
-                        max.m_x = 20.0f + pos.m_x;
-                        m_dangerZone[i] = g_aiMgr->setDangerZone(&min, &max, m_dangerZone[i], false, false);
-                        m_meal[i].m_timer = data[31];
-                        m_meal[i].m_state = 4;
-                    }
-                }
-                break;
-            case 3:
-                if (m_meal[i].m_timer == 0.0f) {
-                    if (m_meal[i].m_stage == 0) {
-                        m_meal[i].m_timer = data[32];
-                        m_meal[i].m_state = 4;
-                    } else {
-                        setNodeVisibility(false, 0, m_nodeMeal[i * 5 + m_meal[i].m_stage], true, false);
-                        disableAttack(i);
-                        m_meal[i].m_attackOn = 0;
-                        m_meal[i].m_stage--;
-                        setNodeVisibility(true, 0, m_nodeMeal[i * 5 + m_meal[i].m_stage], true, false);
-                        setAttackMeal(i);
-                        m_meal[i].m_attackOn = 1;
-                        Vec3f pos;
-                        getNodePosition(&pos, 0, m_nodeMeal[i * 5 + m_meal[i].m_stage]);
-                        Vec2f min;
-                        Vec2f max;
-                        min.m_y = 20.0f + pos.m_y;
-                        min.m_x = pos.m_x - 20.0f;
-                        max.m_y = pos.m_y - 20.0f;
-                        max.m_x = 20.0f + pos.m_x;
-                        m_dangerZone[i] = g_aiMgr->setDangerZone(&min, &max, m_dangerZone[i], false, false);
-                        m_meal[i].m_timer = data[31];
                     }
                 }
                 break;
@@ -458,17 +436,27 @@ void grGWChefEtc::updateMeal(float deltaFrame) {
                             setNodeVisibility(true, 0, m_nodeMeal[i * 5 + m_meal[i].m_stage], true, false);
                             setAttackMeal(i);
                             m_meal[i].m_attackOn = 1;
-                            Vec3f pos;
-                            getNodePosition(&pos, 0, m_nodeMeal[i * 5 + m_meal[i].m_stage]);
-                            Vec2f min;
-                            Vec2f max;
-                            min.m_y = 20.0f + pos.m_y;
-                            min.m_x = pos.m_x - 20.0f;
-                            max.m_y = pos.m_y - 20.0f;
-                            max.m_x = 20.0f + pos.m_x;
-                            m_dangerZone[i] = g_aiMgr->setDangerZone(&min, &max, m_dangerZone[i], false, false);
+                            setDangerZoneMeal(i);
                             m_meal[i].m_timer = data[31];
                         }
+                    }
+                }
+                break;
+            case 3:
+                if (m_meal[i].m_timer == 0.0f) {
+                    if (m_meal[i].m_stage == 0) {
+                        m_meal[i].m_timer = data[32];
+                        m_meal[i].m_state = 4;
+                    } else {
+                        setNodeVisibility(false, 0, m_nodeMeal[i * 5 + m_meal[i].m_stage], true, false);
+                        disableAttack(i);
+                        m_meal[i].m_attackOn = 0;
+                        m_meal[i].m_stage--;
+                        setNodeVisibility(true, 0, m_nodeMeal[i * 5 + m_meal[i].m_stage], true, false);
+                        setAttackMeal(i);
+                        m_meal[i].m_attackOn = 1;
+                        setDangerZoneMeal(i);
+                        m_meal[i].m_timer = data[31];
                     }
                 }
                 break;
