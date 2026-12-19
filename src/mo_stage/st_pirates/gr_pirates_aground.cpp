@@ -66,26 +66,28 @@ void grPiratesAground::updateJoint(float deltaFrame) {
         }
     } else {
         grCollision* collision = m_collision;
+        u16 nodeIndex;
         if (collision != NULL) {
+            u32 i = 0;
             u32 jointLen = (u16)collision->m_jointLen;
-            for (u32 i = 0; i != jointLen; i++) {
+            for (; i != jointLen; i++) {
                 grCollisionJoint* joint = collision->getJoint(i);
                 if (joint == NULL) {
                     break;
                 }
                 if (joint->m_ground == this && joint->_0x4E == 0) {
-                    u16 nodeIndexA = joint->m_nodeIndex;
-                    if (nodeIndexA == getNodeIndex(0, "NShadow1")) {
+                    nodeIndex = joint->m_nodeIndex;
+                    if (nodeIndex == getNodeIndex(0, "NShadow1")) {
                         joint->m_0x56_7 = true;
                         piratesJointDisable(joint);
                         unk17C = joint;
                     }
-                    u16 nodeIndexB = joint->m_nodeIndex;
-                    if (nodeIndexB == getNodeIndex(0, "iwa")) {
+                    nodeIndex = joint->m_nodeIndex;
+                    if (nodeIndex == getNodeIndex(0, "iwa")) {
                         unk180 = joint;
                     }
-                    u16 nodeIndexC = joint->m_nodeIndex;
-                    if (nodeIndexC == getNodeIndex(0, "iwamoveN")) {
+                    nodeIndex = joint->m_nodeIndex;
+                    if (nodeIndex == getNodeIndex(0, "iwamoveN")) {
                         joint->m_0x56_7 = true;
                         piratesJointDisable(joint);
                         unk184 = joint;
