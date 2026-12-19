@@ -238,9 +238,9 @@ bool ftDiddy::activeArticle1(wnDiddyBarrel* weapon, soModuleAccesser* acc) {
     if (mode == 0) {
         unk5 = false;
         float angle = 0.017453292f * acc->getWorkManageModule().getFloat(0x21000005);
-        float cosine = cos(angle);
+        float cosine = cosf(angle);
         speed.m_x = lr * (cosine * soValueAccesser::getConstantFloat(acc, 0xfaf, 0));
-        float sine = sin(angle);
+        float sine = sinf(angle);
         speed.m_y = sine * soValueAccesser::getConstantFloat(acc, 0xfaf, 0);
         rot = acc->getWorkManageModule().getInt(0x20000000);
     } else if (mode == 1) {
@@ -252,8 +252,7 @@ bool ftDiddy::activeArticle1(wnDiddyBarrel* weapon, soModuleAccesser* acc) {
     } else {
         unk5 = true;
     }
-    int founderTaskId = acc->getStageObject().m_taskId;
-    weapon->activate(founderTaskId, acc->getResourceModule().getResourceIdAccesser()->getEtcResId(),
+    weapon->activate(acc->getStageObject().getTaskId(), acc->getResourceModule().getResourceIdAccesser()->getEtcResId(),
                      acc->getTeamModule().getTeam()->getNo(), lr, &pos, &speed, rot, unk5);
     return false;
 }
