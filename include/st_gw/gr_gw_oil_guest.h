@@ -57,6 +57,7 @@ public:
     }
     virtual ~grGWOilGuestAnger();
     virtual void setHit();
+    void setDangerZoneGuest();
 };
 static_assert(sizeof(grGWOilGuestAnger) == 0x1B4, "Class is wrong size!");
 

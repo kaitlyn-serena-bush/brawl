@@ -80,6 +80,22 @@ void grGWOilGuestAnger::setHit() {
     setYakumono(yakumono);
 }
 
+// The AI is told to keep away from the rectangle of 40 x 60 around the place of the guest.
+inline void grGWOilGuestAnger::setDangerZoneGuest() {
+    Vec2f zone[2]; // the corners
+    Vec3f pos;
+    pos = m_dataGuest->unk0[m_dataGuest->unk61];
+    float minY = 30.0f + pos.m_y;
+    float minX = pos.m_x - 20.0f;
+    float maxY = pos.m_y - 30.0f;
+    float maxX = 20.0f + pos.m_x;
+    zone[0].m_x = minX;
+    zone[0].m_y = minY;
+    zone[1].m_x = maxX;
+    zone[1].m_y = maxY;
+    m_dangerZone = g_aiMgr->setDangerZone(&zone[0], &zone[1], m_dangerZone, false, false);
+}
+
 // ----- the angry man -----
 
 inline grGWOilGuestAngerM::grGWOilGuestAngerM(const char* taskName) : grGWOilGuestAnger(taskName) {
@@ -184,18 +200,7 @@ void grGWOilGuestAngerM::updateActive(float deltaFrame) {
                 } else if (m_timer == 0.0f) {
                     m_dataGuest->unk60 = 0;
                 } else {
-                    Vec3f pos;
-                    Vec2f zone[2]; // the corners
-                    pos = m_dataGuest->unk0[m_dataGuest->unk61];
-                    float minY = 30.0f + pos.m_y;
-                    float minX = pos.m_x - 20.0f;
-                    float maxY = pos.m_y - 30.0f;
-                    float maxX = 20.0f + pos.m_x;
-                    zone[0].m_x = minX;
-                    zone[0].m_y = minY;
-                    zone[1].m_x = maxX;
-                    zone[1].m_y = maxY;
-                    m_dangerZone = g_aiMgr->setDangerZone(&zone[0], &zone[1], m_dangerZone, false, false);
+                    setDangerZoneGuest();
                 }
             }
             break;
@@ -488,18 +493,7 @@ void grGWOilGuestAngerW::updateActive(float deltaFrame) {
                         }
                         m_timerTurn = 30.0f;
                     }
-                    Vec3f pos;
-                    Vec2f zone[2]; // the corners
-                    pos = m_dataGuest->unk0[m_dataGuest->unk61];
-                    float minY = 30.0f + pos.m_y;
-                    float minX = pos.m_x - 20.0f;
-                    float maxY = pos.m_y - 30.0f;
-                    float maxX = 20.0f + pos.m_x;
-                    zone[0].m_x = minX;
-                    zone[0].m_y = minY;
-                    zone[1].m_x = maxX;
-                    zone[1].m_y = maxY;
-                    m_dangerZone = g_aiMgr->setDangerZone(&zone[0], &zone[1], m_dangerZone, false, false);
+                    setDangerZoneGuest();
                 }
             }
             break;
