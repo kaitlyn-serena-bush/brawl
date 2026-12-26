@@ -716,7 +716,7 @@ bool ftOwner::isSlipInterval() {
 }
 
 #pragma scheduling 603
-void ftOwner::setController(int kind, u64* buttons0, u64* buttons1) {
+void ftOwner::setController(int kind, u64* __restrict buttons0, u64* __restrict buttons1) {
     ftOwnerButtonsFloats* stick0 = reinterpret_cast<ftOwnerButtonsFloats*>(buttons0);
     ftOwnerButtonsFloats* stick1 = reinterpret_cast<ftOwnerButtonsFloats*>(buttons1);
     ftOwnerData* data = m_data;

@@ -62,7 +62,7 @@ extern char g_soParamCustomizeModuleNull[]; // param customize
 #include <so/so_singleton_concrete.h>
 extern soEventObserverRegistrationDesc* lbl_27_data_54C60;
 
-Yakumono::Yakumono(ykInitInfo* info, const char* name, soCollisionAttackModule* attackModule, void* hitModule,
+Yakumono::Yakumono(ykInitInfo* __restrict info, const char* name, soCollisionAttackModule* attackModule, void* hitModule,
                    void* damageModule, void* areaModule, void* soundModule) :
     StageObject(name, 6, 3, 2, true, NULL),
     soCollisionAttackEventObserver(-1, 0),

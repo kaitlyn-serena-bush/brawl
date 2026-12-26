@@ -65,7 +65,7 @@ int soDamageUtilActor::getDamageFlyStatus(soModuleAccesser* moduleAccesser, floa
 }
 
 int soDamageUtilActor::calcHitStopFrame(soModuleAccesser* moduleAccesser, float power, float mul, float add,
-                                        soCollisionAttackData* attackData, int unk) {
+                                        soCollisionAttackData* __restrict attackData, int unk) {
     if (!attackData->m_noHitStop) {
     float frameMul = mul * attackData->m_hitStopFrame;
     if (attackData->m_attribute == soCollisionAttackData::Attribute_Paralyze && unk == 0) {
@@ -87,7 +87,7 @@ int soDamageUtilActor::calcHitStopFrame(soModuleAccesser* moduleAccesser, float 
     return 0;
 }
 
-int soDamageUtilActor::getDamageHitStopFrame(soModuleAccesser* moduleAccesser, soDamage* damage, float mul, bool unk) {
+int soDamageUtilActor::getDamageHitStopFrame(soModuleAccesser* moduleAccesser, soDamage* __restrict damage, float mul, bool unk) {
     float reaction = damage->m_reaction;
     if (reaction > 0.0f) {
         return calcHitStopFrame(moduleAccesser, damage->m_powerMax, mul, reaction, &damage->m_attackData, unk);

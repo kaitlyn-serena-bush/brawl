@@ -62,7 +62,7 @@ void stObsTriggerEnemyDeadCheck::userProc() {
     }
 }
 
-void stAreaEventReciverKeyTrigger::reciveEvent(gfArea* area, gfArea* other) {
+void stAreaEventReciverKeyTrigger::reciveEvent(gfArea* area, gfArea* __restrict other) {
     if (reinterpret_cast<gfAreaGroupView*>(other)->m_kind == 3) {
         BaseItem* item = itManager::getInstance()->getItemFromAreaId(other->m_id);
         if (item != NULL && reinterpret_cast<BaseItemKeyView*>(item)->m_kind == 0x47) {
@@ -87,7 +87,7 @@ void stObsTriggerKeyArea::createArea(stGimmickAreaData* areaData, Vec2f pos) {
     }
 }
 
-void stAreaEventReciverTruckTrigger::reciveEvent(gfArea* area, gfArea* other) {
+void stAreaEventReciverTruckTrigger::reciveEvent(gfArea* area, gfArea* __restrict other) {
     if (reinterpret_cast<gfAreaGroupView*>(other)->m_kind == 2) {
         stGimmickInfo info;
         memset(&info, 0, sizeof(info));

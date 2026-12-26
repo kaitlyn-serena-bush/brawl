@@ -200,7 +200,7 @@ void ftStatusUniqProcessDamageFly::execFixPos(soModuleAccesser* moduleAccesser) 
     }
 }
 
-void ftStatusUniqProcessDamageFly::checkAttack(soModuleAccesser* moduleAccesser, void* collisionLog, float unk) {
+void ftStatusUniqProcessDamageFly::checkAttack(soModuleAccesser* moduleAccesser, void* __restrict collisionLog, float unk) {
     soCollisionLog* log = (soCollisionLog*)collisionLog;
     if (log->m_taskCategory == 10) {
         soKineticEnergyNormal* normal = &dynamic_cast<soKineticEnergyNormal&>(*moduleAccesser->getKineticModule().getEnergy(4));
