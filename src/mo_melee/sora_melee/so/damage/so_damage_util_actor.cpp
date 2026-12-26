@@ -41,9 +41,9 @@ bool soDamageUtilActor::checkDamageMeteor(soModuleAccesser* moduleAccesser, int 
 }
 
 float soDamageUtilActor::getDamageAngle(soModuleAccesser* moduleAccesser, double reaction, double lr, int attackVector,
-                                        Vec2f* speed) {
-    soSituationModule* situationModule = &moduleAccesser->getSituationModule();
+                                        Vec2f* __restrict speed) {
     Vec2f attackSpeed = *speed;
+    soSituationModule* situationModule = &moduleAccesser->getSituationModule();
     return fn_27_60AF4(moduleAccesser, reaction, attackVector, situationModule->getKind(), &attackSpeed, lr,
                        soValueAccesser::getConstantFloat(moduleAccesser, 0x7d6, 0),
                        soValueAccesser::getConstantFloat(moduleAccesser, 0x7d8, 0),

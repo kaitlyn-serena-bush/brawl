@@ -73,19 +73,14 @@ protected:
     soCollisionAttackData* m_overwriteAttackData;
     StageHitData* m_stageHitData;
 #ifdef GR_MADEIN_NAMED_FLAGS // the unit that defines grMadein writes the flags through these names
-    union {
-        struct {
-            bool m_300_7 : 1;                 // | 0x80
-            bool m_hasAttack : 1;             // | 0x40
-            bool m_hasHitPoint : 1;           // | 0x20
-            bool m_isHit : 1;                 // | 0x10
-            bool m_hitEnemy : 1;              // | 0x8 (hit category Enemy)
-            bool m_hitWall : 1;               // | 0x4 (hit category Wall)
-            bool m_isLandedOn : 1;            // | 0x2
-            bool m_useLandCheck : 1;          // | 0x1
-        };
-        u8 m_flags : 8; // HYPOTHESIS: the constructor clears all the flags together
-    };
+    bool m_300_7 : 1;                 // | 0x80
+    bool m_hasAttack : 1;             // | 0x40
+    bool m_hasHitPoint : 1;           // | 0x20
+    bool m_isHit : 1;                 // | 0x10
+    bool m_hitEnemy : 1;              // | 0x8 (hit category Enemy)
+    bool m_hitWall : 1;               // | 0x4 (hit category Wall)
+    bool m_isLandedOn : 1;            // | 0x2
+    bool m_useLandCheck : 1;          // | 0x1
 #else
     bool m_300_7 : 1;                 // | 0x80
     bool m_hasAttack : 1;             // | 0x40
