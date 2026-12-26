@@ -28,10 +28,19 @@ void soCameraModuleImpl::setup() {
 
 void soCameraModuleImpl::setup(soSet<soCameraRange>* cameraRangeSet) {
     s32 size = m_cameraSubjectArray->size();
-    for (s32 i = 0; i < size; i++) {
-        soHeapModule& heapModule = m_moduleAccesser->getHeapModule();
-        soCameraSubject& subject = m_cameraSubjectArray->at(i);
-        subject.construct(heapModule.getInstanceHeap(), &cameraRangeSet->elements()[i], 0);
+    soHeapModule* heapModule;
+    soCameraSubject* subject;
+    u32 offset; // of the range in the set, in bytes
+    s32 i;
+    i = 0;
+    offset = 0;
+    while (i < size) {
+        heapModule = &m_moduleAccesser->getHeapModule();
+        subject = &m_cameraSubjectArray->at(i);
+        subject->construct(heapModule->getInstanceHeap(),
+                           reinterpret_cast<soCameraRange*>(reinterpret_cast<u8*>(cameraRangeSet->elements()) + offset), 0);
+        offset += sizeof(soCameraRange);
+        i++;
     }
 }
 
