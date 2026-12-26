@@ -277,7 +277,7 @@ public:
     virtual void unk44(); // HYPOTHESIS: unnamed slot; the article initialize reads the interpreter count one slot later (0x48)
 #endif
     virtual int getInterpreterNum();
-#ifdef FT_MODULE_BUILDER
+#if defined(FT_MODULE_BUILDER) || defined(SO_NULL_UNIT)
     virtual ~soAnimCmdModule() { }
 #else
     virtual ~soAnimCmdModule();

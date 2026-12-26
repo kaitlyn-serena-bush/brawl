@@ -17,7 +17,11 @@ public:
     virtual void begin(bool) { }
     virtual nw4r::g3d::ScnMdl* getScnMdl() const { return nullptr; }
     virtual nw4r::g3d::ScnMdl* getScnMdl(bool) const { return nullptr; }
+#ifdef SO_MODEL_LOUPE_NO_UNSIGNED
+    virtual u8 getLoupeNo() { return g_noLoupeNo; }
+#else
     virtual s8 getLoupeNo() { return g_noLoupeNo; }
+#endif
     virtual void setLoupeNo(s8) { }
     virtual void setScnMdl(nw4r::g3d::ScnMdl*, void*, gfSceneRoot::LayerType) { }
     virtual void setScnMdlExtern(nw4r::g3d::ScnMdl *) { }

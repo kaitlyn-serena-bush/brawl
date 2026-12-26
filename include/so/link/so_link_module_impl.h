@@ -84,6 +84,8 @@ public:
 #ifdef SO_LINK_LOUPE_NO_INT
     // MATCH-ONLY: the null module returns a u8 loaded with lbz; Weapon::attachInstance keeps the result unextended (int).
     virtual int getParentModelLoupeNo(u32 index) const = 0;
+#elif defined(SO_NULL_UNIT)
+    virtual u8 getParentModelLoupeNo(u32 index) const = 0;
 #else
     virtual s8 getParentModelLoupeNo(u32 index) const = 0;
 #endif
@@ -236,6 +238,8 @@ public:
 #ifdef SO_LINK_LOUPE_NO_INT
     // MATCH-ONLY: the null module returns a u8 loaded with lbz; Weapon::attachInstance keeps the result unextended (int).
     virtual int getParentModelLoupeNo(u32 index) const;
+#elif defined(SO_NULL_UNIT)
+    virtual u8 getParentModelLoupeNo(u32 index) const;
 #else
     virtual s8 getParentModelLoupeNo(u32 index) const;
 #endif

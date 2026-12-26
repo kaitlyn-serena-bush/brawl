@@ -57,7 +57,11 @@ public:
     virtual void setNodeScalePowerMul(float) { }
     virtual bool isParentDamageReaction(u32 index) { return false; }
     virtual bool isParentDamageCatchCut(u32 index) { return false; }
+#ifdef SO_NULL_UNIT
+    virtual u8 getParentModelLoupeNo(u32 index) const { return g_noLoupeNo; }
+#else
     virtual s8 getParentModelLoupeNo(u32 index) const { return g_noLoupeNo; }
+#endif
     virtual int getParentTotalHitStatus(u32 index) { return 0; }
     virtual nw4r::g3d::ResFile getParentAnmFile(u32 index, u16 fileIndex) { return nw4r::g3d::ResFile((void*)NULL); }
     virtual bool isValidParentShape(u32 index) { return false; }

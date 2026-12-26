@@ -777,7 +777,11 @@ public:
 class soEventObserverRegistrationDesc : public soNullable {
 public:
     soEventObserverRegistrationDesc(bool isNull) : soNullable(isNull) { }
+#ifdef SO_NULL_UNIT
+    virtual ~soEventObserverRegistrationDesc() { }
+#else
     virtual ~soEventObserverRegistrationDesc();
+#endif
     virtual bool checkCollisionHit();
     virtual bool checkCollisionAttack();
     virtual bool checkCollisionCatch();
