@@ -103,13 +103,14 @@ public:
 // that the constructor can be defined by hand (wn_zelda_lighting_bow_builder_ctor.h).
 // BYTES: the sora_melee article units construct the situation module builder with the module accesser first (the fighter
 // RELs pass the unit id first, see ft/builder/ft_module_builders.h). Same type, so the symbols keep their names.
-template <>
-class soSituationModuleBuilder<soSituationModuleBuildConfig<soSituationModuleImpl> > {
-    soSituationModuleImpl m_module;
+// A partial specialization: as a full one its members would be emitted ahead of the other module builders.
+template <class T>
+class soSituationModuleBuilder<soSituationModuleBuildConfig<T> > {
+    T m_module;
 public:
     soSituationModuleBuilder(soModuleAccesser* acc, s16 unitId, soEventObserverRegistrationDesc* regDesc) :
         m_module(unitId, acc, regDesc) { }
-    soSituationModuleImpl* getModule() { return &m_module; }
+    T* getModule() { return &m_module; }
 };
 
 // The search collision builder of a configuration and the type its constructor takes the task category as: none by
