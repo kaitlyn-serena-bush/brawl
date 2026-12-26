@@ -148,6 +148,18 @@ public:
     ftEntryEventPresenter(short manageId, short unitId)
         : soEventPresenter<ftEntryEventObserver>(manageId, unitId, soEventPresenterLocalStoreTag()) {}
     virtual ~ftEntryEventPresenter() {}
+    void notifyEventSetDamage(float damage) {
+        soInstanceManagerFullProperty<ftEntryEventObserver*>* list = getObserverList();
+        for (int i = 0; i < static_cast<int>(list->size()); i++) {
+            list->atIndex(i)->notifyEventSetDamage(damage);
+        }
+    }
+    void notifyEventChangeAdvUnit() {
+        soInstanceManagerFullProperty<ftEntryEventObserver*>* list = getObserverList();
+        for (int i = 0; i < static_cast<int>(list->size()); i++) {
+            list->atIndex(i)->notifyEventChangeAdvUnit();
+        }
+    }
 };
 
 ftOwnerImpl::ftOwnerImpl(void* input, void* subInput, short id) :
@@ -291,10 +303,7 @@ __declspec(weak) void ftOwner::setDamage(float damage, bool apply) {
         }
     } else {
         ftEntryEventPresenter presenter(_8, 2);
-        soInstanceManagerFullProperty<ftEntryEventObserver*>* list = presenter.getObserverList();
-        for (int i = 0; i < static_cast<int>(list->size()); i++) {
-            list->atIndex(i)->notifyEventSetDamage(damage);
-        }
+        presenter.notifyEventSetDamage(damage);
     }
     float recorded = getLog().m_logDataAccesser.getFloat(1, 0);
     if (recorded < damage) {
@@ -793,10 +802,7 @@ __declspec(weak) void ftOwner::setAdventureUnitKind(int kind) {
         return;
     }
     ftEntryEventPresenter presenter(_8, 2);
-    soInstanceManagerFullProperty<ftEntryEventObserver*>* list = presenter.getObserverList();
-    for (int i = 0; i < static_cast<int>(list->size()); i++) {
-        list->atIndex(i)->notifyEventChangeAdvUnit();
-    }
+    presenter.notifyEventChangeAdvUnit();
     m_data->m_adventureUnitKind = kind;
 }
 
