@@ -43,6 +43,7 @@ public:
 };
 #endif
 
+#ifdef SO_NULL_UNIT
 inline soTargetSearchModule::~soTargetSearchModule() { }
 
 class soTargetSearchModuleNull : public soTargetSearchModule {
@@ -60,3 +61,19 @@ public:
     virtual bool rayCheckCacheCheck() { return false; }
     virtual void rayCheckCacheSet() { }
 };
+#else
+class soTargetSearchModuleNull : public soTargetSearchModule {
+public:
+    virtual ~soTargetSearchModuleNull();
+    virtual void createTargetSearchUnitAll();
+    virtual void initInterval();
+    virtual void resetIntervalCount();
+    virtual void activate();
+    virtual bool isFoundTarget();
+    virtual bool isLostTarget();
+    virtual void update();
+    virtual void rayCheckCacheInit();
+    virtual bool rayCheckCacheCheck();
+    virtual void rayCheckCacheSet();
+};
+#endif

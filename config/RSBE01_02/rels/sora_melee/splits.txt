@@ -710,7 +710,7 @@ mo_melee/sora_melee/so/so_null.cpp:
 	.text       start:0x0007B884 end:0x00087084
 	.ctors      start:0x00000020 end:0x00000024
 	.rodata     start:0x00000B70 end:0x00000B80
-	.data       start:0x00009348 end:0x00013250
+	.data       start:0x00009348 end:0x00013258
 	.bss        start:0x00000190 end:0x00001B00
 
 mo_melee/sora_melee/so/kinetic/so_kinetic_module_impl_87084.cpp:

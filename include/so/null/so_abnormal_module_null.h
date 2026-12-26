@@ -25,6 +25,7 @@ public:
     virtual void clearAll() = 0;
 };
 
+#ifdef SO_NULL_UNIT
 inline soAbnormalModule::~soAbnormalModule() { }
 
 class soAbnormalModuleNull : public soAbnormalModule {
@@ -40,3 +41,17 @@ public:
     virtual void clear(int) { }
     virtual void clearAll() { }
 };
+#else
+class soAbnormalModuleNull : public soAbnormalModule {
+public:
+    virtual ~soAbnormalModuleNull();
+    virtual void activate();
+    virtual void update();
+    virtual float getAttackPowerMul();
+    virtual float getDamageReactionMul();
+    virtual bool isStatus(int);
+    virtual void set(int);
+    virtual void clear(int);
+    virtual void clearAll();
+};
+#endif
