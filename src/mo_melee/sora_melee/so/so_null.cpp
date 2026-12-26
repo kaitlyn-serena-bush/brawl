@@ -1,3 +1,6 @@
+// The null objects of the stage objects: for every module, helper and array a stage object can hold, the shared instance that
+// stands in when it has none. Their classes are in so/null and every member does nothing; soModuleEnumeration::NullObject and
+// g_soModuleAccesserNull collect them. The include order is the original's: it decides the order of the type information.
 #define SO_NULL_CONTROLLER_FULL
 #define SO_PHYSICS_MODULE_IMPL_FULL
 #define SO_TERRITORY_MODULE_IMPL_OUT_OF_LINE
