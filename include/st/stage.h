@@ -300,7 +300,7 @@ public:
     grCollision* getCollision(int index); // Added locally: sora_melee 0x222878
     u32 getCollisionNum();                // Added locally: sora_melee 0x2228F8
     void createStagePositions();
-    void createStagePositions(nw4r::g3d::ResFile* resFile);
+    void createStagePositions(const nw4r::g3d::ResFile* resFile);
     void loadStageAttrParam(gfArchive* filedata, int fileIndex);
     bool registScnAnim(nw4r::g3d::ResFileData* scnData, u32 index);
     void initPosPokeTrainer(int unk1, int unk2);
@@ -465,7 +465,7 @@ public:
 #endif
     virtual void notifyEventInfoGo();                              // TODO
 #ifdef MATCHING
-    virtual stDestroyBossParamCommon getDestroyBossParamCommon(u32);
+    virtual stDestroyBossParamCommon getDestroyBossParamCommon(u32) const;
 #else
     virtual stDestroyBossParamCommon getDestroyBossParamCommon(u32, int enemyCreateId = -1, int enemyMessageKind = -1);
 #endif
@@ -500,7 +500,7 @@ public:
     virtual void getZonePos(Vec3f* pos);
     virtual float getMagmaHeight();   // TODO
     virtual float getAcidHeight();    // TODO
-    virtual u8 getIteamDropStatus();
+    virtual BOOL getIteamDropStatus();
 #ifdef ST_ADVENTURE2_IMPL
     virtual bool createWind2ndOnly() { return false; }
     virtual grGimmickWindData2nd* getWind2ndOnlyData() { return NULL; }

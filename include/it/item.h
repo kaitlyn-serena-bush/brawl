@@ -629,7 +629,7 @@ public:
     virtual void setAttackPowerMulPattern(float);
     virtual void setArticleId(int articleId);
     virtual void setLogAttackInfo(soLogAttackInfo* logAttackInfo);
-    virtual soLogAttackInfo getLogAttackInfo();
+    virtual soLogAttackInfo getLogAttackInfo() const;
     virtual void updateLogAttackInfo();
     virtual void deactivate();
     virtual void have(int taskId, int, int);

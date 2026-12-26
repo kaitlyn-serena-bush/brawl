@@ -36,7 +36,6 @@ CC008000:WGPIPE
 // Modding
 27,5,73648:g_commonSndGroupOverrideName
 27,5,736B0:g_commonSndGroupHeapLevels
-27,1,35B90:notifyEventChangeStatus__21soSituationModuleImplFiiPC12soStatusDataP16soModuleAccesser
 27,1,224AF4:getItemPac__5StageFPP9gfArchivePP9gfArchive6itKindiPP9gfArchivePP21itCustomizerInterface
 27,1,224B08:getDestroyBossParamCommon__5StageFUlii
 
@@ -876,8 +875,8 @@ CC008000:WGPIPE
 80046554:getData__16utArchiveManagerCFUl11ARCNodeTypeiPiil
 800465F0:getResFileFromId__16utArchiveManagerCFl11ARCNodeTypeUlUlUl
 800466A0:getPublicAddress__16utArchiveManagerCFUlPCcUsUlUl
-80046790:resolveReference__16utArchiveManagerFUlUlUlUlUlUl
-8004689C:resolveReferenceExternalData__16utArchiveManagerFPUcUlUlUlUl
+80046790:resolveReference__16utArchiveManagerCFUlUlUlUlUlUl
+8004689C:resolveReferenceExternalData__16utArchiveManagerCFPUcUlUlUlUl
 80046958:isExistEffect__16utArchiveManagerFUl
 80046998:isExistRemoveTask__16utArchiveManagerFv
 800469AC:isExistCancelTask__16utArchiveManagerFv
@@ -2761,11 +2760,12 @@ CC008000:WGPIPE
 800F95D8:detachDialogMsg__16IfRewardListTaskFv
 800F9630:processDefault__16IfRewardListTaskFv
 800F96AC:controllProc__16IfRewardListTaskFv
+800F9A14:procInput__16IfRewardListTaskFv
 800F9D8C:dispFigure__16IfRewardListTaskFUlUlb
 800F9F54:dispSeal__16IfRewardListTaskFUlUlb
 800FA0D0:updateScroll__16IfRewardListTaskFv
 800FA6CC:show__16IfRewardListTaskFv
-800FA740:isLoadFinish__16IfRewardListTaskFv
+800FA740:isLoadFinish__16IfRewardListTaskCFv
 800FA7B8:add__16IfRewardListTaskFUliPQ216IfRewardListTask5EntryUlPUsPCc
 800FAAC8:adjustStick__7utilityFiff
 800FAB7C:isLoadFinish__Q27utility6LoaderFv
@@ -3074,12 +3074,12 @@ CC008000:WGPIPE
 801117A4:setVLinkUpdateStatus__11grCollisionFb
 801117DC:setLineFlags__11grCollisionFP15grCollisionLine
 80111958:getJoint__11grCollisionFUl
-80111968:getSegment__11grCollisionFP15grCollSegmentExP15grCollisionLinei
+80111968:getSegment__11grCollisionCFP15grCollSegmentExPC15grCollisionLinei
 801119BC:getSegment__11grCollisionFP11clSegment2DP15grCollisionLine
 801119F8:getPreSegment__11grCollisionFP11clSegment2DP15grCollisionLine
 80111A38:getSegmentTrace__11grCollisionFP11clSegment2DP11clSegment2DP15grCollisionLine
 80111A94:getSegmentTrace1__11grCollisionFP15grCollSegmentExP11clSegment2DP15grCollisionLinei
-80111AF4:getPreSegment1__11grCollisionFP15grCollSegmentExP15grCollisionLinei
+80111AF4:getPreSegment1__11grCollisionCFP15grCollSegmentExPC15grCollisionLinei
 80111B50:getLine__11grCollisionFUs
 80111B60:getLine1__11grCollisionFUl
 80111B70:getRightLine__11grCollisionFP15grCollisionLine
@@ -3122,7 +3122,7 @@ CC008000:WGPIPE
 80113724:updatePos__16grCollisionJointFb
 80113824:clearVLink__16grCollisionJointFv
 801139E4:updateStatus__16grCollisionJointFv
-80113A84:getWorldMatrix__16grCollisionJointFP6Matrix
+80113A84:getWorldMatrix__16grCollisionJointCFP6Matrix
 80113BA8:getSegment__16grCollisionJointFUsP15grCollSegmentEx
 80113BD0:getPos0__19grCollisionLineWorkCFP5Vec2f
 80113BF8:getPos1__19grCollisionLineWorkCFP5Vec2f
@@ -9232,7 +9232,7 @@ CC008000:WGPIPE
 802DBD68:__dt__23hkGenericConstraintDataFv
 802DBF08:getConstraintInfo__23hkGenericConstraintDataFP16hkConstraintInfo
 802DBF54:getRuntimeInfo__23hkGenericConstraintDataFPvP23hkConstraintRuntimeInfo
-802DBF68:buildJacobian__23hkGenericConstraintDataFPvPv
+802DBF68:buildJacobian__23hkGenericConstraintDataFPCvPv
 802DC0D4:calcDeltaAngleAroundAxis__33hkGenericConstraintDataParametersFiPCUc
 802DC23C:hatchScheme__23hkGenericConstraintDataFP29hkGenericConstraintDataSchemeRC19hkConstraintQueryInR20hkConstraintQueryOut
 802DD4F4:__ct__33hkGenericConstraintDataParametersFv
@@ -9720,7 +9720,7 @@ CC008000:WGPIPE
 802FEEBC:hkAgentNnMachine_CreateAgent__FR14hkAgentNnTrackP18hkLinkedCollidableP18hkLinkedCollidableiR23hkProcessCollisionInputP12hkContactMgr
 802FF118:hkAgentNnMachine_DestroyAgent__FR14hkAgentNnTrackP14hkAgentNnEntryP21hkCollisionDispatcher
 802FF394:hkAgentNnMachine_UpdateShapeCollectionFilter__FP14hkAgentNnEntryRC16hkCollisionInput
-802FF3FC:hkAgentNnMachine_InvalidateTimInAgent__FP14hkAgentNnEntryRC23hkProcessCollisionInput
+802FF3FC:hkAgentNnMachine_InvalidateTimInAgent__FP14hkAgentNnEntryR23hkProcessCollisionInput
 802FF49C:hkAgentNnMachine_WarpTimeInAgent__FP14hkAgentNnEntryffRC23hkProcessCollisionInput
 802FF53C:hkAgentNnMachine_AppendTrack__FR14hkAgentNnTrackR14hkAgentNnTrack
 802FF784:hkAgentNnMachine_ProcessAgent__FP14hkAgentNnEntryRC23hkProcessCollisionInputR24hkProcessCollisionOutput
@@ -9804,7 +9804,7 @@ CC008000:WGPIPE
 8030ACF8:insert__Q212hk3AxisSweep8hkBpAxisFPQ212hk3AxisSweep8hkBpNodeiUsUsRUsRUs
 8030AE04:remove__Q212hk3AxisSweep8hkBpAxisFii
 8030B02C:updateNodesAfterInsert__12hk3AxisSweepFPQ212hk3AxisSweep8hkBpNodeiRQ212hk3AxisSweep8hkBpNode
-8030B1D8:updateNodesAfterDelete__12hk3AxisSweepFPQ212hk3AxisSweep8hkBpNodeiRCQ212hk3AxisSweep8hkBpNode
+8030B1D8:updateNodesAfterDelete__12hk3AxisSweepFPQ212hk3AxisSweep8hkBpNodeiRQ212hk3AxisSweep8hkBpNode
 8030B338:setBitsBasedOnXInterval__12hk3AxisSweepFiiRCQ212hk3AxisSweep8hkBpNodeUlPUl
 8030B6BC:reQuerySingleObject__12hk3AxisSweepFPC18hkBroadPhaseHandleR33hkArray<22hkBroadPhaseHandlePair>
 8030B884:addObject__12hk3AxisSweepFP18hkBroadPhaseHandleRC6hkAabbR33hkArray<22hkBroadPhaseHandlePair>
@@ -12953,11 +12953,17 @@ CC008000:WGPIPE
 8059DEB0:__RTTI__19cmMenuPadController
 8059DEB8:__RTTI__21cmMenuFixedController
 8059DEC0:__RTTI__17cmPhotoController
+8059DED0:__RTTI__10utListNode
 8059DED8:__RTTI__20cmFigDisp1Controller
 8059DEE0:__RTTI__16cmTechController
 8059DEE8:__RTTI__22cmMeleeFixedController
 8059DEF0:__RTTI__16cmDemoController
 8059DF00:__RTTI__6muMenu
+8059E318:__RTTI__Q27utility8AutoFile
+8059E320:__RTTI__Q27utility6Loader
+8059E328:__RTTI__Q37utility27AutoList<Q27utility6Loader>4Node
+8059E330:__RTTI__Q37utility23List<Q27utility6Loader>4Node
+8059E478:__RTTI__16IfRewardListTask
 8059E4E8:__RTTI__12ifWifiprTask
 8059E5F0:__RTTI__9ifAdvTask
 8059E698:__RTTI__9IfStgedit
@@ -17841,8 +17847,8 @@ CC008000:WGPIPE
 27,1,30130:detach__17soGroundShapeImplFv
 27,1,30154:setAttackPoint__17soGroundShapeImplFbbbbb
 27,1,301A0:getAttackPointBreak__17soGroundShapeImplFPbPbPbPb
-27,1,301D8:getCrushRateUD__17soGroundShapeImplFv
-27,1,30240:getCrushRateLR__17soGroundShapeImplFv
+27,1,301D8:getCrushRateUD__17soGroundShapeImplCFv
+27,1,30240:getCrushRateLR__17soGroundShapeImplCFv
 27,1,302A8:modify__17soGroundShapeImplFfff
 27,1,302B8:modify__17soGroundShapeImplFfffi
 27,1,302CC:getRhombus__17soGroundShapeImplFP16soModuleAccesserPfPfPf
@@ -17916,6 +17922,7 @@ CC008000:WGPIPE
 27,1,35834:update__21soSituationModuleImplFv
 27,1,35A08:notifyEventAnimCmd__21soSituationModuleImplFP9acAnimCmdP16soModuleAccesserl
 27,1,35B7C:isObserv__21soSituationModuleImplFc
+27,1,35B90:notifyEventChangeStatus__21soSituationModuleImplFiiPC12soStatusDataP16soModuleAccesser
 27,1,35BE0:getPrevKind__21soSituationModuleImplFv
 27,1,35BE8:isSituationChanged__21soSituationModuleImplFv
 27,1,35C04:setKeepAir__21soSituationModuleImplFb
@@ -19190,7 +19197,7 @@ CC008000:WGPIPE
 27,1,6FF4C:resolve__13soArchiveItemFUl
 27,1,6FF80:unload__13soArchiveItemFi
 27,1,70050:isExistEffect__13soArchiveItemFv
-27,1,700D0:getData__13soArchiveItemF11ARCNodeTypeiPiil
+27,1,700D0:getData__13soArchiveItemCF11ARCNodeTypeiPiil
 27,1,7013C:getData__13soArchiveItemFPCc
 27,1,7016C:__dt__Q211soArchiveDb9ProcesserFv
 27,1,701C4:processBegin__Q211soArchiveDb9ProcesserFv
@@ -19986,7 +19993,7 @@ CC008000:WGPIPE
 27,1,7CFCC:incInt__22soWorkManageModuleNullFUl
 27,1,7CFD0:rndInt__22soWorkManageModuleNullFiiUl
 27,1,7CFD4:setInt__22soWorkManageModuleNullFiUl
-27,1,7CFD8:getInt__22soWorkManageModuleNullFUl
+27,1,7CFD8:getInt__22soWorkManageModuleNullCFUl
 27,1,7CFE0:setWork__22soWorkManageModuleNullFUlP21soGeneralWorkAbstract
 27,1,7CFE4:activate__22soWorkManageModuleNullFv
 27,1,7CFE8:__dt__22soWorkManageModuleNullFv
@@ -20801,18 +20808,18 @@ CC008000:WGPIPE
 27,1,7EDC4:__dt__28soGroundConditionCheckerNullFv
 27,1,7EE04:setOffsetGlobalRectCenter__18soCameraModuleNullFP6Rect2DP16soModuleAccesserUl
 27,1,7EE08:setCameraRangeGlobalRect__18soCameraModuleNullFP6Rect2DP16soModuleAccesserUl
-27,1,7EE0C:getCameraRangeGlobalRect__18soCameraModuleNullFP6Rect2DUl
+27,1,7EE0C:getCameraRangeGlobalRect__18soCameraModuleNullCFP6Rect2DUl
 27,1,7EE10:renderDebug__18soCameraModuleNullFv
 27,1,7EE14:getSubject__18soCameraModuleNullFUl
 27,1,7EE1C:getSubjectOffsetY__18soCameraModuleNullCFUl
 27,1,7EE28:getSubjectPos__18soCameraModuleNullFUl
-27,1,7EE40:getSubjectRange__18soCameraModuleNullFP6Rect2DUl
+27,1,7EE40:getSubjectRange__18soCameraModuleNullCFP6Rect2DUl
 27,1,7EE44:exitRun__18soCameraModuleNullFUl
 27,1,7EE48:setRun__18soCameraModuleNullFUl
 27,1,7EE4C:exitDamageFly__18soCameraModuleNullFUl
 27,1,7EE50:setDamageFly__18soCameraModuleNullFUl
 27,1,7EE54:setDamage__18soCameraModuleNullFsUl
-27,1,7EE58:getPlayerNo__18soCameraModuleNullFUl
+27,1,7EE58:getPlayerNo__18soCameraModuleNullCFUl
 27,1,7EE60:setPlayerNo__18soCameraModuleNullFUci
 27,1,7EE64:isLocked__18soCameraModuleNullFv
 27,1,7EE6C:getClipSphere__18soCameraModuleNullFUl
@@ -20820,9 +20827,9 @@ CC008000:WGPIPE
 27,1,7EE7C:isClipInAll__18soCameraModuleNullFb
 27,1,7EE84:isClipIn__18soCameraModuleNullFb
 27,1,7EE8C:setDemoDistScaleMul__18soCameraModuleNullFfUl
-27,1,7EE90:getAdvPri__18soCameraModuleNullFUl
+27,1,7EE90:getAdvPri__18soCameraModuleNullCFUl
 27,1,7EE98:setAdvPri__18soCameraModuleNullFUci
-27,1,7EE9C:getPri__18soCameraModuleNullFUl
+27,1,7EE9C:getPri__18soCameraModuleNullCFUl
 27,1,7EEA4:setPri__18soCameraModuleNullFUci
 27,1,7EEA8:getMainCameraTargetPos__18soCameraModuleNullFv
 27,1,7EEC0:getQuakeKind__18soCameraModuleNullFv
@@ -21072,7 +21079,7 @@ CC008000:WGPIPE
 27,1,7F850:setAttackPowerMulPattern__9soArticleFf
 27,1,7F854:getActiveGlobalFrame__9soArticleFv
 27,1,7F860:intrudeLogAttackInfo__9soArticleFv
-27,1,7F864:getLogAttackInfo__9soArticleFv
+27,1,7F864:getLogAttackInfo__9soArticleCFv
 27,1,7F878:setLogAttackInfo__9soArticleFP15soLogAttackInfo
 27,1,7F87C:getFounderTaskId__9soArticleFv
 27,1,7F884:getOwnerDeactiveTreatType__9soArticleFv
@@ -22680,7 +22687,7 @@ CC008000:WGPIPE
 27,1,A1E80:__dt__22soWorkManageModuleImplFv
 27,1,A1F44:activate__22soWorkManageModuleImplFv
 27,1,A1FBC:setWork__22soWorkManageModuleImplFUlP21soGeneralWorkAbstract
-27,1,A1FCC:getInt__22soWorkManageModuleImplFUl
+27,1,A1FCC:getInt__22soWorkManageModuleImplCFUl
 27,1,A1FEC:setInt__22soWorkManageModuleImplFiUl
 27,1,A200C:rndInt__22soWorkManageModuleImplFiiUl
 27,1,A2088:incInt__22soWorkManageModuleImplFUl
@@ -23052,6 +23059,7 @@ CC008000:WGPIPE
 27,1,B215C:__ct__18soCameraModuleImplFP16soModuleAccesserP26soArray<15soCameraSubject>P22soSet<13soCameraRange>P27soSet<18soCameraClipSphere>P31soEventObserverRegistrationDesc
 27,1,B21D0:__dt__18soCameraModuleImplFv
 27,1,B2228:setup__18soCameraModuleImplFv
+27,1,B2248:setup__18soCameraModuleImplFP22soSet<13soCameraRange>
 27,1,B2304:setTrainingRangeData__18soCameraModuleImplFP13soCameraRangeUl
 27,1,B2348:setZoomParam__18soCameraModuleImplFP12soCameraZoomUl
 27,1,B238C:activate__18soCameraModuleImplFv
@@ -23072,14 +23080,18 @@ CC008000:WGPIPE
 27,1,B2B64:zoomIn__18soCameraModuleImplFiUl5Vec2ff
 27,1,B2BD0:zoomOut__18soCameraModuleImplFv
 27,1,B2BD4:setPri__18soCameraModuleImplFUci
+27,1,B2C90:getPri__18soCameraModuleImplCFUl
 27,1,B2CC4:setAdvPri__18soCameraModuleImplFUci
+27,1,B2D80:getAdvPri__18soCameraModuleImplCFUl
 27,1,B2DB4:setPlayerNo__18soCameraModuleImplFUci
+27,1,B2E70:getPlayerNo__18soCameraModuleImplCFUl
 27,1,B2EA4:setDemoDistScaleMul__18soCameraModuleImplFfUl
 27,1,B2EE4:setDamage__18soCameraModuleImplFsUl
 27,1,B2F2C:setDamageFly__18soCameraModuleImplFUl
 27,1,B2F6C:exitDamageFly__18soCameraModuleImplFUl
 27,1,B2FAC:setRun__18soCameraModuleImplFUl
 27,1,B2FEC:exitRun__18soCameraModuleImplFUl
+27,1,B302C:getSubjectRange__18soCameraModuleImplCFP6Rect2DUl
 27,1,B3090:getSubjectPos__18soCameraModuleImplFUl
 27,1,B30EC:getSubjectOffsetY__18soCameraModuleImplCFUl
 27,1,B3170:getSubject__18soCameraModuleImplFUl
@@ -23087,8 +23099,10 @@ CC008000:WGPIPE
 27,1,B319C:isCameraLocked__5StageFv
 27,1,B31A4:isClipIn__18soCameraModuleImplFb
 27,1,B3398:isClipInAll__18soCameraModuleImplFb
+27,1,B358C:getClipOutStatus__18soCameraModuleImplFb
 27,1,B377C:getClipSphere__18soCameraModuleImplFUl
 27,1,B3790:renderDebugClip__18soCameraModuleImplFv
+27,1,B3968:getCameraRangeGlobalRect__18soCameraModuleImplCFP6Rect2DUl
 27,1,B39B0:setCameraRangeGlobalRect__18soCameraModuleImplFP6Rect2DP16soModuleAccesserUl
 27,1,B3A08:setOffsetGlobalRectCenter__18soCameraModuleImplFP6Rect2DP16soModuleAccesserUl
 27,1,B3A60:notifyEventAnimCmd__18soCameraModuleImplFP9acAnimCmdP16soModuleAccesseri
@@ -23111,7 +23125,7 @@ CC008000:WGPIPE
 27,1,B4F34:isObserv__20soCameraModuleSimpleFc
 27,1,B4F48:setOffsetGlobalRectCenter__20soCameraModuleSimpleFP6Rect2DP16soModuleAccesserUl
 27,1,B4F4C:setCameraRangeGlobalRect__20soCameraModuleSimpleFP6Rect2DP16soModuleAccesserUl
-27,1,B4F50:getCameraRangeGlobalRect__20soCameraModuleSimpleFP6Rect2DUl
+27,1,B4F50:getCameraRangeGlobalRect__20soCameraModuleSimpleCFP6Rect2DUl
 27,1,B4F54:renderDebug__20soCameraModuleSimpleFv
 27,1,B4F58:getSubject__20soCameraModuleSimpleFUl
 27,1,B4F60:getSubjectOffsetY__20soCameraModuleSimpleCFUl
@@ -23126,14 +23140,14 @@ CC008000:WGPIPE
 27,1,B4FA0:exitDamageFly__20soCameraModuleSimpleFUl
 27,1,B4FA4:setDamageFly__20soCameraModuleSimpleFUl
 27,1,B4FA8:setDamage__20soCameraModuleSimpleFsUl
-27,1,B4FAC:getPlayerNo__20soCameraModuleSimpleFUl
+27,1,B4FAC:getPlayerNo__20soCameraModuleSimpleCFUl
 27,1,B4FB4:setPlayerNo__20soCameraModuleSimpleFUci
-27,1,B4FB8:getAdvPri__20soCameraModuleSimpleFUl
+27,1,B4FB8:getAdvPri__20soCameraModuleSimpleCFUl
 27,1,B4FC0:setAdvPri__20soCameraModuleSimpleFUci
-27,1,B4FC4:getPri__20soCameraModuleSimpleFUl
+27,1,B4FC4:getPri__20soCameraModuleSimpleCFUl
 27,1,B4FCC:setPri__20soCameraModuleSimpleFUci
 27,1,B4FD0:getSubjectPos__20soCameraModuleSimpleFUl
-27,1,B4FE8:getSubjectRange__20soCameraModuleSimpleFP6Rect2DUl
+27,1,B4FE8:getSubjectRange__20soCameraModuleSimpleCFP6Rect2DUl
 27,1,B4FEC:zoomOut__20soCameraModuleSimpleFv
 27,1,B4FF0:zoomIn__20soCameraModuleSimpleFiUl5Vec2ff
 27,1,B4FF4:unRegistCamera__20soCameraModuleSimpleFUl
@@ -23335,7 +23349,7 @@ CC008000:WGPIPE
 27,1,C1328:__pl__17soColorFlashValueCFRC17soColorFlashValue
 27,1,C136C:stop__12soColorFlashFv
 27,1,C137C:setTarget__12soColorFlashFRC17soColorFlashValuef
-27,1,C13DC:soColorFlashCalcSpeed__FRC17soColorFlashValueRC17soColorFlashValuef
+27,1,C13DC:soColorFlashCalcSpeed__FR17soColorFlashValueRC17soColorFlashValuef
 27,1,C1454:__ct__12soColorLightFv
 27,1,C1490:__dt__12soColorLightFv
 27,1,C14E8:reset__12soColorLightFv
@@ -27516,7 +27530,7 @@ CC008000:WGPIPE
 27,1,13D344:setupChangeSucceedEffect__7FighterFv
 27,1,13D34C:changeSucceedCore__7FighterFPvi
 27,1,13DD00:notifyEventPikminFinalAttack__7FighterFfi
-27,1,13DEF0:isInclude__7FighterFPfP5Vec3f
+27,1,13DEF0:isInclude__7FighterCFPfP5Vec3f
 27,1,13DF5C:setupGlow__7FighterFv
 27,1,13E978:analyzeSeal__7FighterFPv
 27,1,13E97C:processDamageFlySe__7FighterFv
@@ -33238,7 +33252,7 @@ CC008000:WGPIPE
 27,1,1DB16C:getOwnerDeactiveTreatType__6WeaponFv
 27,1,1DB174:setHitStop__6WeaponFfbf
 27,1,1DB1E8:setLogAttackInfo__6WeaponFP15soLogAttackInfo
-27,1,1DB270:getLogAttackInfo__6WeaponFv
+27,1,1DB270:getLogAttackInfo__6WeaponCFv
 27,1,1DB304:updateLogAttackInfo__6WeaponFv
 27,1,1DB33C:setPosForce__6WeaponFP5Vec3f
 27,1,1DB358:isCanInhaled__6WeaponCFv
@@ -33951,7 +33965,7 @@ CC008000:WGPIPE
 27,1,223A10:initSoundParameters__5StageFv
 27,1,223B6C:setSoundParameters__5StageFP7stParam
 27,1,22405C:setSoundParameters__5StageFP22stAdventure2StageParam
-27,1,224524:createStagePositions__5StageFPQ34nw4r3g3d7ResFile
+27,1,224524:createStagePositions__5StageFPCQ34nw4r3g3d7ResFile
 27,1,224574:createStagePositions__5StageFv
 27,1,2245B8:updateStagePositions__5StageFv
 27,1,2246AC:debugCollision__5StageFv
@@ -33977,7 +33991,7 @@ CC008000:WGPIPE
 27,1,224AFC:getItemPacEnemyFigure__5StageFPP9gfArchive
 27,1,224B00:getEnemyPac__5StageFPP9gfArchivePP9gfArchivePP9gfArchivePP9gfArchive6emKind
 27,1,224B04:getAdvRadarData__5StageFPP9gfArchivePP9gfArchive
-27,1,224B08:getDestroyBossParamCommon__5StageFUl
+27,1,224B08:getDestroyBossParamCommon__5StageCFUl
 27,1,224B3C:stAdventureEventGetItem__5StageFi6itKindiii
 27,1,224B40:startAppear__5StageFv
 27,1,224B48:isAppear__5StageFv
@@ -35745,7 +35759,7 @@ CC008000:WGPIPE
 27,1,285184:setConstraintTargetNode__8BaseItemFi
 27,1,28519C:setAttackPowerMulPattern__8BaseItemFf
 27,1,2851AC:setLogAttackInfo__8BaseItemFP15soLogAttackInfo
-27,1,285224:getLogAttackInfo__8BaseItemFv
+27,1,285224:getLogAttackInfo__8BaseItemCFv
 27,1,2852B0:updateLogAttackInfo__8BaseItemFv
 27,1,2853BC:isObserv__8BaseItemFc
 27,1,285414:notifyEventAnimCmd__8BaseItemFP9acAnimCmdP16soModuleAccesserl
@@ -36858,7 +36872,7 @@ CC008000:WGPIPE
 27,1,2B70F4:getSpeed__20itKineticRotEnergy3fCFv
 27,1,2B7118:resetEnergy__22itKineticEnergyGravityFiRC5Vec2fRC5Vec3fP16soModuleAccesser
 27,1,2B7124:resetEnergy__15itKineticEnergyFiRC5Vec2fRC5Vec3fP16soModuleAccesser
-27,1,2B7138:getSlopeAngle__19itKineticModuleImplFP16soModuleAccesseri
+27,1,2B7138:getSlopeAngle__19itKineticModuleImplCFP16soModuleAccesseri
 27,1,2B71EC:vec3fInterporateRot__FP5Vec3fP5Vec3ff
 27,1,2B745C:updateNormal__19itKineticModuleImplFP16soModuleAccesser
 27,1,2B8218:clearSpeed__15itKineticEnergyFv
@@ -36926,7 +36940,7 @@ CC008000:WGPIPE
 27,1,2BCBD0:getMdlFile__19soResourceModuleRefFUsUl
 27,1,2BCCD0:getTexFile__19soResourceModuleRefFUsUl
 27,1,2BCDD0:getArchiveId__24itResourceIdAccesserImplCFv
-27,1,2BCDD8:getItKind__24itResourceIdAccesserImplFv
+27,1,2BCDD8:getItKind__24itResourceIdAccesserImplCFv
 27,1,2BDF4C:__dt__24itSwitchDecideModuleImplFv
 27,1,2BDF8C:decideSwitch__24itSwitchDecideModuleImplFiP41soArrayContractibleTable<C12acCmdArgConv>P16soModuleAccesser
 27,1,2BDFA8:__sinit_\it_switch_decide_module_impl_cpp
@@ -38751,7 +38765,7 @@ CC008000:WGPIPE
 27,1,380D68:trainerRestart__13ftPokeTrainerFfPfbb
 27,1,380F64:disappear__13ftPokeTrainerFb
 27,1,381038:getPartner__13ftPokeTrainerFv
-27,1,381050:isInclude__13ftPokeTrainerFPfP5Vec3f
+27,1,381050:isInclude__13ftPokeTrainerCFPfP5Vec3f
 27,1,381120:processUpdate__13ftPokeTrainerFv
 27,1,3815C0:processFixPosition__13ftPokeTrainerFv
 27,1,3816B0:processHit__13ftPokeTrainerFv
@@ -40548,6 +40562,7 @@ CC008000:WGPIPE
 27,5,17810:__RTTI__16soItemSearchImpl
 27,5,17868:__RTTI__24soItemPickTransactorImpl
 27,5,179A8:__RTTI__22soColorBlendModuleImpl
+27,5,179B0:__vt__12soColorFlash
 27,5,179D0:__RTTI__12soColorFlash
 27,5,179D8:__vt__12soColorLight
 27,5,17A08:__RTTI__12soColorLight
@@ -41531,6 +41546,7 @@ CC008000:WGPIPE
 27,5,4EB40:__RTTI__16stOperatorNullGo
 27,5,4EB90:__vt__21stOperatorSuddenDeath
 27,5,4EC30:__RTTI__21stOperatorSuddenDeath
+27,5,4EC38:__vt__23stOperatorDropItemMelee
 27,5,4ECD8:__RTTI__23stOperatorDropItemMelee
 27,5,4ED08:__RTTI__18stOperatorDropItem
 27,5,4ED28:__vt__23stOperatorDropItemEvent
@@ -42401,6 +42417,7 @@ CC008000:WGPIPE
 27,6,2E90:g_ftSlotManager
 27,6,2EB4:g_ftInstanceManager
 27,6,312C:g_ftClassInfoNull
+27,6,3168:g_nullObserverList__42soEventPresenter<22ftOutsideEventObserver>
 27,6,31F8:g_ftDataProvider
 27,6,320C:g_ftCommonDataAccesser
 27,6,34A8:g_ftCommonData
@@ -42549,6 +42566,8 @@ CC008000:WGPIPE
 27,6,5794:bss_loc_14__8stResult
 27,6,58D8:g_stTriggerMng
 27,6,5910:g_stLoaderManager
+27,6,5980:s_dropA
+27,6,5988:s_dropB
 27,6,5A18:g_advGimmickIds
 27,6,5B98:g_stEnemyIdManager
 27,6,5FF4:g_ykDamageEffectorImpl
@@ -43151,7 +43170,7 @@ CC008000:WGPIPE
 40,1,774C:getBgmVolume__12stAdventure2Fv
 40,1,77DC:getBgmPlayOffsetFrame__12stAdventure2Fv
 40,1,783C:isNextStepBgmEqualNowStepBgmFromFlag__12stAdventure2Fv
-40,1,7848:getDestroyBossParamCommon__12stAdventure2FUl
+40,1,7848:getDestroyBossParamCommon__12stAdventure2CFUl
 40,1,7960:getVersusDropItemParamCommon__12stAdventure2Fv
 40,1,7A94:notifyTimmingGameStart__12stAdventure2Fv
 40,1,7BB0:stAdventureEventGetItem__12stAdventure2Fi6itKindiii
@@ -45601,7 +45620,7 @@ CC008000:WGPIPE
 41,1,2D460:getActiveGlobalFrame__12wnemSwHolderFv
 41,1,2D46C:intrudeLogAttackInfo__12wnemSwHolderFv
 41,1,2D470:updateLogAttackInfo__12wnemSwHolderFv
-41,1,2D474:getLogAttackInfo__12wnemSwHolderFv
+41,1,2D474:getLogAttackInfo__12wnemSwHolderCFv
 41,1,2D488:setLogAttackInfo__12wnemSwHolderFP15soLogAttackInfo
 41,1,2D48C:getFounderTaskId__12wnemSwHolderFv
 41,1,2D494:getOwnerDeactiveTreatType__12wnemSwHolderFv
@@ -59927,6 +59946,7 @@ CC008000:WGPIPE
 74,5,AA8:__RTTI__10grPlankton
 74,5,AD8:__RTTI__10grYakumono
 74,5,B00:__RTTI__9grGimmick
+74,5,B20:__RTTI__6Ground
 74,5,B38:__vt__16grPlanktonFlower
 74,5,D58:__RTTI__16grPlanktonFlower
 74,5,1110:__RTTI__8Yakumono

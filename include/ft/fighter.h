@@ -1616,7 +1616,7 @@ public:
 #else
     virtual ftKind getFtKind();
 #endif
-    virtual bool isInclude(float* rect, Vec3f* out);
+    virtual bool isInclude(float* rect, Vec3f* out) const;
     virtual void eatItem(soLinkTouchItemEventArgs *);
     virtual void notifyEventChangeStatus(int statusKind, int prevStatusKind, const soStatusData* statusData, soModuleAccesser* moduleAccesser);
     virtual void notifyEventChangeSituation(SituationKind kind, SituationKind prevKind, soModuleAccesser* moduleAccesser);

@@ -110,8 +110,9 @@ void grPlanktonBg::subCountList(float deltaFrame, grPlanktonList* list) {
     if (list == NULL) {
         return;
     }
+    grPlanktonList::Iterator it;
     u32 size = list->GetSize();
-    grPlanktonList::Iterator it = list->GetBeginIter();
+    it = list->GetBeginIter();
     for (u32 i = 0; i != size; i++) {
         grPlanktonListNode* node = &*it;
         float previous = node->m_count;

@@ -23,7 +23,7 @@ void soWorkManageModuleImpl::setWork(u32 index, soGeneralWorkAbstract* generalWo
     m_generalWorks[index] = generalWork;
 }
 
-int soWorkManageModuleImpl::getInt(u32 index) {
+int soWorkManageModuleImpl::getInt(u32 index) const {
     return WORK_OF(index)->getIntWork(WORK_VAR(index));
 }
 

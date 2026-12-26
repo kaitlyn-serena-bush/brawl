@@ -1543,7 +1543,7 @@ void hk3AxisSweep::updateNodesAfterInsert(hkBpNode* nodes, int count, hkBpNode& 
     }
 }
 
-void hk3AxisSweep::updateNodesAfterDelete(hkBpNode* nodes, int count, const hkBpNode& removed) {
+void hk3AxisSweep::updateNodesAfterDelete(hkBpNode* nodes, int count, hkBpNode& removed) {
     // BYTES: the bounds are also kept as two aligned nodes on the stack (stored, never read back).
     hkBpNode lo __attribute__((aligned(16)));
     hkBpNode hi __attribute__((aligned(16)));

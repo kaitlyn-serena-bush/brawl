@@ -1203,7 +1203,7 @@ void BaseItem::setLogAttackInfo(soLogAttackInfo* __restrict info) {
     m_workManageModule.setInt(info->_4, Instance::Work::Int_Attack_Kind);
 }
 
-soLogAttackInfo BaseItem::getLogAttackInfo() {
+soLogAttackInfo BaseItem::getLogAttackInfo() const {
     int kind = m_workManageModule.getInt(Instance::Work::Int_Attack_Kind);
     return soLogAttackInfo(m_workManageModule.getInt(Instance::Work::Int_Attack_Serial_Id), kind);
 }

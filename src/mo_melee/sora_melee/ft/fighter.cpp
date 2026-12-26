@@ -1812,7 +1812,7 @@ bool Fighter::setupChangeSucceedEffect() {
     return false;
 }
 
-bool Fighter::isInclude(float* rect, Vec3f* out) {
+bool Fighter::isInclude(float* rect, Vec3f* out) const {
     float range = soValueAccesser::getConstantFloat(m_moduleAccesser, 0xbe6, 0);
     return soExternalValueAccesser::isIncludeRect(this, rect, out, range, 2.0f * range);
 }

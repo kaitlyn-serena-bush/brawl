@@ -24,7 +24,7 @@ public:
     virtual ~soWorkManageModule();
     virtual void activate() SO_INTERFACE_PURE;
     virtual void setWork(u32 index, soGeneralWorkAbstract* generalWork) SO_INTERFACE_PURE;
-    virtual int getInt(u32 index) SO_INTERFACE_PURE;
+    virtual int getInt(u32 index) const SO_INTERFACE_PURE;
     virtual void setInt(int value, u32 index) SO_INTERFACE_PURE;
     virtual void rndInt(int minValue, int maxValue, u32 index) SO_INTERFACE_PURE;
     virtual void incInt(u32 index) SO_INTERFACE_PURE;
@@ -73,7 +73,7 @@ public:
     virtual ~soWorkManageModuleImpl();
     virtual void activate();
     virtual void setWork(u32 index, soGeneralWorkAbstract* generalWork);
-    virtual int getInt(u32 index);
+    virtual int getInt(u32 index) const;
     virtual void setInt(int value, u32 index);
     virtual void rndInt(int minValue, int maxValue, u32 index);
     virtual void incInt(u32 index);

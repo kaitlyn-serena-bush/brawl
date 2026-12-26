@@ -113,7 +113,7 @@ struct hk3AxisSweep : hkBroadPhase {
 
     // Existing node indices shift when the new pair of endpoints is inserted or removed.
     void updateNodesAfterInsert(hkBpNode* nodes, int count, hkBpNode& inserted);
-    void updateNodesAfterDelete(hkBpNode* nodes, int count, const hkBpNode& removed);
+    void updateNodesAfterDelete(hkBpNode* nodes, int count, hkBpNode& removed);
     void setBitsBasedOnXInterval(int count, int minKey, const hkBpNode& node, u32 id, u32* bits);
     void reQuerySingleObject(const hkBroadPhaseHandle* handle, hkArray<hkBroadPhaseHandlePair>& pairs);
     void addObject(hkBroadPhaseHandle* object, const hkAabb& aabb, hkArray<hkBroadPhaseHandlePair>& pairsOut);

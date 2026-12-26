@@ -12,7 +12,7 @@ public:
     virtual ~soWorkManageModuleNull() { }
     virtual void activate() { }
     virtual void setWork(u32 index, soGeneralWorkAbstract* generalWork) { }
-    virtual int getInt(u32 index) { return 0; }
+    virtual int getInt(u32 index) const { return 0; }
     virtual void setInt(int value, u32 index) { }
     virtual void rndInt(int minValue, int maxValue, u32 index) { }
     virtual void incInt(u32 index) { }

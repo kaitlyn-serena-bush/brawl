@@ -395,7 +395,7 @@ void grGreenhillCheck::setAttack() {
     offset.m_x = 0.0f;
     offset.m_y = five;
     offset.m_z = -offset.m_z;
-    float one = 1.0f;
+    const float one = 1.0f;
 
     setAttackGimmickDetails(&attack, five, one, one, one,
         10, &offset, 361, 70, 0, 70, nodeIndex,

@@ -95,7 +95,7 @@ void hkGenericConstraintData::getRuntimeInfo(void* unusedA, hkConstraintRuntimeI
     out->unk00 = n * 8;
 }
 
-void hkGenericConstraintData::buildJacobian(void* a, void* b) {
+void hkGenericConstraintData::buildJacobian(const void* a, void* b) {
     hkConstraintQueryOut& out = *(hkConstraintQueryOut*)b;
     const hkConstraintQueryIn& in = *(const hkConstraintQueryIn*)a;
     hkBeginConstraints(in, out, in.unk44, 8);

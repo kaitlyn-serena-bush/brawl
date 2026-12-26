@@ -999,7 +999,7 @@ void Stage::setSoundParameters(stAdventure2StageParam* param) {
     }
 }
 
-void Stage::createStagePositions(nw4r::g3d::ResFile* resFile) {
+void Stage::createStagePositions(const nw4r::g3d::ResFile* resFile) {
     m_stagePositions = stPositions::create(*resFile);
     updateStagePositions();
 }
@@ -1150,7 +1150,7 @@ void Stage::getEnemyPac(gfArchive** brres, gfArchive** param, gfArchive** enmCom
 
 void Stage::getAdvRadarData(gfArchive**, gfArchive**) { }
 
-stDestroyBossParamCommon Stage::getDestroyBossParamCommon(u32) {
+stDestroyBossParamCommon Stage::getDestroyBossParamCommon(u32) const {
     return stDestroyBossParamCommon(60, 60, 5.0f, 180, 240, 120);
 }
 
@@ -1239,7 +1239,7 @@ float Stage::getAcidHeight() {
     return 0.0f;
 }
 
-u8 Stage::getIteamDropStatus() {
+BOOL Stage::getIteamDropStatus() {
     return 1;
 }
 
