@@ -10,9 +10,9 @@ class soKineticMediatorNull : public soKineticMediator {
 public:
     soKineticMediatorNull() { }
     virtual void changeKinetic(int, soModuleAccesser*) { }
-    virtual void updateEnergy(soModuleAccesser*) { }
-    virtual void updateEnergy1(soModuleAccesser*, soKineticAttributeMask) { }
     virtual void updateEnergy2(soArray<soKineticEnergy**>*, soModuleAccesser*) { }
+    virtual void updateEnergy1(soModuleAccesser*, soKineticAttributeMask) { }
+    virtual void updateEnergy(soModuleAccesser*) { }
     virtual void postUpdateEnergy() { }
     virtual void addSpeed(void*, soModuleAccesser*) { }
     virtual void addSpeedOutside(int, void*, soModuleAccesser*) { }

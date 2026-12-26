@@ -10,6 +10,8 @@ class soEventManageModule : public soNullable, public soEventManager {
 public:
 #ifdef SO_NULL_UNIT
     soEventManageModule(bool isNull = false) : soNullable(isNull) { }
+    // BYTES: not virtual (no slot in the table); the null class destructor is then an implicit one.
+    ~soEventManageModule() { }
 #endif
     virtual s16 addUnit(soEventUnit*);
     virtual void eraseUnit(u32);

@@ -167,32 +167,7 @@ public:
 };
 static_assert(0x154 == sizeof(soColorBlendModuleImpl), "Class is wrong size!");
 
-#ifdef SO_NULL_UNIT
-class soColorBlendModuleNull: public soColorBlendModule {
-public:
-    soColorBlendModuleNull() : soColorBlendModule(true) { }
-    virtual ~soColorBlendModuleNull() { }
-    virtual void activate() { }
-    virtual void deactivate() { }
-    virtual void update() { }
-    virtual void updateMaterial() { }
-    virtual void offAll(bool) { }
-    virtual void offFlash(bool) { }
-    virtual void offLight(bool) { }
-    virtual void setSubColor(GXColor color, char enabled) { }
-    virtual u8 isEnableSubColor() { return false; }
-    virtual GXColor getSubColor() { GXColor color = { 0, 0, 0, 0 }; return color; }
-    virtual soColorBlend * getColorBlend() { return nullptr; }
-    virtual u8 getLightSet() { return 0; }
-    virtual void setFlash(const GXColor& color, bool) { }
-    virtual void setFlashColorFrame(const GXColor& color, float, bool) { }
-    virtual void setLight(float, float, const GXColor& color, bool, bool) { }
-    virtual void setLightColor(const GXColor& color, bool) { }
-    virtual void setLightColorFrame(const GXColor& color, float, bool) { }
-    virtual void setLightDir(float, float, bool) { }
-    virtual void setPri(u32, bool) { }
-};
-#else
+#ifndef SO_NULL_UNIT // so_null.cpp has the inline one (so/null/so_color_blend_module_null.h)
 class soColorBlendModuleNull: public soColorBlendModule {
 public:
     soColorBlendModuleNull() : soColorBlendModule(true) { }

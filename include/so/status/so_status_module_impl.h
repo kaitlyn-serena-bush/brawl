@@ -41,16 +41,12 @@ struct soStatusCollisionLogCopy {
 static_assert(sizeof(soStatusCollisionLogCopy) == 0x2C, "Class is wrong size!");
 
 
-#include <so/status/so_status_uniq_process.h>
-
-class soStatusUniqProcessNull : public soStatusUniqProcess {
-public:
-#ifdef SO_NULL_UNIT
-    soStatusUniqProcessNull() { }
+#ifdef SO_NULL_UNIT // so_null.cpp includes it in its own order
+class soStatusUniqProcess;
+class soStatusUniqProcessNull;
+#else
+#include <so/null/so_status_uniq_process_null.h>
 #endif
-    virtual ~soStatusUniqProcessNull() { }
-};
-static_assert(sizeof(soStatusUniqProcessNull) == 4, "Class is the wrong size!");
 
 class soStatusModule : public soNullable {
 public:

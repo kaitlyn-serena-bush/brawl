@@ -7,6 +7,8 @@
 // bodies, one returns 0 and the other is empty).
 class soMotionAnimObjCacheModule : public soNullableInterface {
 public:
+    // BYTES: not virtual (no slot in the table); the null class destructor is then an implicit one.
+    ~soMotionAnimObjCacheModule() { }
     virtual int getCacheSize() = 0;
     virtual void* getCacheAnimChr(int) = 0;
     virtual bool setCacheAnimChr(int, void*, int) = 0;

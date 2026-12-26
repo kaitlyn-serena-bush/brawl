@@ -104,27 +104,6 @@ public:
 };
 static_assert(sizeof(soParamCustomizeModuleImpl) == 16, "Class is wrong size!");
 
-class soParamCustomizeModuleNull : public soParamCustomizeModule {
-public:
-#ifdef SO_NULL_UNIT
-    soParamCustomizeModuleNull() : soParamCustomizeModule(true) { }
+#ifndef SO_NULL_UNIT // so_null.cpp includes it in its own order
+#include <so/null/so_param_customize_module_null.h>
 #endif
-    virtual ~soParamCustomizeModuleNull() { }
-    virtual void activate() { }
-    virtual void setDefault() { }
-    virtual void addCustomize(u8) { }
-    virtual void removeCustomize(u8) { }
-    virtual bool isCustomize(u32) const { return false; }
-    virtual float getAttackPowerMul(void* p1) { return 1.0f; }
-    virtual void setAttackPowerMulPattern(float) { }
-    virtual float getAttackPowerMulPattern() { return 1.0f; }
-    virtual void setAttackPowerMulScale(float) { }
-    virtual float getAttackPowerMulScale() { return 1.0f; }
-    virtual float getAttackPowerMulArticle() { return 1.0f; }
-    virtual float getAttackReactionMul() { return 1.0f; }
-    virtual float getWalkSpeedMul() { return 1.0f; }
-    virtual int getParamInt(u32, u32) { return 0; }
-    virtual float getParamFloat(u32, u32) { return 0.0f; }
-    virtual void* getParamIndefinite(u32, u32) { return nullptr; }
-};
-static_assert(sizeof(soParamCustomizeModuleNull) == 0x8, "Class is the wrong size!");

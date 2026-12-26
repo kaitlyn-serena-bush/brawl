@@ -30,19 +30,9 @@ public:
 };
 static_assert(sizeof(soSoundIdExchanger) == 8, "Class is wrong size!");
 
-class soSoundIdExchangerNull : public soSoundIdExchanger {
-public:
-#ifdef SO_NULL_UNIT
-    soSoundIdExchangerNull() : soSoundIdExchanger(true) { }
+#ifndef SO_NULL_UNIT // so_null.cpp includes it in its own order
+#include <so/null/so_sound_id_exchanger_null.h>
 #endif
-    static soSoundIdExchangerNull* getNullInstance();
-    virtual ~soSoundIdExchangerNull() { }
-    virtual SndID getId(SndID sndID, soModuleAccesser* moduleAccesser) { return sndID; }
-    virtual int getStepId(int stepId, soModuleAccesser* moduleAccesser) { return stepId; }
-    virtual int getLandingId(int landingId, soModuleAccesser* moduleAccesser) { return landingId; }
-};
-
-extern soSoundIdExchangerNull g_soSoundIdExchangerNull;
 
 class soSoundModule {
 public:

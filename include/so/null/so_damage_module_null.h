@@ -21,15 +21,13 @@ public:
 };
 extern soDamageEffectorNull g_soDamageEffectorNull;
 
+#include <so/damage/so_damage_transactor_null.h>
+
 inline soDamageModule::~soDamageModule() { }
 
 class soDamageModuleNull : public soDamageModule {
 public:
     soDamageModuleNull() : soDamageModule(true) { }
-    virtual soDamageTransactor* getTransactor() {
-        static soDamageTransactorNull s_transactor;
-        return &s_transactor;
-    }
     virtual ~soDamageModuleNull() { }
     virtual void activate(float damage) { }
     virtual void deactivate() { }
@@ -67,6 +65,10 @@ public:
     virtual void clearAttackerInfo() { }
     virtual soDamageEffector* getEffector() {
         return &g_soDamageEffectorNull;
+    }
+    virtual soDamageTransactor* getTransactor() {
+        static soDamageTransactorNull s_transactor;
+        return &s_transactor;
     }
     virtual bool isReaction() { return false; }
     virtual bool isCatchCut() { return false; }

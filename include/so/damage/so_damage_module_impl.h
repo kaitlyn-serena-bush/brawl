@@ -92,7 +92,9 @@ public:
 static_assert(sizeof(soDamageModule) == 12, "Class is wrong size!");
 
 #include <so/damage/so_damage_transactor_actor.h>
+#ifndef SO_NULL_UNIT // so_null.cpp includes it in its own order
 #include <so/damage/so_damage_transactor_null.h>
+#endif
 #include <so/damage/so_damage_effector_impl.h>
 
 class soDamageModuleImpl : public soDamageModule, public soCollisionHitEventObserver, public soStatusEventObserver, public soEventPresenter<soDamageEventObserver>, public soAnimCmdEventObserver {

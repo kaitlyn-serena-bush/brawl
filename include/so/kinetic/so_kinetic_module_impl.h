@@ -14,6 +14,8 @@ class soKineticModule : public soNullable {
 public:
 #ifdef SO_NULL_UNIT
     soKineticModule(bool isNull = false) : soNullable(isNull) { }
+    // BYTES: not virtual (no slot in the table); the null class destructor is then an implicit one.
+    ~soKineticModule() { }
 #endif
     virtual void activate();
     virtual void deactivate();

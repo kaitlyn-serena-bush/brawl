@@ -70,7 +70,7 @@ public:
 #ifndef SO_ARTICLE_LOG_HELPER_LATE
     void updateLogAttackInfo(u32 teamOwnerId);
 #endif
-#ifndef WN_WEAPON_BUILDER // MATCH-ONLY: ahead of the virtual overload it changes the order of the weak copies in the article RELs
+#if !defined(WN_WEAPON_BUILDER) && !defined(SO_NULL_UNIT) // MATCH-ONLY: ahead of the virtual overload it changes the order of the weak copies in the article RELs
     void intrudeLogAttackInfo(u32 teamOwnerId, int attackKind);
 #endif
     // TODO

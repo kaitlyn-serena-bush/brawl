@@ -83,26 +83,6 @@ public:
 // Class is actually 0x45, but the extra space is padded out in Brawl anyway.
 static_assert(sizeof(soShadowModuleImpl) == 0x48, "Class is wrong size!");
 
-class soShadowModuleNull : public soShadowModule {
-public:
-#ifdef SO_NULL_UNIT
-    soShadowModuleNull() { }
+#ifndef SO_NULL_UNIT // so_null.cpp includes it in its own order
+#include <so/null/so_shadow_module_null.h>
 #endif
-    static soShadowModuleNull* getNullInstance();
-    virtual ~soShadowModuleNull() { }
-    virtual void activate() { }
-    virtual void deactivate() { }
-    virtual void setActive(bool) { }
-    virtual void setActiveStatus(int status) { }
-    virtual void update() { }
-    virtual void setSize(float) { }
-    virtual void setNode(int node) { }
-    virtual void setSizeMinMax(float, float) { }
-    virtual void setYOffset(float) { }
-    virtual void setGroundRef(int) { }
-    virtual void setSizeMul(float) { }
-    virtual void setGroundPokemon(int) { }
-    virtual int getMode() { return 0; }
-    virtual void setIgnoreMode(int) { }
-    virtual bool isDispProjection() { return false; }
-};
