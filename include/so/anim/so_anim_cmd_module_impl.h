@@ -66,6 +66,9 @@ struct soAnimCmdAddressPackConv {
 // soAnimCmdAddressPackConv.
 // The constituent arrays do not need to be identical in size; nullptrs are
 // filled in to pad out any shorter arrays.
+#ifdef SO_NULL_UNIT // BYTES: so_null.cpp emits no copy of its members
+class soAnimCmdAddressPackArraySeparate;
+#else
 class soAnimCmdAddressPackArraySeparate : public soArrayFixed<soAnimCmdAddressPackConv>  {
     soAnimCmdAddressPackConv m_pack;
     soArrayFixed<const acAnimCmdConv*>* m_addrArr1;
@@ -142,6 +145,7 @@ public:
 #endif
 };
 static_assert(sizeof(soAnimCmdAddressPackArraySeparate) == 0x1C, "Class is the wrong size!");
+#endif
 
 class soAnimCmdControlUnit {
 public:

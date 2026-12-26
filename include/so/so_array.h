@@ -45,7 +45,9 @@ class soArrayFixedNull : public soArrayFixed<T> {
 class soArrayFixedNull : soArrayFixed<T> {
 #endif
 public:
+#ifndef SO_NULL_UNIT
     virtual bool isNull() const { return true; }
+#endif
     virtual T& at(s32 index) {
         static T m_nullElement;
         return m_nullElement;
@@ -55,6 +57,9 @@ public:
         return m_nullElement;
     };
     virtual s32 size() const { return 0; }
+#ifdef SO_NULL_UNIT // BYTES: the original declaration order
+    virtual bool isNull() const { return true; }
+#endif
     virtual ~soArrayFixedNull() { }
 };
 
@@ -212,7 +217,9 @@ template<typename T>
 class soArrayContractibleNull : public soArrayContractible<T> {
 
 public:
+#ifndef SO_NULL_UNIT
     bool isNull() const { return true; }
+#endif
     virtual T& at(s32 index) {
         static T nullObject;
         return nullObject;
@@ -233,6 +240,9 @@ public:
     virtual void shift() { }
     virtual void pop() { }
     virtual void clear() { }
+#ifdef SO_NULL_UNIT // BYTES: the original declaration order
+    bool isNull() const { return true; }
+#endif
 };
 #ifdef SO_NULL_UNIT // BYTES: outside the class, as soArrayNull's
 template <class T>

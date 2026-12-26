@@ -1,8 +1,6 @@
 #pragma once
 
-#include <so/shake/so_shake_module_impl.h>
-
-inline soShakeTerm::~soShakeTerm() { }
+#include <so/shake/so_shake_module_simple.h>
 
 class soShakeModuleNull : public soShakeModule {
 public:

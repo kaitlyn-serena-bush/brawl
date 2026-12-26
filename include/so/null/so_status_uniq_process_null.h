@@ -4,9 +4,6 @@
 
 class soStatusUniqProcessNull : public soStatusUniqProcess {
 public:
-#ifdef SO_NULL_UNIT
-    soStatusUniqProcessNull() { }
-#endif
 #ifndef SO_NULL_UNIT // BYTES: implicit in the original (its copy comes out with the implicit destructors)
     virtual ~soStatusUniqProcessNull() { }
 #endif

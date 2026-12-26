@@ -33,7 +33,11 @@ public:
 #else
     soShakeTerm();
 #endif
+#ifdef SO_NULL_UNIT
+    virtual ~soShakeTerm() { }
+#else
     virtual ~soShakeTerm();
+#endif
 };
 static_assert(sizeof(soShakeTerm) == 0x1C, "Class is wrong size!");
 

@@ -4,6 +4,8 @@
 
 class soTransitionModuleNull : public soTransitionModule {
 public:
+    // BYTES: a declared constructor puts the weak copies with the ordinary classes; without one they come out late.
+    soTransitionModuleNull() { }
     virtual int checkEstablish(soModuleAccesser* accesser, u32* targetKindOut, int groupID, u16* attrMask, soGeneralTermCache* generalTermCache) { return 0; }
     virtual void enableTerm(int unitID, int groupID) { }
     virtual void unableTerm(int unitID, int groupID) { }

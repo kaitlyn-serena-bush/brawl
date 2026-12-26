@@ -1,7 +1,7 @@
 #pragma once
 
-#include <so/kinetic/so_kinetic_energy_null.h>
 #include <so/kinetic/so_kinetic_module_impl.h>
+#include <so/kinetic/so_kinetic_energy_null.h>
 
 extern soKineticEnergyNull g_soKineticEnergyNull;
 
