@@ -29,7 +29,7 @@ class soDamageTransactor;
 #ifdef SO_DAMAGE_MODULE_PRIVATE_NULL_BASE
 class soDamageModule : private soNull, public soNullable {
 #else
-class soDamageModule : public soNull, public soNullable {
+class soDamageModule : SO_NULL_BASE_ACCESS soNull, public soNullable {
 #endif
 public:
 #ifdef SO_NULL_UNIT

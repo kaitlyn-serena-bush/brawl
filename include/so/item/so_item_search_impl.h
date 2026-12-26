@@ -8,7 +8,7 @@
 
 class soModuleAccesser;
 
-class soItemSearch : public soNull, public soNullable {
+class soItemSearch : SO_NULL_BASE_ACCESS soNull, public soNullable {
 public:
 #ifdef SO_NULL_UNIT
     soItemSearch(bool isNull = false) : soNullable(isNull) { }

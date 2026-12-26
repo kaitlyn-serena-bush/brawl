@@ -35,7 +35,7 @@ public:
     virtual bool isConditionNoCliffStop(soModuleAccesser* moduleAccesser) = 0;
 };
 
-class soGroundModule : public soNull, public soNullable {
+class soGroundModule : SO_NULL_BASE_ACCESS soNull, public soNullable {
 
 public:
 #ifdef SO_NULL_UNIT

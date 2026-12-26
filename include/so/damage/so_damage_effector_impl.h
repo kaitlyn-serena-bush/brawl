@@ -25,7 +25,7 @@ class soModuleAccesser;
 #ifdef SO_DAMAGE_EFFECTOR_PRIVATE_NULL_BASE
 class soDamageEffector : private soNull, public soNullable {
 #else
-class soDamageEffector : public soNull, public soNullable {
+class soDamageEffector : SO_NULL_BASE_ACCESS soNull, public soNullable {
 #endif
 public:
 // SO_DAMAGE_EFFECTOR_OUTLINE_DTOR (opt-in): the same constructor and out-of-line destructor as the weapon builder's, for

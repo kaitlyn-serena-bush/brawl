@@ -39,7 +39,7 @@ bool soArrayFixed<T>::isEmpty() const { return this->size() == 0; }
 #endif
 
 template<typename T>
-#ifdef IT_ITEM_OBSERVER_CTORS
+#if defined(IT_ITEM_OBSERVER_CTORS) || defined(SO_NULL_UNIT)
 class soArrayFixedNull : public soArrayFixed<T> {
 #else
 class soArrayFixedNull : soArrayFixed<T> {

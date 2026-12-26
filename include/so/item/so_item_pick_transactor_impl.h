@@ -12,7 +12,7 @@ class soModuleAccesser;
 
 #include <so/item/so_item_info.h>
 
-class soItemPickTransactor : public soNull, public soNullable {
+class soItemPickTransactor : SO_NULL_BASE_ACCESS soNull, public soNullable {
 public:
 #ifdef SO_NULL_UNIT
     soItemPickTransactor(bool isNull = false) : soNullable(isNull) { }

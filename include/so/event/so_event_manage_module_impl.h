@@ -12,7 +12,7 @@ public:
     soEventManageModule(bool isNull = false) : soNullable(isNull) { }
     // BYTES: not virtual (no slot in the table); the null class destructor is then an implicit one.
     ~soEventManageModule() { }
-#endif
+#else // BYTES: the original table of the interface has only the slots of the manager
     virtual s16 addUnit(soEventUnit*) SO_INTERFACE_PURE;
     virtual void eraseUnit(u32) SO_INTERFACE_PURE;
     virtual bool isNullUnit(u32) SO_INTERFACE_PURE;
@@ -26,6 +26,7 @@ public:
     virtual bool isExist(short) SO_INTERFACE_PURE;
     virtual s16 getManageId() SO_INTERFACE_PURE;
     virtual soEventUnit* getEventUnit(short) SO_INTERFACE_PURE;
+#endif
 };
 static_assert(sizeof(soEventManageModule) == 12, "Class is wrong size!");
 
