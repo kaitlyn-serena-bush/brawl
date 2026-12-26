@@ -9,7 +9,11 @@
 #include <so/so_value_accesser.h>
 #include <st/stage.h>
 #include <gf/gf_camera.h>
+#include <cm/cm_camera_controller.h>
+#include <mt/mt_common.h>
 #include <mt/mt_matrix.h>
+#include <nw4r/math/math_arithmetic.h>
+#include <nw4r/ut/ut_algorithm.h>
 #include <so/model/so_model_module_impl.h>
 
 soCameraModuleImpl::soCameraModuleImpl(soModuleAccesser* acc, soArray<soCameraSubject>* subjects, soSet<soCameraRange>* rangeSet,
@@ -28,19 +32,10 @@ void soCameraModuleImpl::setup() {
 
 void soCameraModuleImpl::setup(soSet<soCameraRange>* cameraRangeSet) {
     s32 size = m_cameraSubjectArray->size();
-    soHeapModule* heapModule;
-    soCameraSubject* subject;
-    u32 offset; // of the range in the set, in bytes
-    s32 i;
-    i = 0;
-    offset = 0;
-    while (i < size) {
-        heapModule = &m_moduleAccesser->getHeapModule();
-        subject = &m_cameraSubjectArray->at(i);
-        subject->construct(heapModule->getInstanceHeap(),
-                           reinterpret_cast<soCameraRange*>(reinterpret_cast<u8*>(cameraRangeSet->elements()) + offset), 0);
-        offset += sizeof(soCameraRange);
-        i++;
+    for (s32 i = 0; i < size; i++) {
+        soHeapModule* const& heapModule = &m_moduleAccesser->getHeapModule();
+        soCameraSubject* const& subject = &m_cameraSubjectArray->at(i);
+        subject->construct(heapModule->getInstanceHeap(), &cameraRangeSet->elements()[i], 0);
     }
 }
 
@@ -284,35 +279,7 @@ bool soCameraModuleImpl::isLocked() {
     return g_Stage->isCameraLocked();
 }
 
-soCameraClipSphere* soCameraModuleImpl::getClipSphere(u32 index) {
-    return &m_cameraClipSphereSet->elements()[index];
-}
-
-void soCameraModuleImpl::getCameraRangeGlobalRect(Rect2D* outRange, u32 index) const {
-    m_cameraSubjectArray->at(index).getCameraRangeGlobalRect(outRange);
-}
-
-void soCameraModuleImpl::setCameraRangeGlobalRect(Rect2D* range, soModuleAccesser* moduleAccesser, u32 index) {
-    m_cameraSubjectArray->at(index).setCameraRangeGlobalRect(range, moduleAccesser);
-}
-
-void soCameraModuleImpl::setOffsetGlobalRectCenter(Rect2D* range, soModuleAccesser* moduleAccesser, u32 index) {
-    m_cameraSubjectArray->at(index).setOffsetGlobalRectCenter(range, moduleAccesser);
-}
-
-#include <gf/gf_camera.h>
-#include <cm/cm_camera_controller.h>
-#include <mt/mt_common.h>
-#include <nw4r/math/math_arithmetic.h>
-#include <nw4r/ut/ut_algorithm.h>
 void getScalingFactor(Matrix* matrix, Vec3f* scale);
-
-// BYTES: the clip sphere with its offset as a vector (the sora_melee view of the header keeps it opaque).
-struct soCameraClipSphereView {
-    int m_nodeId;
-    Vec3f m_offset;
-    float m_radius;
-};
 
 bool soCameraModuleImpl::isClipIn(bool isInternal) {
     if (m_cameraClipSphereSet == NULL) {
@@ -328,7 +295,7 @@ bool soCameraModuleImpl::isClipIn(bool isInternal) {
     u32 i;
     float z;
     for (i = 0; i < size; i++) {
-        soCameraClipSphereView* const& sphere = reinterpret_cast<soCameraClipSphereView*>(m_cameraClipSphereSet->m_elements) + i;
+        soCameraClipSphere* const& sphere = m_cameraClipSphereSet->m_elements + i;
         nw4r::math::MTX34 nodeMtx;
         gfCamera::ClipSphere clipSphere;
         Vec3f scaling;
@@ -379,7 +346,7 @@ bool soCameraModuleImpl::isClipInAll(bool isInternal) {
     u32 i;
     float z;
     for (i = 0; i < size; i++) {
-        soCameraClipSphereView* const& sphere = reinterpret_cast<soCameraClipSphereView*>(m_cameraClipSphereSet->m_elements) + i;
+        soCameraClipSphere* const& sphere = m_cameraClipSphereSet->m_elements + i;
         nw4r::math::MTX34 nodeMtx;
         gfCamera::ClipSphere clipSphere;
         Vec3f scaling;
@@ -430,7 +397,7 @@ u8 soCameraModuleImpl::getClipOutStatus(bool isInternal) {
     u32 i;
     float z;
     for (i = 0; i < size; i++) {
-        soCameraClipSphereView* const& sphere = reinterpret_cast<soCameraClipSphereView*>(m_cameraClipSphereSet->m_elements) + i;
+        soCameraClipSphere* const& sphere = m_cameraClipSphereSet->m_elements + i;
         nw4r::math::MTX34 nodeMtx;
         gfCamera::ClipSphere clipSphere;
         Vec3f scaling;
@@ -468,6 +435,10 @@ u8 soCameraModuleImpl::getClipOutStatus(bool isInternal) {
     return 0;
 }
 
+soCameraClipSphere* soCameraModuleImpl::getClipSphere(u32 index) {
+    return &m_cameraClipSphereSet->elements()[index];
+}
+
 // Walks the clip spheres and works out each one's world center and scaled radius for the debug draw; the drawing itself
 // is gone from the retail build, which leaves the calculation.
 void soCameraModuleImpl::renderDebugClip() {
@@ -477,7 +448,7 @@ void soCameraModuleImpl::renderDebugClip() {
         u32 i;
         float z;
         for (i = 0; i < size; i++) {
-            soCameraClipSphereView* const& sphere = reinterpret_cast<soCameraClipSphereView*>(m_cameraClipSphereSet->m_elements) + i;
+            soCameraClipSphere* const& sphere = m_cameraClipSphereSet->m_elements + i;
             nw4r::math::MTX34 nodeMtx;
             gfCamera::ClipSphere clipSphere;
             Vec3f position;
@@ -514,6 +485,18 @@ void soCameraModuleImpl::renderDebugClip() {
             GXColor lineColor = { 0x40, 0x60, 0x20, 0x80 };
         }
     }
+}
+
+void soCameraModuleImpl::getCameraRangeGlobalRect(Rect2D* outRange, u32 index) const {
+    m_cameraSubjectArray->at(index).getCameraRangeGlobalRect(outRange);
+}
+
+void soCameraModuleImpl::setCameraRangeGlobalRect(Rect2D* range, soModuleAccesser* moduleAccesser, u32 index) {
+    m_cameraSubjectArray->at(index).setCameraRangeGlobalRect(range, moduleAccesser);
+}
+
+void soCameraModuleImpl::setOffsetGlobalRectCenter(Rect2D* range, soModuleAccesser* moduleAccesser, u32 index) {
+    m_cameraSubjectArray->at(index).setOffsetGlobalRectCenter(range, moduleAccesser);
 }
 
 bool soCameraModuleImpl::notifyEventAnimCmd(acAnimCmd* acmd, soModuleAccesser* moduleAccesser, int unk3) {
