@@ -61,8 +61,8 @@ public:
     virtual void leaveTurnDamage() { }
     virtual soDamageLog* getDamageLog() { return 0; }
     virtual void clearDamageLog() { }
-    virtual soDamageAttackerInfo* getAttackerInfo() { return 0; }
     virtual void getAttackerInfo(soDamageAttackerInfo* attackerInfo) { }
+    virtual soDamageAttackerInfo* getAttackerInfo() { return 0; }
     virtual void restoreAttackerInfo(soDamageAttackerInfo* attackerInfo) { }
     virtual void clearAttackerInfo() { }
     virtual soDamageEffector* getEffector() {

@@ -35,8 +35,8 @@ public:
     virtual void setWeightRate(float weightRate) { }
     virtual bool isBlend() { return false; }
     virtual void disableNode(int) { }
-    virtual void calcNode(int, void*, void*) { }
     virtual Vec3f calcNode(int, int) { return Vec3f(0.0f, 0.0f, 0.0f); }
+    virtual void calcNode(int, void*, void*) { }
     virtual bool changeMotionRequest(soMotionChangeParam* changeParam) { return false; }
     virtual void processFixPosition() { }
     virtual void processFixCamera() { }
