@@ -17,7 +17,7 @@ public:
     virtual void begin(bool) { }
     virtual nw4r::g3d::ScnMdl* getScnMdl() const { return nullptr; }
     virtual nw4r::g3d::ScnMdl* getScnMdl(bool) const { return nullptr; }
-#ifdef SO_MODEL_LOUPE_NO_UNSIGNED
+#if defined(SO_MODEL_LOUPE_NO_UNSIGNED) || defined(SO_NULL_UNIT)
     virtual u8 getLoupeNo() { return g_noLoupeNo; }
 #else
     virtual s8 getLoupeNo() { return g_noLoupeNo; }

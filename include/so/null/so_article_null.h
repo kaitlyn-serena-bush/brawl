@@ -21,7 +21,11 @@ inline void soArticle::setAttackPowerMulPattern(float) { }
 
 class soArticleNull : public soArticle {
 public:
+#ifdef SO_NULL_UNIT
+    soArticleNull() : soArticle(true) { }
+#else
     soArticleNull() : soArticle(-1, 0xb) { m_isNull = true; }
+#endif
     virtual void remove() { }
     virtual void changeMotion(int motionKind, bool) { }
     virtual int getArticleId() { return -1; }

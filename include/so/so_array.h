@@ -1327,9 +1327,11 @@ soArray<T>& getNullArray() {
     return NullObj;
 }
 
+#ifndef SO_NULL_UNIT // so_null.cpp instantiates these in its own order
 extern soArrayNull<s32> g_s32ArrayNull;
 extern soArrayNull<float> g_floatArrayNull;
 extern soArrayNull<soGeneralFlag<s32> > g_s32GeneralFlagArrayNull;
+#endif
 
 #if !defined(SO_ARRAY_VECTOR_PRIMARY_EXTERN) && !defined(SO_ARRAY_VECTOR_IMPLICIT_DTOR)
 template<class T, s32 C>

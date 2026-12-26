@@ -56,6 +56,10 @@ public:
     soArticle(s16 manageId, s16 unitId) : soNullable(false), soEventPresenter<soArticleEventObserver>(manageId, unitId) { }
 #endif
     soArticle() { }
+#ifdef SO_NULL_UNIT
+    // The constructor it_item.cpp defines, inline here.
+    soArticle(bool isNull) : soNullable(isNull), soEventPresenter<soArticleEventObserver>(-1, 11, soEventPresenterLocalStoreTag()) { }
+#endif
 #ifdef IT_ITEM_OBSERVER_CTORS
     soArticle(bool isNull);
 #endif
