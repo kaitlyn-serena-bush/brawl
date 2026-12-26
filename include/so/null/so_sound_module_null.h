@@ -22,8 +22,8 @@ public:
     virtual void playDamageSE(u32 index1, u32 index2) { }
     virtual void setSEVol(int handle, float volume, int) { }
     virtual float getSEVol(int) { return 0.0f; }
-    virtual void setSEPitch(u32, double) { }
     virtual void setSEPitch(float) { }
+    virtual void setSEPitch(u32, double) { }
     virtual float getSEPitch() { return 1.0f; }
     virtual void stopStatusSE() { }
     virtual void stopSE(int, int) { }

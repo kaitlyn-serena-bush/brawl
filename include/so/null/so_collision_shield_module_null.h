@@ -8,17 +8,17 @@ class soCollisionShieldModuleNull : public soCollisionShieldModule {
 public:
     soCollisionShieldModuleNull() { }
     virtual ~soCollisionShieldModuleNull() { }
-    virtual void activate(float posX, float scale, float lr, u32 taskId) { }
     virtual void activate(float posX, float scale, float lr, int collisionShieldGroupIndex) { }
+    virtual void activate(float posX, float scale, float lr, u32 taskId) { }
     virtual void deactivate() { }
     virtual void begin() { }
     virtual void clean() { }
-    virtual void add(soCollisionReflectorGroupData*, u32 collisionShieldGroupIndex) { }
     virtual void add(soCollisionShieldGroupData*, u32 collisionShieldGroupIndex) { }
+    virtual void add(soCollisionReflectorGroupData*, u32 collisionShieldGroupIndex) { }
     virtual void set(u32, soCollisionShieldData*, u32 collisionShieldGroupIndex) { }
     virtual void setReflectorData(soCollisionReflectorData*, u32 collisionShieldGroupIndex) { }
-    virtual void update(double, double, double) { }
     virtual void update(double, double, double, u32 collisionShieldGroupIndex) { }
+    virtual void update(double, double, double) { }
     virtual bool isShield(u32, u32 collisionShieldGroupIndex) { return false; }
     virtual void setStatus(u32, u32, u32) { }
     virtual void setStatusAll(u32, u32) { }
@@ -40,8 +40,8 @@ public:
     virtual void checkLog() { }
     virtual bool check() { return false; }
     virtual void renderDebug() { }
-    virtual void clearAll(u32 collisionShieldGroupIndex) { }
     virtual void clearAll() { }
+    virtual void clearAll(u32 collisionShieldGroupIndex) { }
     virtual Vec3f getCenterPos(u32, u32 collisionShieldGroupIndex) { return Vec3f(0.0f, 0.0f, 0.0f); }
     virtual float getLR(u32 collisionShieldGroupIndex) const { return 1.0f; }
     virtual u32 getGroupNum() { return 0; }

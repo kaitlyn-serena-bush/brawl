@@ -7,8 +7,8 @@ public:
     soCameraModuleNull() { }
     virtual ~soCameraModuleNull() { }
     virtual u32 getSubjectsSize() { return 0; }
-    virtual void setup(soSet<soCameraRange>* cameraRangeSet) { }
     virtual void setup() { }
+    virtual void setup(soSet<soCameraRange>* cameraRangeSet) { }
     virtual void setTrainingRangeData(soCameraRange*, u32 index) { }
     virtual void setZoomParam(soCameraZoom*, u32 index) { }
     virtual void activate() { }
@@ -29,8 +29,8 @@ public:
     virtual void zoomIn(int, u32 index, Vec2f, float) { }
     virtual void zoomOut() { }
     virtual void setQuake(bool) { }
-    virtual void reqQuake(QuakeKind, Vec3f* pos) { }
     virtual void reqQuake(QuakeKind, soModuleAccesser*) { }
+    virtual void reqQuake(QuakeKind, Vec3f* pos) { }
     virtual void stopQuake(QuakeKind) { }
     virtual soCameraModule::QuakeKind getQuakeKind() { return Quake_None; }
     virtual Vec3f getMainCameraTargetPos() { return Vec3f(0.0f, 0.0f, 0.0f); }

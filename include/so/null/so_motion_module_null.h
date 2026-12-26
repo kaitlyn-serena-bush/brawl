@@ -21,13 +21,13 @@ public:
     virtual void setFrameSyncAnimCmd(float frame) { }
     virtual float getFrame() { return 0.0f; }
     virtual bool isAnimResFile(int kind) { return false; }
-    virtual float getEndFrame() { return 0.0f; }
     virtual float getEndFrame(int kind) { return 0.0f; }
+    virtual float getEndFrame() { return 0.0f; }
     virtual bool isEnd() { return false; }
     virtual bool isLooped() { return false; }
     virtual bool isAnimCmd(int) { return false; }
-    virtual char* getName() { return NULL; }
     virtual char* getName(int kind, bool) { return NULL; }
+    virtual char* getName() { return NULL; }
     virtual int getKind() { return -1; }
     virtual float getWeight() { return 0.0f; }
     virtual float getPrevWeight() { return 0.0f; }
@@ -35,8 +35,8 @@ public:
     virtual void setWeightRate(float weightRate) { }
     virtual bool isBlend() { return false; }
     virtual void disableNode(int) { }
-    virtual Vec3f calcNode(int, int) { return Vec3f(0.0f, 0.0f, 0.0f); }
     virtual void calcNode(int, void*, void*) { }
+    virtual Vec3f calcNode(int, int) { return Vec3f(0.0f, 0.0f, 0.0f); }
     virtual bool changeMotionRequest(soMotionChangeParam* changeParam) { return false; }
     virtual void processFixPosition() { }
     virtual void processFixCamera() { }
@@ -63,8 +63,8 @@ public:
     virtual bool isLoopedPartial(int) { return false; }
     virtual int getOtherAnimSize() { return 0; }
     virtual int getOtherAnimKind(int) { return -1; }
-    virtual void addOtherAnim(float, float, int, int, int, bool) { }
     virtual void addOtherAnim(int, u32, bool, float, float) { }
+    virtual void addOtherAnim(float, float, int, int, int, bool) { }
     virtual void removeOtherAnim(int) { }
     virtual void setOtherAnimRate(int, float rate) { }
     virtual float getOtherAnimRate(int) { return 0.0f; }
@@ -88,8 +88,8 @@ public:
     virtual void setPartialCancelNodeData(void*) { }
     virtual void enablePartialCancelNode(bool) { }
     virtual Vec3f getNodeRotate(int nodeId) { return Vec3f(0.0f, 0.0f, 0.0f); }
-    virtual Vec3f getNodeTranslate(float, int kind, int nodeId, bool) { return Vec3f(0.0f, 0.0f, 0.0f); }
     virtual Vec3f getNodeTranslate(int nodeId, bool) { return Vec3f(0.0f, 0.0f, 0.0f); }
+    virtual Vec3f getNodeTranslate(float, int kind, int nodeId, bool) { return Vec3f(0.0f, 0.0f, 0.0f); }
     virtual void begin() { }
     virtual void rewind() { }
     virtual void turnBack() { }

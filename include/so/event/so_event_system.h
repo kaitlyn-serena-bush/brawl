@@ -40,8 +40,12 @@ public:
     virtual s16 addUnit(soEventUnit*);
     virtual void eraseUnit(u32);
     virtual bool isNullUnit(u32);
+#ifdef SO_NULL_UNIT
+    virtual void eraseObserver(u32, int); // HYPOTHESIS: soEventManageModuleNull's (module map) overrides this slot
+#else
     virtual void eraseObserver(s16 id, s16 sendID);
-#ifdef SO_EVENT_MANAGE_NATIVE
+#endif
+#if defined(SO_EVENT_MANAGE_NATIVE) || defined(SO_NULL_UNIT)
     // The original order (soEventManageModuleImpl's table, module map): the callers of the other branch reach isExist
     // through the name getObserverCapacity.
     // TODO: make this the only order and rename those calls.

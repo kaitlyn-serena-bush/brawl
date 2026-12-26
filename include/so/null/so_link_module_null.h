@@ -43,8 +43,8 @@ public:
     }
     virtual void adjustLinkGroundCollision(int, float*) { }
     virtual void setConstraint2ndWind(u8) { }
-    virtual Vec3f getParentModelNodeGlobalPosition(u32 index, const char* nodeName, bool) { return Vec3f(0.0f, 0.0f, 0.0f); }
     virtual Vec3f getParentModelNodeGlobalPosition(u32 index, u32 correctNodeId, bool) { return Vec3f(0.0f, 0.0f, 0.0f); }
+    virtual Vec3f getParentModelNodeGlobalPosition(u32 index, const char* nodeName, bool) { return Vec3f(0.0f, 0.0f, 0.0f); }
     virtual float getParentMotionFrame(u32 index) { return 0.0f; }
     virtual SituationKind getParentSituationKind(u32 index) { return Situation_Ground; }
     virtual float getParentLr(u32 index) { return 1.0f; }
@@ -86,14 +86,14 @@ public:
     virtual StageObject* searchParentAttr(soLinkConnection::Attribute) { return NULL; }
     virtual StageObject* searchNode(int taskId) { return NULL; }
     virtual void sendEventParents(s32 p1, soLinkEventArgs& p2) { }
-    virtual void sendEventNodes(s32, int taskId, soLinkEventArgs&) { }
     virtual void sendEventNodes(s32, const soLinkEventArgs& args, u32 attributeMask) { }
+    virtual void sendEventNodes(s32, int taskId, soLinkEventArgs&) { }
     virtual StageObject* getNode(u8) { return NULL; }
     virtual int getNodeTaskId(u8) { return -1; }
     virtual bool isNodeDamageReaction(u8) { return false; }
     virtual bool isNodeDamageCaptureCut(u8) { return false; }
-    virtual void setModelConstraintPosOrt(u32 modelConstraintNo, int modelConstraintNode, const char* modelConstraintTargetNode, u16 modelConstraintFlag, bool modelConstraintAttribute) { }
     virtual void setModelConstraintPosOrt(u32 modelConstraintNo, int modelConstraintNode, int modelConstraintTargetNode, u16 modelConstraintFlag, bool modelConstraintAttribute) { }
+    virtual void setModelConstraintPosOrt(u32 modelConstraintNo, int modelConstraintNode, const char* modelConstraintTargetNode, u16 modelConstraintFlag, bool modelConstraintAttribute) { }
     virtual void setModelConstraintAttribute(u32 index, bool) { }
     virtual u16 getModelConstraintFlag() { return 0; }
     virtual void setModelConstraintFlag(u16) { }
@@ -102,8 +102,8 @@ public:
     virtual void setModelConstraintNode(int) { }
     virtual void setModelConstraintTargetNode(int) { }
     virtual u32 getModelConstraintNo() { return -1; }
-    virtual void adjustModelConstraintPosture(u16, Vec3f* rot, const Vec3f* pos) { }
     virtual void adjustModelConstraintPosture(Vec3f* rot, Vec3f* pos) { }
+    virtual void adjustModelConstraintPosture(u16, Vec3f* rot, const Vec3f* pos) { }
     virtual void removeModelConstraint(bool) { }
     virtual bool isModelConstraint() { return false; }
     virtual bool isModelConstraintMutual() { return false; }

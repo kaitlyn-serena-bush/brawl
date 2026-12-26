@@ -23,8 +23,8 @@ public:
     virtual void resetArea(int) { }
     virtual void setAreaTargetGroupMask(u32 index, u32 mask) { }
     virtual void setAreaTargetLocalGroupMask(u32 index, u32 mask) { }
-    virtual void setAreaShape(u32 index, Vec2f*, float) { }
     virtual void setAreaShape(u32 index, Vec2f*, Vec2f*) { }
+    virtual void setAreaShape(u32 index, Vec2f*, float) { }
     virtual void setAreaShapeType(u32 index, soAreaInstance::ShapeType) { }
     virtual void setCenterX0(u32 index, bool) { }
     virtual void setAreaDbgColor(u32 index, GXColor) { }

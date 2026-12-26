@@ -17,7 +17,7 @@ public:
     virtual float getAttackMul() { return 1.0f; }
     virtual void setAttackMul(float) { }
     virtual float getSpeedMul() { return 1.0f; }
-    virtual float getLifeMul() { return 1.0f; }
+    virtual float getLifeMul() { return 0.0f; }
     virtual bool isReflect() { return false; }
     virtual bool isCountMax() { return false; }
     virtual void setNoSpeedMul(bool) { }

@@ -3,8 +3,6 @@
 #include <mt/mt_vector.h>
 #include <so/capture/so_capture_module.h>
 
-inline soCaptureModule::~soCaptureModule() { }
-
 class soCaptureModuleNull : public soCaptureModule {
 public:
     soCaptureModuleNull() { }
@@ -16,22 +14,22 @@ public:
     virtual bool isCapture() { return false; }
     virtual int getCatchTaskId() { return -1; }
     virtual bool capture(int taskId, int node, bool) { return false; }
-    virtual Vec2f getNodeOffset() { return Vec2f(0.0f, 0.0f); }
+    virtual Vec2f getNodeOffset(bool global) { return Vec2f(0.0f, 0.0f); }
     virtual float getCatchPosY() { return 0.0f; }
     virtual void captureCut(bool, bool constrained) { }
-    virtual bool checkDamage() { return false; }
+    virtual bool checkDamage(int status) { return false; }
     virtual bool checkDamageThrown() { return false; }
     virtual void thrown() { }
     virtual bool isThrown() { return false; }
     virtual void updatePosThrown() { }
     virtual void updateLRThrown() { }
     virtual void thrownCut(bool) { }
-    virtual bool check() { return false; }
+    virtual bool check(StageObject* target, int, int) { return false; }
     virtual void setSendCutEvent(bool) { }
     virtual void setCatchNode(int) { }
     virtual void setUpdatePos(bool) { }
     virtual bool isReaction() { return false; }
-    virtual const Vec3f* getMotionOffset() { return 0; }
+    virtual int getMotionOffset() { return 0; }
     virtual void setIgnoreCatching(bool) { }
     virtual bool isIgnoreCatching() { return false; }
 };

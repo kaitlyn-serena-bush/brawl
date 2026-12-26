@@ -69,41 +69,41 @@ public:
 #else
     virtual ~soAreaModule();
 #endif
-    virtual void activate(int ownerId);
-    virtual void deactivate();
-    virtual void update();
-    virtual void clearLog();
-    virtual void check();
-    virtual void clean();
-    virtual void setup(soSet<soAreaData>*);
-    virtual void addArea(soSet<soAreaData>*);
-    virtual void setWhole(bool);
-    virtual gfArea::Group getGroup(u32 index);
+    virtual void activate(int ownerId) SO_INTERFACE_PURE;
+    virtual void deactivate() SO_INTERFACE_PURE;
+    virtual void update() SO_INTERFACE_PURE;
+    virtual void clearLog() SO_INTERFACE_PURE;
+    virtual void check() SO_INTERFACE_PURE;
+    virtual void clean() SO_INTERFACE_PURE;
+    virtual void setup(soSet<soAreaData>*) SO_INTERFACE_PURE;
+    virtual void addArea(soSet<soAreaData>*) SO_INTERFACE_PURE;
+    virtual void setWhole(bool) SO_INTERFACE_PURE;
+    virtual gfArea::Group getGroup(u32 index) SO_INTERFACE_PURE;
 #ifdef SO_TERRITORY_MODULE_IMPL_UNIT
     // BYTES: setEnable forwards its int flag unchanged through this slot.
-    virtual void enableArea(int, int, int);
+    virtual void enableArea(int, int, int) SO_INTERFACE_PURE;
 #else
-    virtual void enableArea(int, bool, int);
+    virtual void enableArea(int, bool, int) SO_INTERFACE_PURE;
 #endif
-    virtual bool isEnableArea(int);
-    virtual void resetArea(int);
-    virtual void setAreaTargetGroupMask(u32 index, u32 mask);
-    virtual void setAreaTargetLocalGroupMask(u32 index, u32 mask);
-    virtual void setAreaShape(u32 index, Vec2f*, Vec2f*);
-    virtual void setAreaShape(u32 index, Vec2f*, float);
-    virtual void setAreaShapeType(u32 index, soAreaInstance::ShapeType);
-    virtual void setCenterX0(u32 index, bool);
-    virtual void setAreaDbgColor(u32 index, GXColor);
-    virtual int getAreaId(u32 index) const;
-    virtual bool isExistAreaInstance(int);
-    virtual gfArea* getAreaInstance(u32 index) const;
-    virtual int getAreaIndexFromId(int);
-    virtual u32 getAreaContactCount(int);
-    virtual soAreaContactLog* getAreaContactLog(int areaId, int index);
-    virtual soAreaEnviromentElementChecker* getEnviromentElementChecker();
-    virtual void setLogOverThrough(bool);
-    virtual void eraseWind(int);
-    virtual void createWind(u32, u32, stMovementData*);
+    virtual bool isEnableArea(int) SO_INTERFACE_PURE;
+    virtual void resetArea(int) SO_INTERFACE_PURE;
+    virtual void setAreaTargetGroupMask(u32 index, u32 mask) SO_INTERFACE_PURE;
+    virtual void setAreaTargetLocalGroupMask(u32 index, u32 mask) SO_INTERFACE_PURE;
+    virtual void setAreaShape(u32 index, Vec2f*, Vec2f*) SO_INTERFACE_PURE;
+    virtual void setAreaShape(u32 index, Vec2f*, float) SO_INTERFACE_PURE;
+    virtual void setAreaShapeType(u32 index, soAreaInstance::ShapeType) SO_INTERFACE_PURE;
+    virtual void setCenterX0(u32 index, bool) SO_INTERFACE_PURE;
+    virtual void setAreaDbgColor(u32 index, GXColor) SO_INTERFACE_PURE;
+    virtual int getAreaId(u32 index) const SO_INTERFACE_PURE;
+    virtual bool isExistAreaInstance(int) SO_INTERFACE_PURE;
+    virtual gfArea* getAreaInstance(u32 index) const SO_INTERFACE_PURE;
+    virtual int getAreaIndexFromId(int) SO_INTERFACE_PURE;
+    virtual u32 getAreaContactCount(int) SO_INTERFACE_PURE;
+    virtual soAreaContactLog* getAreaContactLog(int areaId, int index) SO_INTERFACE_PURE;
+    virtual soAreaEnviromentElementChecker* getEnviromentElementChecker() SO_INTERFACE_PURE;
+    virtual void setLogOverThrough(bool) SO_INTERFACE_PURE;
+    virtual void eraseWind(int) SO_INTERFACE_PURE;
+    virtual void createWind(u32, u32, stMovementData*) SO_INTERFACE_PURE;
 };
 
 #ifdef SO_ACC_FWD

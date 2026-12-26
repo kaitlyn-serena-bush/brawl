@@ -1,5 +1,7 @@
 #pragma once
 
+#include <nw4r/math/math_constant.h>
+
 #include <so/ground/so_ground_module_impl.h>
 
 class soGroundConditionCheckerNull : public soGroundConditionChecker {
@@ -102,8 +104,8 @@ public:
     virtual float getWidth(u32 index) const { return 0.0f; }
     virtual Vec2f getDownMovementSpeed(u32 index) { return Vec2f(0.0f, 0.0f); }
     virtual bool getDownCorrectPos(Vec3f*, Vec3f*, u32 index) const { return false; }
-    virtual float getDownFriction(u32 index) { return 0.0f; }
-    virtual float getDistanceFromUnderGrCol(float, Vec3f*, u8) { return 0.0f; }
+    virtual float getDownFriction(u32 index) { return 1.0f; }
+    virtual float getDistanceFromUnderGrCol(float, Vec3f*, u8) { return -1.0f; }
     virtual bool isCliffOver(u8, u32 index) { return false; }
     virtual bool isCliffOverPos(Vec2f* pos, u8, u32 index) { return false; }
     virtual void initRhombus(u32 index) { }
@@ -112,9 +114,9 @@ public:
     virtual void modifyRhombusDown(float newRhombusDown, u32 index) { }
     virtual void modifyRhombusWidth(float newRhombusWidth, u32 index) { }
     virtual void modifyRhombusFollowNode(float newRhombusUp, float newRhombusDown, float newRhombusWidth, int newRhombusFollowNode, u32 index) { }
-    virtual void getRhombus(clRhombus2D* outPrevCollShape, clRhombus2D* outCurrentCollShape, u32 index) { }
-    virtual void getRhombus(float* outRhombusUp, float* outRhombusDown, float* outRhombusWidth, int* outRhombusFollowNode, u32 index) { }
     virtual void getRhombus(float* outRhombusUp, float* outRhombusDown, float* outRhombusWidth, u32 index) { }
+    virtual void getRhombus(float* outRhombusUp, float* outRhombusDown, float* outRhombusWidth, int* outRhombusFollowNode, u32 index) { }
+    virtual void getRhombus(clRhombus2D* outPrevCollShape, clRhombus2D* outCurrentCollShape, u32 index) { }
     virtual void calcRhombusModify(float* out1, float* out2, float* out3, float* out4, u32 index) { }
     virtual void setOffsetX(float offsetX, u32 index) { }
     virtual void setOffsetY(float offsetY, u32 index) { }
@@ -134,9 +136,9 @@ public:
     virtual void getAttackPointBreak(bool*, bool*, bool*, bool*, u32 index) const { }
     virtual void test(u32 index) { }
     virtual bool rayCheckTarget(StageObject* stageobject, bool) { return false; }
-    virtual bool rayCheck(Vec3f*, Vec3f*, int* out0, Vec3f* out1, Vec3f* out2, bool) { return false; }
-    virtual bool rayCheck(Vec3f*, Vec3f*, Vec3f* out1, Vec3f* out2, bool) { return false; }
     virtual bool rayCheck(Vec3f*, Vec3f*, bool) { return false; }
+    virtual bool rayCheck(Vec3f*, Vec3f*, Vec3f* out1, Vec3f* out2, bool) { return false; }
+    virtual bool rayCheck(Vec3f*, Vec3f*, int* out0, Vec3f* out1, Vec3f* out2, bool) { return false; }
     virtual grCollision* getGrCollision() { return NULL; }
     virtual bool isEnableGrCollision() { return false; }
     virtual void setGrCollisionMode(bool) { }
@@ -156,7 +158,7 @@ public:
     virtual bool renewTrace(u8, u32, u32 index, float, float) { return false; }
     virtual void endTrace(u32 index) { }
     virtual Vec2f getTraceGroundMovementSpeed() { return Vec2f(0.0f, 0.0f); }
-    virtual float getTraceDistanceFromLine(u32 index) { return 0.0f; }
+    virtual float getTraceDistanceFromLine(u32 index) { return NW4R_MATH_FLT_MAX; }
     virtual Vec2f getTraceVecFromLine(u32 index) { return Vec2f(0.0f, 0.0f); }
     virtual bool isSameNormalTraceLineCurrentAndNext(u32) { return false; }
     virtual bool isOpenTraceLineCurrentAndNext(u32) { return true; }

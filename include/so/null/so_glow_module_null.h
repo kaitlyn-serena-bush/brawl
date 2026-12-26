@@ -8,12 +8,12 @@ public:
     virtual ~soGlowModuleNull() { }
     virtual void activate() { }
     virtual void setup() { }
-    virtual s32 getGlowAttack() { return 0; }
     virtual s32 getGlowAttack(soCollisionAttackData*) { return 0; }
+    virtual s32 getGlowAttack() { return 0; }
     virtual void setGlowAttack(s32 attack) { }
     virtual bool isGlow() { return false; }
-    virtual s32 getGlowDefense() { return 0; }
     virtual s32 getGlowDefense(int) { return 0; }
+    virtual s32 getGlowDefense() { return 0; }
     virtual void setGlowDefense(s32 defense) { }
     virtual void setGlowPower(float, float, float) { }
     virtual float getGlowPowerEff() { return 0.0f; }
@@ -32,8 +32,8 @@ public:
     virtual int getWeaponGlowAttack() { return 0; }
     virtual void setWeaponGlowAttackStatus(int) { }
     virtual void setGlowDefenseAttr(int) { }
-    virtual float getPower(float power, soCollisionAttackData*, soGlowModule*) { return power; }
     virtual float getPower(float power, soCollisionAttackData*, int) { return power; }
+    virtual float getPower(float power, soCollisionAttackData*, soGlowModule*) { return power; }
     virtual void setRefLinkNo(s32) { }
     virtual void dbgReport() { }
 };

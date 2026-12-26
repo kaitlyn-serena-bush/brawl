@@ -22,8 +22,8 @@ public:
     virtual void setUpVisibility() { }
     virtual bool is2nd() { return false; }
     virtual void set2nd(int on) { }
-    virtual void set2ndDefault(int on) { }
     virtual void set2ndDefault() { }
+    virtual void set2ndDefault(int on) { }
     virtual void set2ndGravity(float gravity) { }
     virtual void set2ndSleep(bool sleep) { }
     virtual void set2ndType(int type) { }
@@ -60,8 +60,8 @@ public:
     virtual void set2ndWeaponScale(float scale) { }
     virtual void set2ndCliffDir(float lr) { }
     virtual void sync2ndSavedPosition() { }
-    virtual bool isIK() { return false; }
     virtual bool isIK(int ikId) { return false; }
+    virtual bool isIK() { return false; }
     virtual void setIK(int ikId, float value) { }
     virtual void setIKTargetPos(int ikId, const Vec3f* pos, const Vec3f* pos2, const Vec3f* pos3) { }
     virtual void setIKNormal(int ikId, const Vec3f* normal) { }

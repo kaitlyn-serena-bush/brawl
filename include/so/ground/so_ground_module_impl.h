@@ -232,7 +232,9 @@ public:
     virtual Vec2f getTraceTargetVec(u32 index, float);
     virtual Vec2f getTraceTargetPosturePos(u32 index, float);
     virtual bool isTraceArrived(u32 index, float);
-#ifdef SO_TEMPLATE_WEAK_775AC
+#ifdef SO_NULL_UNIT
+    virtual bool canTraceIntercept(u8, u32, u32 index, float); // module map (the null module's)
+#elif defined(SO_TEMPLATE_WEAK_775AC)
     // BYTES: checkEstablishSub passes this argument through the vtable without masking it to a byte.
     virtual bool canIntercept(bool, u32, u32 index, float);
 #else

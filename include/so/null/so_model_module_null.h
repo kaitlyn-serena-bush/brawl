@@ -15,8 +15,8 @@ public:
     virtual void deactivate() { }
     virtual void activate() { }
     virtual void begin(bool) { }
-    virtual nw4r::g3d::ScnMdl* getScnMdl() const { return nullptr; }
     virtual nw4r::g3d::ScnMdl* getScnMdl(bool) const { return nullptr; }
+    virtual nw4r::g3d::ScnMdl* getScnMdl() const { return nullptr; }
     virtual s8 getLoupeNo() { return g_noLoupeNo; }
     virtual void setLoupeNo(s8) { }
     virtual void setScnMdl(nw4r::g3d::ScnMdl*, void*, gfSceneRoot::LayerType) { }
@@ -24,8 +24,8 @@ public:
     virtual nw4r::g3d::ScnMdl* detachScnMdl(void*) { return nullptr; }
     virtual void resetLayerType(gfSceneRoot::LayerType lt) { }
     virtual void setUpMtxFinal() { }
-    virtual void setUpMtx(u32 nodeId) { }
     virtual void setUpMtx(u32* nodeIds, s32 numNodeIds) { }
+    virtual void setUpMtx(u32 nodeId) { }
     virtual void setUpSkinningMtx() { }
     virtual void clearSetUpMtx() { }
     virtual void setLockMtx(bool) { }
@@ -45,16 +45,16 @@ public:
     virtual int getCorrectNodeId(u32) { return -1; }
     virtual int getRealNodeId(u32) const { return -1; }
     virtual const char* getNodeName(u32 p1) { return nullptr; }
-    virtual Vec3f getNodeGlobalPosition(u32 correctNodeId, bool ) { return Vec3f(0.0f, 0.0f, 0.0f); }
     virtual Vec3f getNodeGlobalPosition(u32 correctNodeId, const Vec3f* p2, bool, bool ) { return Vec3f(0.0f, 0.0f, 0.0f); }
+    virtual Vec3f getNodeGlobalPosition(u32 correctNodeId, bool ) { return Vec3f(0.0f, 0.0f, 0.0f); }
     virtual Vec3f getNodeLocalPosition(u32 correctNodeId, bool ) { return Vec3f(0.0f, 0.0f, 0.0f); }
     virtual void getNodeLocalMtxFromNode(u32 node1, u32 node2, Matrix* outMtx, bool ) { }
     virtual void getNodeGlobalMtx(u32 idx, Matrix* outMtx, bool) const { outMtx->setIdentity(); }
     virtual void setNodeGlobalMtx(u32 index, Matrix* , bool ) { }
     virtual Vec3f getNodeGlobalRotation(u32 nodeIndex, bool ) { return Vec3f(0.0f, 0.0f, 0.0f); }
     virtual bool isNode(u32 id) { return false; }
-    virtual u32 getNodeNum() const { return (u32)0; }
     virtual u32 getNodeNum(bool) const { return (u32)0; }
+    virtual u32 getNodeNum() const { return (u32)0; }
     virtual void setTransNNodeId(int) { }
     virtual const char * getTransNNodeName() { return nullptr; }
     virtual int getTransNNodeId() { return -1; }
@@ -71,12 +71,12 @@ public:
     virtual bool removeAnmObj(nw4r::g3d::ScnMdlSimple::AnmObjType type) { return false; }
     virtual bool setOption(u32 option, u32 value) { return false; }
     virtual bool getResMdl(nw4r::g3d::ResMdl* resMdl) { return false; }
-    virtual void setVisibility(bool visibility) { }
     virtual void setVisibility(bool visibility, bool) { }
-    virtual void setNodeVisibility(u32 nodeId, bool visibility) { }
-    virtual void setNodeVisibility(u32 nodeId, bool visibility, bool) { }
-    virtual void setNodeVisibility(s32 numIds, const u32* nodeIds, bool visibility) { }
+    virtual void setVisibility(bool visibility) { }
     virtual void setNodeVisibility(s32 numIds, const u32* nodeIds, bool visibility, bool) { }
+    virtual void setNodeVisibility(s32 numIds, const u32* nodeIds, bool visibility) { }
+    virtual void setNodeVisibility(u32 nodeId, bool visibility, bool) { }
+    virtual void setNodeVisibility(u32 nodeId, bool visibility) { }
     virtual void changeMaterialTex(soResourceModule*, const char*resMat, const char*resPlt, nw4r::g3d::ResFileData*) { }
     virtual void initVirtualNode(int, u32, u32, void*, Matrix*) { }
     virtual void setVirtualNodeUpdate(u32 virtualNodeIndex, bool) { }

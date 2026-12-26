@@ -40,8 +40,8 @@ public:
         return &info;
     }
     virtual void addRangeUniqProc(soStatusUniqProcess** uniqProcs, u32 numUniqProcs) { }
-    virtual char* getStatusName(int) { return "None"; }
     virtual char* getStatusName() { return "None"; }
+    virtual char* getStatusName(int) { return "None"; }
     virtual u32 getStatusGroundCorrect(int) { return 0; }
     virtual int getPrevStatusKind(u32) { return -1; }
     virtual void unableTransitionTerm(int, int) { }

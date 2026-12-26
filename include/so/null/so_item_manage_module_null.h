@@ -14,14 +14,14 @@ public:
     virtual void deactivate() { }
     virtual void begin() { }
     virtual void check() { }
-    virtual bool haveItem(itKind kind, u32 variation, u32 index, bool) { return false; }
-    virtual bool haveItem(BaseItem* item, u32 index, bool, bool) { return false; }
     virtual bool haveItem(u32 nodeIndex, BaseItem* item, u32 index, bool, bool) { return false; }
+    virtual bool haveItem(BaseItem* item, u32 index, bool, bool) { return false; }
+    virtual bool haveItem(itKind kind, u32 variation, u32 index, bool) { return false; }
     virtual bool createThrowItem(itKind kind, u32 variation, u32 nodeIndex, float angle, float speed, float power) { return false; }
-    virtual bool useItem(BaseItem* item) { return false; }
     virtual void useItem(u32 index) { }
-    virtual bool attachItem(BaseItem* item, bool) { return false; }
+    virtual bool useItem(BaseItem* item) { return false; }
     virtual bool attachItem(itKind, u32 variation, bool) { return false; }
+    virtual bool attachItem(BaseItem* item, bool) { return false; }
     virtual bool pickupItem(u8, u32, u32, u32 index) { return false; }
     virtual bool isSuccessPickupItem() { return false; }
     virtual bool isHaveItem(u32 index) const { return false; }
@@ -36,11 +36,11 @@ public:
     virtual itKind getPickableItemKind() { return static_cast<itKind>(-1); }
     virtual itParam::TraitFlag getPickableItemTrait() { return (itParam::TraitFlag)0; }
     virtual void getPickableItemInfo(soItemInfo*) const { }
-    virtual bool removeItem(BaseItem*) { return false; }
     virtual void removeItem(u32 index) { }
+    virtual bool removeItem(BaseItem*) { return false; }
     virtual void removeAll() { }
-    virtual void throwItem(float angle, float speed, float power, u32 index) { }
     virtual void throwItem(float angle, float speed, float power, Vec3f* offset, u32 index) { }
+    virtual void throwItem(float angle, float speed, float power, u32 index) { }
     virtual void dropItem(float, float, u32 index) { }
     virtual void warpItem(Vec3f* pos, u32 index) { }
     virtual void bornItem(u32 index) { }

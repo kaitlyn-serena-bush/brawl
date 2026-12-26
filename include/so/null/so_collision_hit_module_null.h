@@ -8,19 +8,19 @@ class soCollisionHitModuleNull : public soCollisionHitModule {
 public:
     soCollisionHitModuleNull() : soCollisionHitModule(true) { }
     virtual ~soCollisionHitModuleNull() { }
-    virtual void activate(float, float, float, int taskId, u32 collisionIndex) { }
     virtual void activate(float, float, float, u32 collisionIndex, u32 collisionHitGroupIndex) { }
+    virtual void activate(float, float, float, int taskId, u32 collisionIndex) { }
     virtual void reset(float, float, float, u32 collisionIndex, u32 collisionHitGroupIndex) { }
     virtual void deactivate() { }
     virtual void begin() { }
     virtual void clean() { }
     virtual void sleep(bool) { }
-    virtual void add(soSet<soCollisionHitData::Simple>*, u32 collisionHitGroupIndex) { }
     virtual void add(soSet<soCollisionHitData>*, u32 collisionHitGroupIndex) { }
+    virtual void add(soSet<soCollisionHitData::Simple>*, u32 collisionHitGroupIndex) { }
     virtual void resetStatusAll(u32 collisionHitGroupIndex) { }
-    virtual void set(soSet<soCollisionHitData::Simple>*, u32 collisionHitGroupIndex) { }
-    virtual void set(soSet<soCollisionHitData>*, u32 collisionHitGroupIndex) { }
     virtual void set(u32 collisionHitPartIndex, soCollisionHitData* hitData, u32 collisionHitGroupIndex) { }
+    virtual void set(soSet<soCollisionHitData>*, u32 collisionHitGroupIndex) { }
+    virtual void set(soSet<soCollisionHitData::Simple>*, u32 collisionHitGroupIndex) { }
     virtual void setStatus(u32 collisionHitPartIndex, int status, u32 collisionHitGroupIndex) { }
     virtual void setStatusNode(int, int status, u32 collisionHitGroupIndex) { }
     virtual void setStatusNodeDefault(int, int status, u32 collisionHitGroupIndex) { }
@@ -28,8 +28,8 @@ public:
     virtual void setWhole(int, u32 collisionHitGroupIndex) { }
     virtual int getWhole(u32 collisionHitGroupIndex) const { return 3; }
     virtual void setCheckCatch(bool, u32 collisionHitGroupIndex) { }
-    virtual void update(float posX, float scale, float lr, SituationKind) { }
     virtual void update(float posX, float scale, float lr, SituationKind, u32 collisionHitGroupIndex) { }
+    virtual void update(float posX, float scale, float lr, SituationKind) { }
     virtual void resetStatusGlobal(u32 collisionHitGroupIndex) { }
     virtual void setXluGlobal(u32 collisionHitGroupIndex) { }
     virtual void cancelXluGlobal(u32 collisionHitGroupIndex) { }

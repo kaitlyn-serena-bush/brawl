@@ -24,7 +24,7 @@ public:
     soColorBlendModule(bool isNull = false) : soNullable(isNull) { }
 #endif
     // TODO: Fill out params for most of these.
-#if defined(SO_COLOR_BLEND_MODULE_IMPL_UNIT) && !defined(SO_NULL_UNIT)
+#ifdef SO_COLOR_BLEND_MODULE_IMPL_UNIT
     virtual ~soColorBlendModule() { }                                    // 0xc
 #else
     virtual ~soColorBlendModule();                                       // 0xc

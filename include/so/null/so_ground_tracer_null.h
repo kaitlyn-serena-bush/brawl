@@ -1,5 +1,7 @@
 #pragma once
 
+#include <nw4r/math/math_constant.h>
+
 #include <so/ground/so_ground_tracer_impl.h>
 
 inline soGroundTracer::~soGroundTracer() { }
@@ -19,7 +21,7 @@ public:
     virtual void end() { }
     virtual void update(bool, soGroundModule* groundModule, u32 index) { }
     virtual Vec2f getGroundMovementSpeed() { return Vec2f(0.0f, 0.0f); }
-    virtual float getDistanceFromCurrentLine(soGroundModule* groundModule, u32 index, bool) { return 0.0f; }
+    virtual float getDistanceFromCurrentLine(soGroundModule* groundModule, u32 index, bool) { return NW4R_MATH_FLT_MAX; }
     virtual Vec2f getVecFromCurrentLine(soGroundModule* groundModule, u32 index) { return Vec2f(0.0f, 0.0f); }
     virtual bool isSameNormalTraceLineCurrentAndNext(soGroundModule* groundModule, u32) { return false; }
     virtual bool isOpenTraceLineCurrentAndNext(soGroundModule* groundModule, u32) { return true; }

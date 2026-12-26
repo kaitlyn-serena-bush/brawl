@@ -16,8 +16,8 @@ public:
     virtual float getLr() { return 1.0f; }
     virtual void setLr(float lr) { }
     virtual void reverseLr() { }
-    virtual void initRot(u32 index) { }
     virtual void initRot() { }
+    virtual void initRot(u32 index) { }
     virtual Vec3f getRot(u32 index) { return Vec3f(0.0f, 0.0f, 0.0f); }
     virtual void setRot(Vec3f* rot, u32 index) { }
     virtual void initRotYLr() { }

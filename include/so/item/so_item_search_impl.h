@@ -18,7 +18,7 @@ public:
 #else
     virtual ~soItemSearch();
 #endif
-    virtual bool search(int*, u32, soModuleAccesser*);
+    virtual bool search(int*, u32, soModuleAccesser*) SO_INTERFACE_PURE;
 
 };
 static_assert(sizeof(soItemSearch) == 12, "Class is wrong size!");

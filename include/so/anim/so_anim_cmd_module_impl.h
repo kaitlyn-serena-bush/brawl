@@ -209,6 +209,19 @@ public:
     virtual void registInterpreter(const soAnimCmdControlUnit& unit, const soAttributeFlag& attr);
 #endif
 #endif
+#ifdef SO_NULL_UNIT
+    // The slots and signatures of soAnimCmdModuleNull (its table and the module map). Overloads share a name.
+    // TODO: rename the numbered members of the other branch.
+    virtual void interpretCmd(float frame, int group, soModuleAccesser* moduleAccesser);
+    virtual void interpretCmdAdjust();
+    virtual void interpretCmd(soModuleAccesser* moduleAccesser, const soAttributeFlag& attr, float frame);
+    virtual void resetInterpreter(int group);
+    virtual void resetInterpreter(const soAttributeFlag& attr, void* animCmdTable, soModuleAccesser* moduleAccesser, int unk1, int unk2);
+    virtual void resetInterpreter(float frame, int group, soModuleAccesser* moduleAccesser, u32 unk);
+    virtual void resetInterpreter();
+    virtual void resetInterpreter(int group, void* animCmdTable, soModuleAccesser* moduleAccesser);
+    virtual bool isInterpreterAnimCmd(int group);
+#else
     // HYPOTHESIS: signature from soStatusModuleImpl (frame 0 or 1 with an attribute mask of the command groups to run).
     virtual void interpretCmd(soModuleAccesser* moduleAccesser, const soAttributeFlag& attr, float frame);
     virtual void interpretCmdAdjust();
@@ -237,6 +250,7 @@ public:
     // HYPOTHESIS: signature from soStatusModuleImpl, which runs a status's pre-check anim cmd table through it.
     virtual void resetInterpreter4(const soAttributeFlag& attr, void* animCmdTable, soModuleAccesser* moduleAccesser, int unk1, int unk2);
     virtual void isInterpreterAnimCmd();
+#endif
     virtual void skipNextMotionGroup();
     virtual bool isAnimCmdEnd();
 #ifdef SO_ANIM_CMD_GET_FRAME_TAKES_INDEX
@@ -259,7 +273,7 @@ public:
 #endif
 #if defined(WN_EM_SIMPLE_UNIT) || defined(WN_KIRBY_PIKMIN_UNIT) || defined(SO_ANIM_CMD_UNK44_ARGS)
     virtual void unk44(s32, void*);
-#else
+#elif !defined(SO_NULL_UNIT)
     virtual void unk44(); // HYPOTHESIS: unnamed slot; the article initialize reads the interpreter count one slot later (0x48)
 #endif
     virtual int getInterpreterNum();
