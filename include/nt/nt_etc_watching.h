@@ -11,7 +11,6 @@
 class gfCryptoAES;
 class gmResultInfo;
 
-class nteFile;
 
 // HYPOTHESIS: field offsets follow the constructor stores. Object size 0x3A0.
 // HYPOTHESIS: nteWatchingErrorProc sits at 0x340 and nteWatchingEndProc at 0x344.
@@ -49,8 +48,9 @@ public:
     void showError(s32 kind, s32 code);
     void notifySBSEndProc(s32 arg, s32 code);
     bool _makeDataForUL(void** data, u32* size);
-    bool _storeData(nteFile* file);
+    bool _storeData(void* data);
     bool _judgeUpload(s32* winCount);
+    int _getOverlapCnt(gmResultInfo* result);
 
     // HYPOTHESIS: m_unk358 is the timeout in milliseconds (stOperatorUploader sets 12000); 0 waits forever.
     bool isInTime(s64 start) {
