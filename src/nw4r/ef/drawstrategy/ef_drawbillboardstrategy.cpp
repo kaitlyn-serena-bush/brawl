@@ -3,7 +3,7 @@
 namespace nw4r {
 namespace ef {
 
-static u8 billboard_tex0_u8[] = {0x00, 0x01, 0x00, 0x00,
+static u8 billboard_tex0_u8[] ALIGN(32) = {0x00, 0x01, 0x00, 0x00,
                                  0x01, 0x00, 0x01, 0x01};
 
 DrawBillboardStrategy::DrawBillboardStrategy() {}
@@ -437,13 +437,13 @@ inline void DrawBillboardStrategy::DispParticle_Directional(
     f32 exp1 = sy * (stretch + py - 1.0f) - py;
     f32 exp0 = px - sx * px;
 
-    f32 vx_rs = vx * rs;
-    f32 vy_rc = vy * rc;
-    f32 vy_rs = vy * rs;
     f32 vx_rc = vx * rc;
+    f32 vx_rs = vx * rs;
+    f32 vy_rs = vy * rs;
+    f32 vy_rc = vy * rc;
 
-    p0.x = pos.x + (vx_rc * exp0 + vy_rs * exp1);
     p0.y = pos.y + (vx_rs * exp0 - vy_rc * exp1);
+    p0.x = pos.x + (vx_rc * exp0 + vy_rs * exp1);
     p0.z = pos.z;
 
     f32 vx_rc_sx = vx_rc * sx;
