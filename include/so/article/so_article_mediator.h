@@ -22,7 +22,9 @@ public:
 };
 static_assert(sizeof(soArticleDeactivateChecker) == 4, "Article checker is wrong!");
 // The shared null article has a 0x24-byte implementation; only its address is used.
-extern u8 g_ftRobotNullArticleStorage[0x24];
+#ifndef SO_NULL_UNIT
+extern u8 g_soArticleNull[0x24];
+#endif
 
 class soArticleGenerator {
 public:

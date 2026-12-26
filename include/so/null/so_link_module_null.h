@@ -5,7 +5,7 @@
 
 inline soLinkModule::~soLinkModule() { }
 
-extern u8 g_noLoupeNo; // so_model_module_impl.cpp
+static u8 g_noLoupeNo = 0xFF; // this unit has its own copy, so_model_module_impl.cpp another
 extern soControllerNull g_soControllerNull;
 
 class soLinkModuleNull : public soLinkModule {

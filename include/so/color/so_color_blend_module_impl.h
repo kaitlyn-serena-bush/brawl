@@ -27,6 +27,7 @@ public:
 #ifdef SO_COLOR_BLEND_MODULE_IMPL_UNIT
     virtual ~soColorBlendModule() { }                                    // 0xc
 #else
+    virtual bool isNull() const = 0;                                     // 0x8
     virtual ~soColorBlendModule();                                       // 0xc
 #endif
     virtual void activate() = 0;                                         // 0x10
@@ -170,7 +171,6 @@ static_assert(0x154 == sizeof(soColorBlendModuleImpl), "Class is wrong size!");
 #ifndef SO_NULL_UNIT // so_null.cpp has the inline one (so/null/so_color_blend_module_null.h)
 class soColorBlendModuleNull: public soColorBlendModule {
 public:
-    soColorBlendModuleNull() : soColorBlendModule(true) { }
     virtual ~soColorBlendModuleNull();
     virtual void activate();
     virtual void deactivate();
