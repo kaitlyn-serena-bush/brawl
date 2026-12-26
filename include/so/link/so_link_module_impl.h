@@ -55,6 +55,9 @@ public:
     };
 
     soLinkModule() { }
+#ifdef SO_NULL_UNIT
+    soLinkModule(bool isNull) : soNullable(isNull) { }
+#endif
     virtual ~soLinkModule();
     virtual void activate() = 0;
     virtual void deactivate() = 0;

@@ -31,6 +31,9 @@ static_assert(sizeof(soItemInfo) == 0x14, "Class is wrong size!");
 
 class soItemPickTransactor : public soNull, public soNullable {
 public:
+#ifdef SO_NULL_UNIT
+    soItemPickTransactor(bool isNull = false) : soNullable(isNull) { }
+#endif
 #ifdef SO_ITEM_PICK_TRANSACTOR_INLINE_DTORS
     virtual ~soItemPickTransactor() __attribute__((never_inline)) { }
 #else

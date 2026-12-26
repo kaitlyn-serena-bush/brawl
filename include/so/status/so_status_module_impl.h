@@ -45,12 +45,18 @@ static_assert(sizeof(soStatusCollisionLogCopy) == 0x2C, "Class is wrong size!");
 
 class soStatusUniqProcessNull : public soStatusUniqProcess {
 public:
+#ifdef SO_NULL_UNIT
+    soStatusUniqProcessNull() { }
+#endif
     virtual ~soStatusUniqProcessNull() { }
 };
 static_assert(sizeof(soStatusUniqProcessNull) == 4, "Class is the wrong size!");
 
 class soStatusModule : public soNullable {
 public:
+#ifdef SO_NULL_UNIT
+    soStatusModule(bool isNull = false) : soNullable(isNull) { }
+#endif
     virtual void activate(soModuleAccesser* moduleAccesser);
     virtual void deactivate(soModuleAccesser* moduleAccesser);
     virtual bool changeStatusRequest(int status, soModuleAccesser* moduleAccesser);

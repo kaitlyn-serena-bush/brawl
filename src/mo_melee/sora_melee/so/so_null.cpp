@@ -6,6 +6,12 @@
 #define IT_RESOURCE_ACCESSER_DTOR_INLINE
 #define SO_KINETIC_ENERGY_INLINE_CTOR
 #define SO_KINETIC_ENERGY_INLINE_VIRTUALS
+#define SO_ARRAY_NULL_IN_CLASS // BYTES: the null array members come out in this order
+#define IT_GENERAL_FLAG_DEFAULT
+#define IT_GENERAL_FLAG_DTOR
+#define SO_COLOR_BLEND_MODULE_IMPL_UNIT
+#define SO_SHIELD_NATIVE
+#define SO_NULL_UNIT // the return types the null bodies show, where the shared interfaces differ
 #include <so/null/so_camera_module_null.h>
 #include <so/team/so_team_module.h>
 #include <so/article/so_article_mediator.h>
@@ -210,17 +216,17 @@ void soTransitionModuleNull::unableTerm(int unitID, int groupID) {  }
 void soTransitionModuleNull::enableTerm(int unitID, int groupID) {  }
 int soTransitionModuleNull::checkEstablish(soModuleAccesser* accesser, u32* targetKindOut, int groupID, u16* attrMask, soGeneralTermCache* generalTermCache) { return (int)0; }
 
-void soColorBlendModuleNull::setPri() { }
-void soColorBlendModuleNull::setLightDir() { }
-void soColorBlendModuleNull::setLightColorFrame() { }
-void soColorBlendModuleNull::setLightColor() { }
-void soColorBlendModuleNull::setLight() { }
-void soColorBlendModuleNull::setFlashColorFrame() { }
-void soColorBlendModuleNull::setFlash() { }
-s8 soColorBlendModuleNull::getLightSet() { return 0; }
+void soColorBlendModuleNull::setPri(u32, bool) { }
+void soColorBlendModuleNull::setLightDir(float, float, bool) { }
+void soColorBlendModuleNull::setLightColorFrame(const GXColor&, float, bool) { }
+void soColorBlendModuleNull::setLightColor(const GXColor&, bool) { }
+void soColorBlendModuleNull::setLight(float, float, const GXColor&, bool, bool) { }
+void soColorBlendModuleNull::setFlashColorFrame(const GXColor&, float, bool) { }
+void soColorBlendModuleNull::setFlash(const GXColor&, bool) { }
+u8 soColorBlendModuleNull::getLightSet() { return 0; }
 soColorBlend * soColorBlendModuleNull::getColorBlend() { return nullptr; }
 GXColor soColorBlendModuleNull::getSubColor() { GXColor color = { 0, 0, 0, 0 }; return color; }
-bool soColorBlendModuleNull::isEnableSubColor() { return false; }
+u8 soColorBlendModuleNull::isEnableSubColor() { return false; }
 void soColorBlendModuleNull::setSubColor(GXColor color, char enabled) {  }
 void soColorBlendModuleNull::offLight(bool) {  }
 void soColorBlendModuleNull::offFlash(bool) {  }
@@ -311,8 +317,8 @@ void soKineticMediatorNull::notifyEventChangeStatus(void*, void*, const void*, v
 void soKineticMediatorNull::addSpeedOutside(int, void*, soModuleAccesser*) { }
 void soKineticMediatorNull::addSpeed(void*, soModuleAccesser*) { }
 void soKineticMediatorNull::postUpdateEnergy() { }
-void soKineticMediatorNull::updateEnergy(soArray<soKineticEnergy**>*, soModuleAccesser*) { }
-void soKineticMediatorNull::updateEnergy(soModuleAccesser*, u32) { }
+void soKineticMediatorNull::updateEnergy2(soArray<soKineticEnergy**>*, soModuleAccesser*) { }
+void soKineticMediatorNull::updateEnergy1(soModuleAccesser*, soKineticAttributeMask) { }
 void soKineticMediatorNull::updateEnergy(soModuleAccesser*) { }
 void soKineticMediatorNull::changeKinetic(int, soModuleAccesser*) { }
 
@@ -756,7 +762,7 @@ void soMotionModuleNull::setResourceId(int, int) { }
 void soMotionModuleNull::setAnmObjChrBlend(void*) { }
 void* soMotionModuleNull::detachAnmObjChrBlend() { return NULL; }
 void soMotionModuleNull::setCheckTexBind() { }
-bool soMotionModuleNull::setAnimObjCacheModule(void*) { return false; }
+void* soMotionModuleNull::setAnimObjCacheModule(void*) { return NULL; }
 void soMotionModuleNull::cacheAnimChrForce(int kind) { }
 void* soMotionModuleNull::getLastMotionTransitionInfo() {
     soTransitionInfo info;
@@ -1071,7 +1077,7 @@ soCollisionSearchModuleNull::~soCollisionSearchModuleNull() { }
 // soCollisionCatchModuleNull
 void soCollisionCatchModuleNull::renderDebug() { }
 void soCollisionCatchModuleNull::checkLog() { }
-void soCollisionCatchModuleNull::renew() { }
+void soCollisionCatchModuleNull::renew(u32) { }
 void soCollisionCatchModuleNull::update(float, float, float) { }
 soCollisionCatchData* soCollisionCatchModuleNull::getData(u32) const { return 0; }
 Vec3f soCollisionCatchModuleNull::getCenterPos(u32) { return Vec3f(0.0f, 0.0f, 0.0f); }
@@ -1094,14 +1100,14 @@ float soCollisionShieldModuleNull::getSpeedMul(u32) const { return 1.0f; }
 float soCollisionShieldModuleNull::getAttackMul(u32) const { return 1.0f; }
 void soCollisionShieldModuleNull::setTargetProperty(u32, u32) { }
 u32 soCollisionShieldModuleNull::getGroupNum() { return 0; }
-float soCollisionShieldModuleNull::getLr(u32) const { return 1.0f; }
+float soCollisionShieldModuleNull::getLR(u32) const { return 1.0f; }
 Vec3f soCollisionShieldModuleNull::getCenterPos(u32, u32) { return Vec3f(0.0f, 0.0f, 0.0f); }
 void soCollisionShieldModuleNull::clearAll(u32) { }
 void soCollisionShieldModuleNull::clearAll() { }
 void soCollisionShieldModuleNull::renderDebug() { }
 bool soCollisionShieldModuleNull::check() { return false; }
 void soCollisionShieldModuleNull::checkLog() { }
-u32 soCollisionShieldModuleNull::getTeam() { return -1; }
+u32 soCollisionShieldModuleNull::getTeam() const { return -1; }
 int soCollisionShieldModuleNull::getPartSize(u32) const { return 0; }
 u8 soCollisionShieldModuleNull::isNoMBall(u32) const { return 0; }
 float soCollisionShieldModuleNull::getAttackLimit(u32) const { return 0.0f; }
@@ -1125,8 +1131,8 @@ void soCollisionShieldModuleNull::add(soCollisionShieldGroupData*, u32) { }
 void soCollisionShieldModuleNull::clean() { }
 void soCollisionShieldModuleNull::begin() { }
 void soCollisionShieldModuleNull::deactivate() { }
-void soCollisionShieldModuleNull::activate(double, double, double, u32) { }
-void soCollisionShieldModuleNull::activate(double, double, double) { }
+void soCollisionShieldModuleNull::activate(float, float, float, u32) { }
+void soCollisionShieldModuleNull::activate(float, float, float, int) { }
 soCollisionShieldModuleNull::~soCollisionShieldModuleNull() { }
 
 // soCollisionHitModuleNull
@@ -1857,7 +1863,6 @@ void soTurnModuleNull::set(const soTurnData*, bool, bool, float) { }
 void soTurnModuleNull::activate() { }
 soTurnModuleNull::~soTurnModuleNull() { }
 
-static soKineticEnergyNull s_kineticEnergyNull;
 
 void soKineticModuleNull::addSpeedOutside(soKineticEnergy::OutsideType, Vec3f*) { }
 void soKineticModuleNull::addSpeed(Vec3f*, soModuleAccesser*) { }
@@ -1878,7 +1883,7 @@ void soKineticModuleNull::resumeEnergyAll() { }
 void soKineticModuleNull::suspendEnergyAll() { }
 void soKineticModuleNull::clearSpeedAll() { }
 bool soKineticModuleNull::isContain(int) { return false; }
-soKineticEnergy* soKineticModuleNull::getEnergy(int) { return &s_kineticEnergyNull; }
+soKineticEnergy* soKineticModuleNull::getEnergy(int) { return &g_soKineticEnergyNull; }
 int soKineticModuleNull::addEnergy(soKineticEnergy*, int, soKineticEnergy::AttributeFlag, short) { return -1; }
 void soKineticModuleNull::updateEnergy(soModuleAccesser*, soKineticEnergy::AttributeFlag) { }
 void soKineticModuleNull::deactivate() { }
@@ -1902,7 +1907,7 @@ char* soStatusModuleNull::getStatusName(int) { return "None"; }
 char* soStatusModuleNull::getStatusName() { return "None"; }
 void soStatusModuleNull::addRangeUniqProc(soStatusUniqProcess**, u32) { }
 void soStatusModuleNull::clearTransitionTermAll(int) { }
-soTransitionInfo* soStatusModuleNull::getLastStatusTransitionInfo() {
+void* soStatusModuleNull::getLastStatusTransitionInfo() {
     soTransitionInfo info;
     info.m_groupId = -1;
     info.m_unitId = -1;

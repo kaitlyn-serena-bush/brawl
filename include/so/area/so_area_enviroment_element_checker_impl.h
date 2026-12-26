@@ -11,6 +11,9 @@ class soModuleAccesser;
 
 class soAreaEnviromentElementChecker : SO_NULL_BASE_ACCESS soNull, public soNullable {
 public:
+#ifdef SO_NULL_UNIT
+    soAreaEnviromentElementChecker(bool isNull = false) : soNullable(isNull) { }
+#endif
     virtual ~soAreaEnviromentElementChecker() {}
     virtual void check(soModuleAccesser*);
     virtual void clearWaterInfo();

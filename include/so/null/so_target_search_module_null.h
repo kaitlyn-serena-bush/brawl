@@ -8,6 +8,9 @@ class Vec3f;
 // HYPOTHESIS: parameter lists of unreferenced slots.
 class soTargetSearchModule : public soNullable {
 public:
+#ifdef SO_NULL_UNIT
+    soTargetSearchModule(bool isNull = false) : soNullable(isNull) { }
+#endif
 #ifdef SO_TARGET_SEARCH_MODULE_IMPL
     // Opt-in (the soTargetSearchModuleImpl unit): the implementation's destructor does not call this one, and the
     // implementation's members take these parameters (from their register use).
@@ -40,17 +43,20 @@ public:
 };
 #endif
 
+inline soTargetSearchModule::~soTargetSearchModule() { }
+
 class soTargetSearchModuleNull : public soTargetSearchModule {
 public:
-    virtual ~soTargetSearchModuleNull();
-    virtual void createTargetSearchUnitAll();
-    virtual void initInterval();
-    virtual void resetIntervalCount();
-    virtual void activate();
-    virtual bool isFoundTarget();
-    virtual bool isLostTarget();
-    virtual void update();
-    virtual void rayCheckCacheInit();
-    virtual bool rayCheckCacheCheck();
-    virtual void rayCheckCacheSet();
+    soTargetSearchModuleNull() : soTargetSearchModule(true) { }
+    virtual ~soTargetSearchModuleNull() { }
+    virtual void createTargetSearchUnitAll() { }
+    virtual void initInterval() { }
+    virtual void resetIntervalCount() { }
+    virtual void activate() { }
+    virtual bool isFoundTarget() { return false; }
+    virtual bool isLostTarget() { return false; }
+    virtual void update() { }
+    virtual void rayCheckCacheInit() { }
+    virtual bool rayCheckCacheCheck() { return false; }
+    virtual void rayCheckCacheSet() { }
 };

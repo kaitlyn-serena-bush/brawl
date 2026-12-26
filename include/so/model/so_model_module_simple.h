@@ -19,6 +19,9 @@
 class soModelModule : private soNull, public soNullable {
 public:
     soModelModule() { }
+#ifdef SO_NULL_UNIT
+    soModelModule(bool isNull) : soNullable(isNull) { }
+#endif
 
     // TODO: Verify Params
     virtual void setUpMtx(u32 nodeId) = 0;

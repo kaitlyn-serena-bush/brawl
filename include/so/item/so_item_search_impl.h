@@ -10,6 +10,9 @@ class soModuleAccesser;
 
 class soItemSearch : public soNull, public soNullable {
 public:
+#ifdef SO_NULL_UNIT
+    soItemSearch(bool isNull = false) : soNullable(isNull) { }
+#endif
 #ifdef SO_ITEM_SEARCH_INLINE_DTORS
     virtual ~soItemSearch() __attribute__((never_inline)) { }
 #else

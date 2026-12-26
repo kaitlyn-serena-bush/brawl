@@ -12,9 +12,16 @@ class soKineticMediator;
 
 class soKineticModule : public soNullable {
 public:
+#ifdef SO_NULL_UNIT
+    soKineticModule(bool isNull = false) : soNullable(isNull) { }
+#endif
     virtual void activate();
     virtual void deactivate();
+#ifdef SO_NULL_UNIT
+    virtual int addEnergy(soKineticEnergy* kineticEnergy, int, soKineticEnergy::AttributeFlag, short);
+#else
     virtual void addEnergy(soKineticEnergy* kineticEnergy, int, soKineticEnergy::AttributeFlag, short);
+#endif
     virtual void eraseEnergy(int index);
     virtual void eraseEnergyAll();
     virtual soKineticEnergy* getEnergy(int index);
@@ -69,7 +76,11 @@ public:
 
     virtual void activate();
     virtual void deactivate();
+#ifdef SO_NULL_UNIT
+    virtual int addEnergy(soKineticEnergy* kineticEnergy, int, soKineticEnergy::AttributeFlag, short);
+#else
     virtual void addEnergy(soKineticEnergy* kineticEnergy, int, soKineticEnergy::AttributeFlag, short);
+#endif
     virtual void eraseEnergy(int index);
     virtual void eraseEnergyAll();
     virtual soKineticEnergy* getEnergy(int index);

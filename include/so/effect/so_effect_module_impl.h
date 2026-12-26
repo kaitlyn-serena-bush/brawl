@@ -29,6 +29,8 @@ class soEffectModule : public soNullable {
 public:
 #ifdef SO_EFFECT_NATIVE_PARAMS
     soEffectModule(bool isNull) : soNullable(isNull) { }
+#elif defined(SO_NULL_UNIT)
+    soEffectModule(bool isNull = false) : soNullable(isNull) { }
 #endif
     virtual ~soEffectModule() { }
     virtual void activate();
@@ -84,7 +86,11 @@ public:
 #else
     virtual int reqAfterImage(int nodeID1, int nodeID2, int, short, Vec3f*, Vec3f*, u32, EfID effectId, int, Vec3f* pos, Vec3f*, float scale, u8, u8, float);
 #endif
+#ifdef SO_NULL_UNIT
+    virtual void removeAfterImage(int, int);
+#else
     virtual bool removeAfterImage(int, int);
+#endif
     virtual void removeAllAfterImage(u32, int);
     virtual void setPos(int, Vec3f* pos);
     virtual void setRot(int, Vec3f* rot);
@@ -262,7 +268,11 @@ public:
 #else
     virtual int reqAfterImage(int nodeID1, int nodeID2, int, short, Vec3f*, Vec3f*, u32, EfID effectId, int, Vec3f* pos, Vec3f*, float scale, u8, u8, float);
 #endif
+#ifdef SO_NULL_UNIT
+    virtual void removeAfterImage(int, int);
+#else
     virtual bool removeAfterImage(int, int);
+#endif
     virtual void removeAllAfterImage(u32, int);
     virtual void setPos(int, Vec3f* pos);
     virtual void setRot(int, Vec3f* rot);

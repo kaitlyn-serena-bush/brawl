@@ -30,26 +30,30 @@ public:
     virtual bool isSubFlag();
 };
 
+inline bool soDebugModule::isDebugTarget() { return false; }
+inline bool soDebugModule::isSubFlag() { return false; }
+
 class soDebugModuleNull : public soDebugModule {
 public:
-    virtual ~soDebugModuleNull();
-    virtual void proc();
-    virtual void update();
-    virtual void render();
-    virtual bool isDamageLock();
-    virtual bool isDisplayModel();
-    virtual void sleep();
-    virtual bool isSleep();
-    virtual void addDebugRay();
-    virtual void addDebugDamage();
-    virtual int getColorBlendStatus();
-    virtual const char* getStatusName();
-    virtual const char* getMotionName();
-    virtual const char* getKineticTypeName();
-    virtual const char* getSituationName();
-    virtual const char* getGroundCorrectName();
-    virtual void debugPrintInsideEventInfo();
-    virtual bool isPrintChangeStatus();
-    virtual bool isPrintChangeMotion();
-    virtual bool isDamageOrbit();
+    soDebugModuleNull() { }
+    virtual ~soDebugModuleNull() { }
+    virtual void proc() { }
+    virtual void update() { }
+    virtual void render() { }
+    virtual bool isDamageLock() { return false; }
+    virtual bool isDisplayModel() { return true; }
+    virtual void sleep() { }
+    virtual bool isSleep() { return true; }
+    virtual void addDebugRay() { }
+    virtual void addDebugDamage() { }
+    virtual int getColorBlendStatus() { return 0; }
+    virtual const char* getStatusName() { return NULL; }
+    virtual const char* getMotionName() { return NULL; }
+    virtual const char* getKineticTypeName() { return NULL; }
+    virtual const char* getSituationName() { return NULL; }
+    virtual const char* getGroundCorrectName() { return NULL; }
+    virtual void debugPrintInsideEventInfo() { }
+    virtual bool isPrintChangeStatus() { return false; }
+    virtual bool isPrintChangeMotion() { return false; }
+    virtual bool isDamageOrbit() { return false; }
 };

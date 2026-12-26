@@ -11,6 +11,9 @@ class soAbnormalModule : public soNull, public soNullable {
 class soAbnormalModule : public soNullable {
 #endif
 public:
+#ifdef SO_NULL_UNIT
+    soAbnormalModule(bool isNull = false) : soNullable(isNull) { }
+#endif
     virtual ~soAbnormalModule();
     virtual void activate() = 0;
     virtual void update() = 0;
@@ -22,15 +25,18 @@ public:
     virtual void clearAll() = 0;
 };
 
+inline soAbnormalModule::~soAbnormalModule() { }
+
 class soAbnormalModuleNull : public soAbnormalModule {
 public:
-    virtual ~soAbnormalModuleNull();
-    virtual void activate();
-    virtual void update();
-    virtual float getAttackPowerMul();
-    virtual float getDamageReactionMul();
-    virtual bool isStatus(int);
-    virtual void set(int);
-    virtual void clear(int);
-    virtual void clearAll();
+    soAbnormalModuleNull() : soAbnormalModule(true) { }
+    virtual ~soAbnormalModuleNull() { }
+    virtual void activate() { }
+    virtual void update() { }
+    virtual float getAttackPowerMul() { return 1.0f; }
+    virtual float getDamageReactionMul() { return 1.0f; }
+    virtual bool isStatus(int) { return false; }
+    virtual void set(int) { }
+    virtual void clear(int) { }
+    virtual void clearAll() { }
 };

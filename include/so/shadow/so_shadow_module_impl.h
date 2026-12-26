@@ -83,27 +83,26 @@ public:
 // Class is actually 0x45, but the extra space is padded out in Brawl anyway.
 static_assert(sizeof(soShadowModuleImpl) == 0x48, "Class is wrong size!");
 
-#ifdef IT_ITEM_OBSERVER_CTORS
 class soShadowModuleNull : public soShadowModule {
-#else
-class soShadowModuleNull : soShadowModule {
-#endif
 public:
-    virtual ~soShadowModuleNull();
-    virtual void activate();
-    virtual void deactivate();
-    virtual void setActive(bool);
-    virtual void setActiveStatus(int status);
-    virtual void update();
-    virtual void setSize(float);
-    virtual void setNode(int node);
-    virtual void setSizeMinMax(float, float);
-    virtual void setYOffset(float);
-    virtual void setGroundRef(int);
-    virtual void setSizeMul(float);
-    virtual void setGroundPokemon(int);
-    virtual int getMode(); // maybe static? unsure.
-    virtual void setIgnoreMode(int);
-    virtual bool isDispProjection();
+#ifdef SO_NULL_UNIT
+    soShadowModuleNull() { }
+#endif
     static soShadowModuleNull* getNullInstance();
+    virtual ~soShadowModuleNull() { }
+    virtual void activate() { }
+    virtual void deactivate() { }
+    virtual void setActive(bool) { }
+    virtual void setActiveStatus(int status) { }
+    virtual void update() { }
+    virtual void setSize(float) { }
+    virtual void setNode(int node) { }
+    virtual void setSizeMinMax(float, float) { }
+    virtual void setYOffset(float) { }
+    virtual void setGroundRef(int) { }
+    virtual void setSizeMul(float) { }
+    virtual void setGroundPokemon(int) { }
+    virtual int getMode() { return 0; }
+    virtual void setIgnoreMode(int) { }
+    virtual bool isDispProjection() { return false; }
 };

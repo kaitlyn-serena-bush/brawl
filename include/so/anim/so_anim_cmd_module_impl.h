@@ -160,6 +160,9 @@ static_assert(sizeof(soAnimCmdControlUnit) == 0x8, "Class is the wrong size!");
 
 class soAnimCmdModule: public soNullable {
 public:
+#ifdef SO_NULL_UNIT
+    soAnimCmdModule(bool isNull = false) : soNullable(isNull) { }
+#endif
 #ifdef SO_ANIM_CMD_MODULE_IMPL_UNIT
     virtual s32 registInterpreter(soAnimCmdControlUnit& unit, const soAttributeFlag& attr); // 0x0C
     virtual void interpretCmd(soModuleAccesser* moduleAccesser, const soAttributeFlag& attr, float frame); // 0x10
@@ -200,7 +203,11 @@ public:
     // out-of-line soGeneralFlag<s16> members (symbols __ct__16soGeneralFlag<s>Fs and __dt__16soGeneralFlag<s>Fv).
     virtual void registInterpreter(const soAnimCmdControlUnit& unit, const soGeneralFlag<s16>& attr);
 #else
+#ifdef SO_NULL_UNIT
+    virtual int registInterpreter(const soAnimCmdControlUnit& unit, const soAttributeFlag& attr);
+#else
     virtual void registInterpreter(const soAnimCmdControlUnit& unit, const soAttributeFlag& attr);
+#endif
 #endif
     // HYPOTHESIS: signature from soStatusModuleImpl (frame 0 or 1 with an attribute mask of the command groups to run).
     virtual void interpretCmd(soModuleAccesser* moduleAccesser, const soAttributeFlag& attr, float frame);
@@ -236,7 +243,11 @@ public:
     // BYTES: soEffectModuleImpl::isEndCommon tail-calls this with the stored group in r4 and returns r3 unchanged.
     virtual bool getAnimCmdFrame(int group);
 #else
+#ifdef SO_NULL_UNIT
+    virtual float getAnimCmdFrame();
+#else
     virtual int getAnimCmdFrame();
+#endif
 #endif
     virtual void getCmdAddressPack();
 #ifdef SO_ANIM_CMD_ADDRESS_PACK_ARGS
@@ -291,7 +302,11 @@ public:
 #ifdef FT_MODULE_BUILDER
 public:
     // MATCH-ONLY: the vtable lives in sora_melee; a non-inline override (key function) keeps this TU from emitting a copy.
+#ifdef SO_NULL_UNIT
+    virtual int registInterpreter(const soAnimCmdControlUnit& unit, const soAttributeFlag& attr);
+#else
     virtual void registInterpreter(const soAnimCmdControlUnit& unit, const soAttributeFlag& attr);
+#endif
     virtual ~soAnimCmdModuleImpl() { }
 private:
 #endif

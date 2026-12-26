@@ -18,6 +18,9 @@ class soModuleAccesser;
 
 class soSoundIdExchanger : public soNullable {
 public:
+#ifdef SO_NULL_UNIT
+    soSoundIdExchanger(bool isNull = false) : soNullable(isNull) { }
+#endif
     // HYPOTHESIS: inline in the original (the map has no soSoundIdExchanger destructor and the derived ones call none).
     virtual ~soSoundIdExchanger() { }
     virtual SndID getId(SndID sndID, soModuleAccesser* moduleAccesser);
@@ -29,11 +32,14 @@ static_assert(sizeof(soSoundIdExchanger) == 8, "Class is wrong size!");
 
 class soSoundIdExchangerNull : public soSoundIdExchanger {
 public:
-    virtual ~soSoundIdExchangerNull();
-    virtual SndID getId(SndID sndID, soModuleAccesser* moduleAccesser);
-    virtual int getStepId(int stepId, soModuleAccesser* moduleAccesser);
-    virtual int getLandingId(int landingId, soModuleAccesser* moduleAccesser);
+#ifdef SO_NULL_UNIT
+    soSoundIdExchangerNull() : soSoundIdExchanger(true) { }
+#endif
     static soSoundIdExchangerNull* getNullInstance();
+    virtual ~soSoundIdExchangerNull() { }
+    virtual SndID getId(SndID sndID, soModuleAccesser* moduleAccesser) { return sndID; }
+    virtual int getStepId(int stepId, soModuleAccesser* moduleAccesser) { return stepId; }
+    virtual int getLandingId(int landingId, soModuleAccesser* moduleAccesser) { return landingId; }
 };
 
 extern soSoundIdExchangerNull g_soSoundIdExchangerNull;

@@ -34,6 +34,9 @@ static_assert(sizeof(soItemNodeData) == 0x18, "Class is wrong size!");
 
 class soItemManageModule : public soNullable {
 public:
+#ifdef SO_NULL_UNIT
+    soItemManageModule(bool isNull = false) : soNullable(isNull) { }
+#endif
 #ifdef SO_ITEM_MANAGE_MODULE_INLINE_DTOR
     // The module implementation's destructor expands the base destructor in place.
     virtual ~soItemManageModule() { }

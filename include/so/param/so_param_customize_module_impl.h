@@ -7,6 +7,9 @@
 
 class soParamCustomizeModule : public soNullable {
 public:
+#ifdef SO_NULL_UNIT
+    soParamCustomizeModule(bool isNull) : soNullable(isNull) { }
+#endif
     soParamCustomizeModule() : soNullable(false) { }
 #if defined(WN_WEAPON_BUILDER) && !defined(WN_PARAM_CUSTOMIZE_INLINE_DTOR)
     // BYTES: not inlined into the derived destructor (weak copy in the article units).
@@ -103,6 +106,9 @@ static_assert(sizeof(soParamCustomizeModuleImpl) == 16, "Class is wrong size!");
 
 class soParamCustomizeModuleNull : public soParamCustomizeModule {
 public:
+#ifdef SO_NULL_UNIT
+    soParamCustomizeModuleNull() : soParamCustomizeModule(true) { }
+#endif
     virtual ~soParamCustomizeModuleNull() { }
     virtual void activate() { }
     virtual void setDefault() { }

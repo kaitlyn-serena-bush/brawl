@@ -12,6 +12,9 @@
 
 class soWorkManageModule : public soNullable {
 public:
+#ifdef SO_NULL_UNIT
+    soWorkManageModule(bool isNull = false) : soNullable(isNull) { }
+#endif
     virtual ~soWorkManageModule();
     virtual void activate();
     virtual void setWork(u32 index, soGeneralWorkAbstract* generalWork);

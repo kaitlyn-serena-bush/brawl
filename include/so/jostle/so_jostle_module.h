@@ -6,6 +6,9 @@
 // vptr at 8, as with soGroundModule. Unused signatures remain unresolved.
 class soJostleModule : SO_NULL_BASE_ACCESS soNull, public soNullable {
 public:
+#ifdef SO_NULL_UNIT
+    soJostleModule(bool isNull = false) : soNullable(isNull) { }
+#endif
 #ifdef SO_JOSTLE_MODULE_INLINE_DTOR
     // BYTES: the implementation's destructor does not call an out-of-line base destructor.
     virtual ~soJostleModule() {}

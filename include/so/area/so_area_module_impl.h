@@ -61,6 +61,9 @@ static_assert(sizeof(soAreaWind) == 0x4, "Class is wrong size!");
 
 class soAreaModule : public soNullable {
 public:
+#ifdef SO_NULL_UNIT
+    soAreaModule(bool isNull = false) : soNullable(isNull) { }
+#endif
 #ifdef SO_AREA_MODULE_IMPL_FULL
     virtual ~soAreaModule() {}
 #else

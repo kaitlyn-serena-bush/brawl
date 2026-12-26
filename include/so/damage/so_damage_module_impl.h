@@ -32,6 +32,9 @@ class soDamageModule : private soNull, public soNullable {
 class soDamageModule : public soNull, public soNullable {
 #endif
 public:
+#ifdef SO_NULL_UNIT
+    soDamageModule(bool isNull = false) : soNullable(isNull) { }
+#endif
     virtual ~soDamageModule();
     virtual void activate(float damage);
     virtual void deactivate();

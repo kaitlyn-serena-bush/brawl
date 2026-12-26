@@ -38,6 +38,9 @@ public:
 class soGroundModule : public soNull, public soNullable {
 
 public:
+#ifdef SO_NULL_UNIT
+    soGroundModule(bool isNull = false) : soNullable(isNull) { }
+#endif
     virtual ~soGroundModule();
     virtual void setup(void*, int taskId, u8);
     virtual void clean();

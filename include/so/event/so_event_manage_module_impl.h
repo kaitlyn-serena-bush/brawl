@@ -8,6 +8,9 @@
 
 class soEventManageModule : public soNullable, public soEventManager {
 public:
+#ifdef SO_NULL_UNIT
+    soEventManageModule(bool isNull = false) : soNullable(isNull) { }
+#endif
     virtual s16 addUnit(soEventUnit*);
     virtual void eraseUnit(u32);
     virtual bool isNullUnit(u32);
