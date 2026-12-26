@@ -38,7 +38,7 @@ void soModelModuleSimple::resetLayerType(gfSceneRoot::LayerType lt) {
     }
 }
 
-int soModelModuleSimple::getNodeId(const char* nodeName) {
+int soModelModuleSimple::getNodeId(const char* nodeName) const {
     if (getScnMdl()) {
         nw4r::g3d::ResMdl resMdl = getScnMdl()->m_resMdl;
         nw4r::g3d::ResNode nd = resMdl.GetResNode(nodeName);
@@ -197,8 +197,8 @@ void soModelModuleSimple::setScale(float) { }
 float soModelModuleSimple::getScale() { return 1.0f; }
 Vec3f soModelModuleSimple::getResFileNodeRotation(u32 nodeIndex) { return Vec3f(0, 0, 0); }
 Vec3f soModelModuleSimple::getResFileNodeTranslate(u32 nodeIndex) { return Vec3f(0, 0, 0); }
-int soModelModuleSimple::getTransNNodeId() { return -1; }
-const char* soModelModuleSimple::getTransNNodeName() { return nullptr; }
+int soModelModuleSimple::getTransNNodeId() const { return -1; }
+const char* soModelModuleSimple::getTransNNodeName() const { return nullptr; }
 void soModelModuleSimple::setTransNNodeId(int) { }
 u32 soModelModuleSimple::getNodeNum(bool) const { return 0; }
 void soModelModuleSimple::setNodeGlobalMtx(u32 index, Matrix*, bool) { }

@@ -1575,7 +1575,7 @@ public:
     virtual void onHitReflector(soModuleAccesser* moduleAccesser, bool);
 #endif
     virtual void dropItemCheck(soDamage *, bool);
-    virtual bool isHeartSwapEnableCondition();
+    virtual bool isHeartSwapEnableCondition() const;
     void activateControllerLog(bool active); // sora_melee fn_27_12AE90
     void activateController(bool active);
     void processDamageFlySe();
@@ -1612,9 +1612,9 @@ public:
     virtual int soGetSubKind() { return getFtKind(); }
 #endif
 #ifdef FT_MODULE_BUILDER
-    virtual ftKind getFtKind() { return *(ftKind*)((u8*)this + 0x110); }
+    virtual ftKind getFtKind() const { return *(ftKind*)((u8*)this + 0x110); }
 #else
-    virtual ftKind getFtKind();
+    virtual ftKind getFtKind() const;
 #endif
     virtual bool isInclude(float* rect, Vec3f* out) const;
     virtual void eatItem(soLinkTouchItemEventArgs *);

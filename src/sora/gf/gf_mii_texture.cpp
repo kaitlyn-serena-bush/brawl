@@ -181,7 +181,7 @@ void gfMii::renderXlu() {
             _createFriendMii(&m_friendMiiCreate);
             _clearZBuffer();
         }
-        gfMiiModelArray* models = &m_friendMiiCreate.m_models;
+        gfMiiModelArray* const& models = &m_friendMiiCreate.m_models;
         if (models->m_count != 0) {
             u16 num = _renderTexture(models, &m_friendMiiTextures, left);
             for (u16 i = 0; i < num; i++) {

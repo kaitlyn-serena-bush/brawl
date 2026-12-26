@@ -42,7 +42,7 @@ MEMAllocator* gfHeapManager::getMEMAllocator(Heaps::HeapType heapType) {
 
 void gfHeapManager::registHeap(int heapId, gfMemoryPool* pool) {
     const char* name = pool->m_name;
-    u32 size = static_cast<u8*>(pool->m_end) - static_cast<u8*>(pool->m_start);
+    const u32& size = static_cast<u8*>(pool->m_end) - static_cast<u8*>(pool->m_start);
     u32 arena = 0;
     if ((reinterpret_cast<u32>(pool) >> 28) == 9) {
         arena = 1;

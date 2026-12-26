@@ -130,8 +130,8 @@ public:
     virtual bool isNode(u32 id);
     virtual u32 getNodeNum(bool) const;
     virtual void setTransNNodeId(int);
-    virtual const char *getTransNNodeName();
-    virtual int getTransNNodeId();
+    virtual const char *getTransNNodeName() const;
+    virtual int getTransNNodeId() const;
     virtual Vec3f getResFileNodeTranslate(u32 nodeIndex);
     virtual Vec3f getResFileNodeRotation(u32 nodeIndex);
     virtual void renderNodeAxis(u32 nodeIndex, float );
@@ -204,7 +204,7 @@ public:
     virtual void setNodeRotate(u32 , Vec3f* rot);
     virtual Vec3f getNodeTranslate(u32 p1);
     virtual void setNodeTranslate(u32 , Vec3f* xlate);
-    virtual int getNodeId(const char *nodeName);
+    virtual int getNodeId(const char *nodeName) const;
     virtual int getCorrectNodeId(u32);
     virtual int getRealNodeId(u32) const;
     virtual const char* getNodeName(u32 p1);

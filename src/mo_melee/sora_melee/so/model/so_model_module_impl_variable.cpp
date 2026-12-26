@@ -86,7 +86,7 @@ void soModelModuleImplVariable::setNodeTranslate(u32 p1, Vec3f* xlate) {
     return soModelModuleImpl::setNodeTranslate(getRealNodeId(p1), xlate);
 }
 
-int soModelModuleImplVariable::getNodeId(const char* nodeName) {
+int soModelModuleImplVariable::getNodeId(const char* nodeName) const {
     u32 id = soModelModuleImpl::getNodeId(nodeName);
     return (!unkCC) ? id : unkCC[1][id];
 }

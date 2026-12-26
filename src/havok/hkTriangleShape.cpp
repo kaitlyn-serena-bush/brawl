@@ -266,7 +266,7 @@ void hkTriangleShape::getSupportingVertex(const hkVector4& direction, hkVector4&
 // Vertex ids are byte offsets from m_vertexA; w keeps the id. Same body as the capsule's: only the registers of the
 // vertex base and the count differ from the target.
 void hkTriangleShape::convertVertexIdsToVertices(const u16* ids, int numIds, hkVector4* out) const {
-    const hkVector4* vertices = &m_vertexA;
+    const hkVector4* const& vertices = &m_vertexA;
     for (int i = 0; i <= numIds - 1; i++) {
         int id = ids[i];
         out[i] = *(const hkVector4*)((const char*)vertices + id);

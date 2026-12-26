@@ -1106,11 +1106,11 @@ u32 soModelModuleImpl::getNodeNum(bool shadow) const {
     return resMdl.GetResNodeNumEntries();
 }
 
-const char* soModelModuleImpl::getTransNNodeName() {
+const char* soModelModuleImpl::getTransNNodeName() const {
     return "TransN";
 }
 
-int soModelModuleImpl::getTransNNodeId() {
+int soModelModuleImpl::getTransNNodeId() const {
     u32 nodeId = m_transNNodeId;
     if (nodeId == -1) {
         return getNodeId(getTransNNodeName());

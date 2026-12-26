@@ -2259,7 +2259,7 @@ void Fighter::notifyEventPikminFinalAttack(float damage, int attackerTaskId) {
     }
 }
 
-bool Fighter::isHeartSwapEnableCondition() {
+bool Fighter::isHeartSwapEnableCondition() const {
     if (m_moduleAccesser->getWorkManageModule().isFlag(0x12000007) == true ||
         g_ftCommonDataAccesser.getFtStatusData(getFtKind(), m_moduleAccesser->getStatusModule().getStatusKind())->unk4_0 != 0 ||
         m_moduleAccesser->getWorkManageModule().isFlag(0x12000018) == true) {

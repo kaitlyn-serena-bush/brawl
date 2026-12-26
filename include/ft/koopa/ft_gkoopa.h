@@ -96,7 +96,7 @@ public:
     virtual void touchItem(soLinkTouchItemEventArgs* args);
     virtual void change(void* work, int startKind);
     virtual void setupChangeSucceedWork(void* work);
-    virtual bool isHeartSwapEnableCondition() { return false; }
+    virtual bool isHeartSwapEnableCondition() const { return false; }
     virtual u32 getChangeSucceedOption() { return 0x7fa3; }
     virtual bool setMetal(bool setStatus, float health, int unk3) { return false; }
     // The hook the article mediator calls to start the breath (HYPOTHESIS: the name follows the module map).
