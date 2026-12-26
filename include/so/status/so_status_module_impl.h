@@ -8,7 +8,12 @@
 #include <so/status/so_status_event_presenter.h>
 #include <so/collision/so_collision_attack_event_presenter.h>
 #include <so/anim/so_anim_cmd_event_presenter.h>
+#ifndef SO_NULL_UNIT // so_null.cpp includes it in its own order
 #include <so/transition/so_transition_module_impl.h>
+#else
+#include <so/transition/so_transition_info.h>
+#endif
+class soTransitionModule;
 #include <so/collision/so_collision_log.h>
 #include <so/so_array.h>
 #include <so/so_null.h>

@@ -3,7 +3,11 @@
 #include <StaticAssert.h>
 #include <so/event/so_event_presenter.h>
 #include <so/so_null.h>
+#ifndef SO_NULL_UNIT // BYTES: there each interface is defined with its null object, not all of them here
 #include <so/so_module_accesser.h>
+#else
+#include <so/situation/so_situation_event_presenter.h>
+#endif
 #include <types.h>
 
 class soModuleAccesser;

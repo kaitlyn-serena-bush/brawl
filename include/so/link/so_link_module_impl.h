@@ -17,7 +17,12 @@
 #include <so/color/so_color_blend.h>
 #endif
 #include <so/collision/so_collision_attack_part.h>
+#ifndef SO_NULL_UNIT // so_null.cpp includes it in its own order
 #include <so/slope/so_slope_module_impl.h>
+#else
+#include <so/slope/so_slope_status_param.h>
+class soColorBlend;
+#endif
 #include <so/controller/so_controller_impl.h>
 #include <so/link/so_link_event_presenter.h>
 #include <so/link/so_link_connection_server.h>

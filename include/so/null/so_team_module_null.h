@@ -1,7 +1,7 @@
 #pragma once
 
-#include <so/team/so_team.h>
 #include <so/team/so_team_module.h>
+#include <so/team/so_team.h>
 
 class soTeamNull : public soTeam {
 public:

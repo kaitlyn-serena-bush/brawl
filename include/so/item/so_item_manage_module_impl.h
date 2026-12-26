@@ -7,7 +7,13 @@
 #include <so/link/so_link_event_presenter.h>
 #include <so/status/so_status_event_presenter.h>
 #include <so/anim/so_anim_cmd_event_presenter.h>
+#ifndef SO_NULL_UNIT // so_null.cpp includes it in its own order
 #include <so/item/so_item_pick_transactor_impl.h>
+#else
+#include <so/item/so_item_info.h>
+class soItemSearch;
+class soItemPickTransactor;
+#endif
 #include <so/so_null.h>
 #include <so/so_array.h>
 #include <types.h>

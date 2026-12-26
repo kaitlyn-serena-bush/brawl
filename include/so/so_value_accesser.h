@@ -4,7 +4,9 @@
 
 #include <StaticAssert.h>
 #include <so/so_null.h>
+#ifndef SO_NULL_UNIT // so_null.cpp includes it in its own order
 #include <so/so_module_accesser.h>
+#endif
 #include <types.h>
 
 class soParamAccesser : private soNull, public soNullable {

@@ -6,7 +6,11 @@
 
 #include <StaticAssert.h>
 #include <so/area/so_area_instance.h>
+#ifndef SO_NULL_UNIT // so_null.cpp includes it in its own order
 #include <so/area/so_area_enviroment_element_checker_impl.h>
+#endif
+class soAreaEnviromentElementChecker;
+typedef soAreaEnviromentElementChecker soAreaEnvironmentElementChecker;
 #include <so/anim/so_anim_cmd_event_presenter.h>
 #include <so/status/so_status_event_presenter.h>
 #include <so/situation/so_situation_event_presenter.h>
