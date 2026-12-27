@@ -1,13 +1,8 @@
 #pragma once
 
-// Link's owned articles and the mediator that hands them out. Innermost pool is a wnSimple (id 5); outermost is the
-// bow (id 0). The chain is a forward soLineHierarchy (Kirby's pattern) because that is the instance-pool spelling in
-// this REL. The bow has no module-accesser config, so it stays the opaque article; the boomerang, bow arrow and
-// hookshot are the real builders. WN_WEAPON_BUILDER, WN_ARTICLE_NATIVE_BUILDERS and WN_SHARED_ARRAYS_1 are set first,
-// as in ft_kirby.
-// HYPOTHESIS: the second template argument of soLineHierarchy is the unit tag below (the map truncates it). The pool
-// element types, the counts and the indices 5..0 are the ones in the module map. getMediateNum returns 7, not the
-// length of the type list.
+// Link's articles (bow, arrows, boomerang, hookshot, two simple articles for the bombs) and the mediator that hands them out. The
+// pools are chained base first (see include/wn/wn_article_pool.h); slot 6 of the mediator is an item (the bomb), not a pool.
+// HYPOTHESIS: the class names that are not in the type strings of the module.
 
 #include <wn/wn_article_pool.h>
 #include <ft/builder/ft_builder_transition.h>
@@ -51,17 +46,15 @@ WN_STATUS_PROC_VECTOR_ARG_CTOR(9);
 #undef WN_WEAPON_BUILDER
 #undef WN_SHARED_ARRAYS_1
 
-class ftLink;
-
-typedef soKindInfoGeneric<0, 2> ftLinkArticleKindInfo;
-typedef soInstancePoolInfo<wnSimple, 1, wnInstanceHolder, soIntToType<5> > ftLinkSimple5Info;
-typedef soInstancePoolInfo<wnSimple, 1, wnInstanceHolder, soIntToType<4> > ftLinkSimple4Info;
-typedef soInstancePoolInfo<wnLinkHookshot, 1, wnInstanceHolder, soIntToType<3> > ftLinkHookshotInfo;
-typedef soInstancePoolInfo<wnLinkBoomerang, 1, wnInstanceHolder, soIntToType<2> > ftLinkBoomerangInfo;
-typedef soInstancePoolInfo<wnLinkBowArrow, 4, wnInstanceHolder, soIntToType<1> > ftLinkBowArrowInfo;
+// The pools and the mediator under the original's names (RTTI): one soInstancePool level per article id over the kind info of the
+// owner (category 0, the fighter kind).
+typedef soKindInfoGeneric<0, Fighter_Link> ftLinkArticleKindInfo;
 typedef soInstancePoolInfo<wnLinkBow, 1, wnInstanceHolder, soIntToType<0> > ftLinkBowInfo;
-
-// Innermost list entry is the highest id. The full list's first entry is the bow.
+typedef soInstancePoolInfo<wnLinkBowArrow, 4, wnInstanceHolder, soIntToType<1> > ftLinkBowArrowInfo;
+typedef soInstancePoolInfo<wnLinkBoomerang, 1, wnInstanceHolder, soIntToType<2> > ftLinkBoomerangInfo;
+typedef soInstancePoolInfo<wnLinkHookshot, 1, wnInstanceHolder, soIntToType<3> > ftLinkHookshotInfo;
+typedef soInstancePoolInfo<wnSimple, 1, wnInstanceHolder, soIntToType<4> > ftLinkSimple4Info;
+typedef soInstancePoolInfo<wnSimple, 1, wnInstanceHolder, soIntToType<5> > ftLinkSimple5Info;
 typedef soTypeList<ftLinkSimple5Info, soTypeListNullType> ftLinkArticleList5;
 typedef soTypeList<ftLinkSimple4Info, ftLinkArticleList5> ftLinkArticleList4;
 typedef soTypeList<ftLinkHookshotInfo, ftLinkArticleList4> ftLinkArticleList3;
@@ -69,49 +62,32 @@ typedef soTypeList<ftLinkBoomerangInfo, ftLinkArticleList3> ftLinkArticleList2;
 typedef soTypeList<ftLinkBowArrowInfo, ftLinkArticleList2> ftLinkArticleList1;
 typedef soTypeList<ftLinkBowInfo, ftLinkArticleList1> ftLinkArticleList;
 
-// Adapter unit tag so the 3-parameter soLineHierarchy specializes Link's forward article pool chain while keeping
-// soInstancePool<Info, Parent, KindInfo, Index> as the base type.
-template <class Info, class Parent>
-struct ftLinkArticlePoolUnit;
+// The hierarchy below each level and the level itself.
+typedef soLineHierarchy<ftLinkArticleList5, soInstancePool, soInstancePoolRoot, ftLinkArticleKindInfo, 5> ftLinkSimple5Pool;
+typedef soLineHierarchy<ftLinkArticleList4, soInstancePool, soInstancePoolRoot, ftLinkArticleKindInfo, 4> ftLinkSimple4Pool;
+typedef soLineHierarchy<ftLinkArticleList3, soInstancePool, soInstancePoolRoot, ftLinkArticleKindInfo, 3> ftLinkHookshotPool;
+typedef soLineHierarchy<ftLinkArticleList2, soInstancePool, soInstancePoolRoot, ftLinkArticleKindInfo, 2> ftLinkBoomerangPool;
+typedef soLineHierarchy<ftLinkArticleList1, soInstancePool, soInstancePoolRoot, ftLinkArticleKindInfo, 1> ftLinkBowArrowPool;
+typedef soLineHierarchy<ftLinkArticleList, soInstancePool, soInstancePoolRoot, ftLinkArticleKindInfo, 0> ftLinkBowPool;
+typedef soInstancePool<ftLinkBowInfo, ftLinkBowArrowPool, ftLinkArticleKindInfo, 0> ftLinkBowLevel;
+typedef soInstancePool<ftLinkBowArrowInfo, ftLinkBoomerangPool, ftLinkArticleKindInfo, 1> ftLinkBowArrowLevel;
+typedef soInstancePool<ftLinkBoomerangInfo, ftLinkHookshotPool, ftLinkArticleKindInfo, 2> ftLinkBoomerangLevel;
+typedef soInstancePool<ftLinkHookshotInfo, ftLinkSimple4Pool, ftLinkArticleKindInfo, 3> ftLinkHookshotLevel;
+typedef soInstancePool<ftLinkSimple4Info, ftLinkSimple5Pool, ftLinkArticleKindInfo, 4> ftLinkSimple4Level;
+typedef soInstancePool<ftLinkSimple5Info, soInstancePoolRoot, ftLinkArticleKindInfo, 5> ftLinkSimple5Level;
 
-#define FT_LINK_POOL_LEVEL(LIST, INFO, PARENT, INDEX)                                                          \
-    template <>                                                                                                \
-    class soLineHierarchy<LIST, ftLinkArticlePoolUnit, soInstancePoolRoot>                                    \
-        : public soInstancePool<INFO, PARENT, ftLinkArticleKindInfo, INDEX> {                                 \
-        typedef soInstancePool<INFO, PARENT, ftLinkArticleKindInfo, INDEX> Base;                              \
-    public:                                                                                                    \
-        soLineHierarchy(soModuleAccesser* acc) : Base(acc) { }                                                 \
-        ~soLineHierarchy() FT_LINK_POOL_DTOR_ATTR { }                                                          \
-    };
+// The founders of the slots, from the RTTI string.
+class ftLink;
+typedef soArticleMediatorAssignmentInfo<ftLink, soArticleMediatorAssignmentNull> ftLinkArticleAssignment;
+typedef soArticleMediatorAssignmentInfo<ftLink, ftLink> ftLinkArticleAssignment1;
+typedef soTypeList<ftLinkArticleAssignment, soTypeList<ftLinkArticleAssignment1, soTypeList<ftLinkArticleAssignment1,
+    soTypeList<ftLinkArticleAssignment, soTypeList<ftLinkArticleAssignment, soTypeList<ftLinkArticleAssignment,
+    soTypeList<ftLinkArticleAssignment1, soTypeListNullType > > > > > > > ftLinkArticleAssignmentList;
 
-typedef soInstancePoolRoot ftLinkArticlePool5Parent;
-// BYTES: level 4's pool teardown calls the last level's hierarchy teardown, while every upper pool teardown
-// expands the hierarchy teardown of the level below it.
-#define FT_LINK_POOL_DTOR_ATTR __attribute__((never_inline))
-FT_LINK_POOL_LEVEL(ftLinkArticleList5, ftLinkSimple5Info, ftLinkArticlePool5Parent, 5)
-#undef FT_LINK_POOL_DTOR_ATTR
-#define FT_LINK_POOL_DTOR_ATTR
-typedef soLineHierarchy<ftLinkArticleList5, ftLinkArticlePoolUnit, soInstancePoolRoot> ftLinkArticlePool4Parent;
-FT_LINK_POOL_LEVEL(ftLinkArticleList4, ftLinkSimple4Info, ftLinkArticlePool4Parent, 4)
-typedef soLineHierarchy<ftLinkArticleList4, ftLinkArticlePoolUnit, soInstancePoolRoot> ftLinkArticlePool3Parent;
-FT_LINK_POOL_LEVEL(ftLinkArticleList3, ftLinkHookshotInfo, ftLinkArticlePool3Parent, 3)
-typedef soLineHierarchy<ftLinkArticleList3, ftLinkArticlePoolUnit, soInstancePoolRoot> ftLinkArticlePool2Parent;
-FT_LINK_POOL_LEVEL(ftLinkArticleList2, ftLinkBoomerangInfo, ftLinkArticlePool2Parent, 2)
-typedef soLineHierarchy<ftLinkArticleList2, ftLinkArticlePoolUnit, soInstancePoolRoot> ftLinkArticlePool1Parent;
-FT_LINK_POOL_LEVEL(ftLinkArticleList1, ftLinkBowArrowInfo, ftLinkArticlePool1Parent, 1)
-typedef soLineHierarchy<ftLinkArticleList1, ftLinkArticlePoolUnit, soInstancePoolRoot> ftLinkArticlePool0Parent;
-FT_LINK_POOL_LEVEL(ftLinkArticleList, ftLinkBowInfo, ftLinkArticlePool0Parent, 0)
-
-#undef FT_LINK_POOL_LEVEL
-
-typedef soLineHierarchy<ftLinkArticleList, ftLinkArticlePoolUnit, soInstancePoolRoot> ftLinkArticlePools;
-
-// One wnSimple level is the root vptr, the sub-pool vptr, the empty tail and the holder vptr, then the article.
-typedef soInstancePool<ftLinkSimple5Info, soInstancePoolRoot, ftLinkArticleKindInfo, 5> ftLinkSimple5Pool;
-static_assert(sizeof(ftLinkSimple5Pool) == 0x16D8, "Link wnSimple pool level is the wrong size");
-static_assert(sizeof(wnLinkBow) == 0x14E4, "Link bow article is the wrong size");
-static_assert(sizeof(wnLinkBowArrow) == 0x1FD8, "Link bow arrow article is the wrong size");
-static_assert(sizeof(wnSimple) == 0x16C8, "Link wnSimple article is the wrong size");
+// The item of slot 6 (the bomb): its item kind and how many may exist.
+template <int ItemKind, int Num>
+struct soArticleMediatorItemInfo { };
+typedef soTypeList<soArticleMediatorItemInfo<85, 2>, soTypeListNullType> ftLinkArticleItemList;
 
 // HYPOTHESIS: the helper of the generic article mediator that creates an item as an article of a slot (as in ft_snake).
 class BaseItem;
@@ -121,54 +97,49 @@ public:
     static soArticle* castArticle(BaseItem* item);
 };
 
-// HYPOTHESIS: soArticleMediatorImpl<PoolList, Founder>
-template <class PoolList, class Founder>
-class soArticleMediatorImpl : public soArticleMediator {
+template <class PoolList, class AssignmentList, class KindInfo, class Extra>
+class soArticleMediatorImpl;
+
+// BYTES: the form for this article list stays a template, so that its members come out in the template sweep.
+template <class AssignmentList, class KindInfo, class Extra>
+class soArticleMediatorImpl<ftLinkArticleList, AssignmentList, KindInfo, Extra> : public soArticleMediator {
 public:
-    // Public: the slot helpers in ft_link.cpp read the pool chain from the mediator itself.
-    ftLinkArticlePools m_pools;
-    bool m_autoRecycle;
+    // Public: the slot functions (wnArticleSlot*, wn/wn_article_pool.h) read the pool chain, and MWCC does not take
+    // WN_ARTICLE_SLOT_FRIENDS in a class template.
+    ftLinkBowPool m_pools;
+private:
+    u8 m_autoRecycle;
+public:
     soArticleMediatorImpl(soModuleAccesser* acc) : soArticleMediator(acc), m_pools(acc), m_autoRecycle(false) { }
-    virtual ~soArticleMediatorImpl();
+    virtual ~soArticleMediatorImpl() { }
+    // Declared in the order of their code (the vtable order comes from the bases).
+    // BYTES, link order: member templates; MWCC emits the pools' weak lookups innermost level first through them.
+    template <class Pool>
+    bool isGeneratableSlot(const soIntToType<0>& slot, const soIntToType<0>& level) {
+        return wnArticleSlotIsGeneratable<Pool>(this, slot, level);
+    }
+    template <class Pool>
+    s32 getActiveNumSlot(const soIntToType<0>& slot, const soIntToType<0>& level) {
+        return wnArticleSlotActiveNum<Pool, wnArticleSlotCounter>(this, slot, level);
+    }
+    template <class W>
+    bool shootSlot(soArticle* article, const soIntToType<0>& slot, const soIntToType<0>& level) {
+        return wnArticleSlotShoot<W>(article, slot, level);
+    }
     virtual soArticle* generate(s32 articleId, soModuleAccesser* acc);
+    virtual bool isGeneratable(soModuleAccesser* acc, s32 articleId);
+    virtual s32 getActiveNum(soModuleAccesser* acc, s32 articleId);
+    virtual s32 getGenerateMaxNum(s32 articleId);
     virtual bool shoot(soModuleAccesser* acc, soArticle* article);
+    virtual void deactivate();
     virtual s32 getMediateNum();
     virtual void setAutoRecycle(bool enabled);
-    virtual void deactivate();
-    virtual s32 getGenerateMaxNum(s32 articleId);
-    virtual s32 getActiveNum(soModuleAccesser* acc, s32 articleId);
-    virtual bool isGeneratable(soModuleAccesser* acc, s32 articleId);
-    ftLinkArticlePools& getPools() { return m_pools; }
 };
-typedef soArticleMediatorImpl<ftLinkArticleList, ftLink> ftLinkArticleMediator;
+typedef soArticleMediatorImpl<ftLinkArticleList, ftLinkArticleAssignmentList, ftLinkArticleKindInfo, ftLinkArticleItemList>
+    ftLinkArticleMediator;
 
-// HYPOTHESIS: selected mediator wrapper. No vptr of its own: the mediator's two bases start at the front of it.
-template <class Mediator>
-class soSelectInstanceHolder<Mediator, soArticleMediatorNull> {
-    Mediator m_mediator;
-public:
-    soSelectInstanceHolder(soModuleAccesser* acc) : m_mediator(acc) { }
-    ~soSelectInstanceHolder();
-    soArticleMediator* getMediator() { return &m_mediator; }
-};
-
-// HYPOTHESIS: soGenerateArticleManageModuleBuilder<Mediator, N>. The article arrays have room for 5.
-template <class Mediator, int N>
-class soGenerateArticleManageModuleBuilder {
-    soArrayVector<soArticle*, N> m_articles;
-    soArrayVector<soArticleEventObserver, N> m_observers;
-    soSelectInstanceHolder<Mediator, soArticleMediatorNull> m_mediator;
-    soGenerateArticleManageModuleImpl m_module;
-public:
-    soGenerateArticleManageModuleBuilder(soModuleAccesser* acc);
-    ~soGenerateArticleManageModuleBuilder();
-    void* getModule() { return &m_module; }
-    soArticleMediator* getMediator() { return m_mediator.getMediator(); }
-};
-
+// The lists of the module live in sora_melee (only declared here).
 FT_DOL_ARRAY_VECTOR(soArticle*, 5);
 
-typedef soGenerateArticleManageModuleBuilder<ftLinkArticleMediator, 5> ftLinkArticleManageModuleBuilder;
-static_assert(sizeof(soArrayVector<soArticle*, 5>) == 0x20, "Link article pointer array is the wrong size");
-static_assert(sizeof(soArrayVector<soArticleEventObserver, 5>) == 0x5C, "Link article observer array is the wrong size");
+typedef wnArticleManageModuleBuilder<ftLinkArticleMediator, 5> ftLinkArticleManageModuleBuilder;
 static_assert(sizeof(ftLinkArticleManageModuleBuilder) == 0x11CA8, "Link article manage builder layout is wrong");
