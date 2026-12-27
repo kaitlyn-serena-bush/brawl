@@ -64,7 +64,7 @@ extern "C" void fn_1_3D2D8() {
     if (!g_stLoaderManager) return;
     for (int i = 0; i < MAX_PLAYERS; i++) {
         stLoaderPlayer* p = g_stLoaderManager->m_loaderPlayers[i];
-        if (p) p->_0x54[1] = 0;
+        if (p) p->m_55 = 0;
     }
 }
 }
@@ -90,7 +90,7 @@ extern "C" void fn_1_3D3EC() {
     for (int i = 0; i < MAX_PLAYERS; i++) {
         stLoaderPlayer* p = g_stLoaderManager->m_loaderPlayers[i];
         if (p && g_GameGlobal->m_modeMelee->m_playersInitData[i].m_state == 1) {
-            p->_0x54[1] = 0;
+            p->m_55 = 0;
         }
     }
 }

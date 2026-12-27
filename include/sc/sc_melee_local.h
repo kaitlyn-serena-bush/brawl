@@ -15,7 +15,6 @@
 
 // sora_melee: a member of stLoaderPlayer and the maker of the stage event work of the edit stage.
 // TODO: clean up - name them.
-extern "C" void fn_27_23BB10(stLoaderPlayer* loader);
 extern "C" void* fn_27_27CBE0();
 
 // The melee mode the scenes copy from GameGlobal (the copy is a static of sc_melee.cpp).

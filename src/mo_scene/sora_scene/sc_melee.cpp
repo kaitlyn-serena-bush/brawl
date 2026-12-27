@@ -224,7 +224,6 @@ extern "C" void fn_800D9558(muWifiInterfaceTask* task);
 
 // sora_melee: the event work of the replays, helpers of the player loader, the rule and the debug operators.
 extern "C" mlFtEvent* fn_27_27EB3C();
-extern "C" void fn_27_23E34C(stLoaderPlayer* loader);
 extern "C" void fn_27_24BFA4(gmResultInfo* result);
 extern "C" void fn_27_24DD38(gmResultInfo* result);
 extern "C" bool fn_27_2544C8(void* noContest);
@@ -369,10 +368,10 @@ void scMelee::start() {
             m_loaderPlayers[i]->m_mode = stLoaderPlayer::Mode_Entry;
         }
         if (m_loaderPlayers[i] != NULL) {
-            m_loaderPlayers[i]->m_58 = 0;
+            m_loaderPlayers[i]->m_adventureUnitKind = 0;
         }
         if (m_loaderPlayers[i] != NULL) {
-            fn_27_23BB10(m_loaderPlayers[i]);
+            m_loaderPlayers[i]->fn_27_23BB10();
         }
         if (m_loaderPlayers[i] != NULL) {
             m_loaderPlayers[i]->m_5d_7 = false;
@@ -481,7 +480,7 @@ void scMelee::start() {
             m_stageEvent->m_operatorInfo = m_operatorInfo;
         }
         if (m_loaderPlayers[1] != NULL) {
-            m_loaderPlayers[1]->m_58 = 1;
+            m_loaderPlayers[1]->m_adventureUnitKind = 1;
         }
         m_operatorAppearanceHelper = new (Heaps::System) stOperatorAppearanceHelper();
         if (m_operatorAppearanceHelper != NULL) {
@@ -1793,7 +1792,7 @@ s32 scMelee::process() {
                             }
                             for (int i = 0; i < MAX_PLAYERS; i++) {
                                 if (m_loaderPlayers[i] != NULL) {
-                                    fn_27_23E34C(m_loaderPlayers[i]);
+                                    m_loaderPlayers[i]->removeInfoEntity();
                                 }
                             }
                             if (g_IfMngr != NULL) {
@@ -1854,7 +1853,7 @@ s32 scMelee::process() {
                 if (!isEnd) {
                     for (int i = 0; i < MAX_PLAYERS; i++) {
                         if (m_loaderPlayers[i] != NULL) {
-                            fn_27_23E34C(m_loaderPlayers[i]);
+                            m_loaderPlayers[i]->removeInfoEntity();
                         }
                     }
                     if (g_IfMngr != NULL) {
@@ -1935,10 +1934,10 @@ s32 scMelee::process() {
         for (m_unkD0 = 0; m_unkD0 < m_unkD1; m_unkD0++) {
             if (m_loaderPlayers[m_unkD0] != NULL) {
                 m_loaderPlayers[m_unkD0]->m_mode = 5;
-                if (m_loaderPlayers[m_unkD0]->checkPokemonTrainer()) {
-                    fn_27_23BB10(m_loaderPlayers[m_unkD0]);
+                if (m_loaderPlayers[m_unkD0]->requestResetNoContinueFigther()) {
+                    m_loaderPlayers[m_unkD0]->fn_27_23BB10();
                 } else {
-                    m_loaderPlayers[m_unkD0]->advanceLoadedState();
+                    m_loaderPlayers[m_unkD0]->reloadSuddendeathFigther();
                 }
                 m_handle0 = scMeleeHandle(1, 0x9B0);
                 goto wait;

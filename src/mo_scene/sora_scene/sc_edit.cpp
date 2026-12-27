@@ -75,10 +75,10 @@ void scEdit::start() {
             static_cast<stLoaderPlayer*>(m_loaderPlayers[i])->m_mode = stLoaderPlayer::Mode_Appear;
         }
         if (m_loaderPlayers[i] != NULL) {
-            static_cast<stLoaderPlayer*>(m_loaderPlayers[i])->_0x58[0] = 0;
+            static_cast<stLoaderPlayer*>(m_loaderPlayers[i])->m_adventureUnitKind = 0;
         }
         if (m_loaderPlayers[i] != NULL) {
-            fn_27_23BB10(static_cast<stLoaderPlayer*>(m_loaderPlayers[i]));
+            static_cast<stLoaderPlayer*>(m_loaderPlayers[i])->fn_27_23BB10();
         }
         if (m_loaderPlayers[i] != NULL) {
             reinterpret_cast<scLoaderPlayerFlags*>(m_loaderPlayers[i])->m_unk5D_b7 = 0;

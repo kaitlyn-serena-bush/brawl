@@ -266,7 +266,7 @@ void sqSingleAllstar::setNext() {
                 color = entry->m_costumeId;
                 int selchk = exchangeGmCharacterKind2MuSelchkind__6muMenuFi(entry->m_characterKind);
                 player->m_colorFileNo = selchk == Selch_SelectNone ? 0 : getFighterColorFileNo__6muMenuFii(selchk, color);
-                g_stLoaderManager->m_loaderPlayers[m_numPlayers + i]->_0x54[1] = 0;
+                g_stLoaderManager->m_loaderPlayers[m_numPlayers + i]->m_55 = 0;
             }
             scene = static_cast<scGameover*>(lbl_1_bss_1A40->searchScene("scGameover"));
             score = result->m_playersResultInfo[0].m_unk23C;
@@ -351,7 +351,7 @@ void sqSingleAllstar::setNext() {
             for (int i = m_numPlayers; i < 4; i++) {
                 stLoaderPlayer* player = g_stLoaderManager->m_loaderPlayers[i];
                 if (player != NULL) {
-                    player->_0x5b[2] |= 8;
+                    player->m_5d_3 = true;
                 }
             }
             setupRestingPlace();
@@ -368,7 +368,7 @@ void sqSingleAllstar::setNext() {
             for (int i = m_numPlayers; i < 4; i++) {
                 stLoaderPlayer* player = g_stLoaderManager->m_loaderPlayers[i];
                 if (player != NULL) {
-                    player->_0x5b[2] &= ~8;
+                    player->m_5d_3 = false;
                 }
             }
             switch (lbl_1_bss_1A40->unk1) {

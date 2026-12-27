@@ -17,36 +17,29 @@ public:
     u32 m_playerId;
     int m_entryId;
     int m_slotId;
-    char _0x54[2];
-    u8 m_56;
+    char _0x54;
+    u8 m_55; // HYPOTHESIS: the fighter number of the last entry (removeEntity stores the same value here and in m_56)
+    u8 m_56; // the fighter number that addSlot loads (a Pokemon Trainer has several)
     u8 m_mode; // a Mode; a plain byte: the native code reads it with lbz
-#ifdef SC_MELEE_FULL
-    u8 m_58;
+    u8 m_adventureUnitKind; // 0x58: handed to ftOwner::setAdventureUnitKind
     char _0x59;
-#else
-    char _0x58[2];
-#endif
     u8 m_characterKind; // a gmCharacterKind; a plain byte: the native code reads it with lbz
-#ifdef SC_MELEE_FULL
-    u8 m_colorFileNo; // 0x5B: a plain byte like m_characterKind
-    char _0x5c;
-    bool m_5d_7 : 1; // 0x5D
-    bool m_5d_6 : 1; // HYPOTHESIS: scMelee::start sets it, process clears it for the players of other consoles
-    bool m_5d_5 : 1;
-    bool m_5d_4 : 1;
-    bool m_5d_3 : 1;
-    bool m_5d_2 : 1;
+    u8 m_colorFileNo; // 0x5B: the colour file that was loaded (0x80: spy cloak)
+    u8 m_entryColorFileNo; // 0x5C: the colour file the entry was made with
+    // 0x5D. HYPOTHESIS: the meanings, from the loader's own use.
+    bool m_5d_7 : 1; // the stickers of the player count
+    bool m_5d_6 : 1; // the items that the fighter collected are recorded when it is removed; off for other consoles' players
+    bool m_5d_5 : 1; // processBegin does nothing
+    bool m_5d_4 : 1; // the Pokemon Trainer's Pokemon need no slot of their own
+    bool m_5d_3 : 1; // there is no fighter to load: isLoad and isEntry are true at once
+    bool m_5d_2 : 1; // set and cleared opposite to m_5d_3
     bool m_5d_1 : 1;
     bool m_5d_0 : 1;
     char _0x5e[2];
-#else
-    char _0x5b[5];
-#endif
 
     // HYPOTHESIS: the player id type follows m_playerId.
     stLoaderPlayer(u32 playerId);
     void entryEntityResult();
-    void fn_27_23BC0C(); // placeholder name: makes the ftManager entry and sets up its owner
 
     virtual void processBegin();
     virtual ~stLoaderPlayer();
@@ -65,9 +58,16 @@ public:
     virtual void unlockEntity();
     virtual bool isEntry();
     virtual gmPlayerInitData* getWatchPlayerInitData();
-    // TODO: clean up - placeholder names for the non-virtual helpers.
-    void advanceLoadedState();  // sora_melee 0x23E710
-    bool checkPokemonTrainer(); // sora_melee 0x23E728
-    bool isLoading();           // sora_melee 0x23E798
+
+    // The names are the map's, except for fn_27_23BB10.
+    void descEntry(); // makes the ftManager entry and sets up its owner
+    void removeInfoEntity();
+    void removeEntityResult();
+    void reloadSuddendeathFigther(); // the original's spelling
+    bool isLoadOnAll();
+    static float calcFighterLR(gmGlobalModeMelee* melee, u32 playerId);
+    void fn_27_23BB10(); // placeholder name: reloads the fighter if the player picked another one
+    bool requestResetNoContinueFigther(); // true for a Pokemon Trainer, whose first Pokemon comes back
+    bool isSubLoaded();                   // the loader is at work
 };
 static_assert(sizeof(stLoaderPlayer) == 0x60, "Class is wrong size!");

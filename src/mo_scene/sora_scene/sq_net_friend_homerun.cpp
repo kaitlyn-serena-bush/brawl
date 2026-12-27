@@ -245,12 +245,12 @@ extern "C" void fn_1_39BB0(char*) {
             }
             if (name[0] == 0) player->m_0x1C_5 = 0;
             else player->m_0x1C_5 = 1;
-            if (g_stLoaderManager->m_loaderPlayers[i]) g_stLoaderManager->m_loaderPlayers[i]->_0x5b[2] |= 4;
-            if (g_stLoaderManager->m_loaderPlayers[i]) g_stLoaderManager->m_loaderPlayers[i]->_0x5b[2] &= ~8;
+            if (g_stLoaderManager->m_loaderPlayers[i]) g_stLoaderManager->m_loaderPlayers[i]->m_5d_2 = true;
+            if (g_stLoaderManager->m_loaderPlayers[i]) g_stLoaderManager->m_loaderPlayers[i]->m_5d_3 = false;
         } else {
             player->m_state = 3;
-            if (g_stLoaderManager->m_loaderPlayers[i]) g_stLoaderManager->m_loaderPlayers[i]->_0x5b[2] &= ~4;
-            if (g_stLoaderManager->m_loaderPlayers[i]) g_stLoaderManager->m_loaderPlayers[i]->_0x5b[2] |= 8;
+            if (g_stLoaderManager->m_loaderPlayers[i]) g_stLoaderManager->m_loaderPlayers[i]->m_5d_2 = false;
+            if (g_stLoaderManager->m_loaderPlayers[i]) g_stLoaderManager->m_loaderPlayers[i]->m_5d_3 = true;
         }
     }
     fn_8010F960(init.m_stageKind, &init.m_subStageKind, &init.unk54, 0);

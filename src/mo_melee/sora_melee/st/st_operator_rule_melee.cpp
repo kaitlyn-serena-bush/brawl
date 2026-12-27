@@ -1747,7 +1747,6 @@ struct Self {
     char pad4[0x1e1-0x1cc]; unsigned char flag;
     char pad5[0x1ec-0x1e2]; int cnt[7];
 };
-extern "C" void fn_27_23E34C(stLoaderPlayer*);
 extern "C" void fn_27_24CA7C(Self*, int);
 
 extern "C" int fn_27_24C91C(Self* s) {
@@ -1767,7 +1766,7 @@ extern "C" int fn_27_24C91C(Self* s) {
                             d->m_state = 3;
                             s->v140[i] += s->cnt[i] + 0x3c;
                         }
-                    } else fn_27_23E34C(o);
+                    } else o->removeInfoEntity();
                 }
             }
         }

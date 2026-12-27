@@ -14,7 +14,6 @@
 #include <types.h>
 
 // HYPOTHESIS: the facing direction of a player at the start of the match (sora_melee; it has no name in the symbols).
-extern "C" float fn_27_23E890(gmGlobalModeMelee* melee, u32 playerNo);
 
 // [0, max) random float
 static inline float randf(float max) {
@@ -476,7 +475,7 @@ void stOperatorAppearanceFighter::startAppearance() {
             gmPlayerInitData* player = &melee->m_playersInitData[i];
             Vec3f pos;
             g_Stage->getFighterStartPos(&pos, player->m_startPointIdx);
-            float lr = fn_27_23E890(g_GameGlobal->m_modeMelee, i);
+            float lr = stLoaderPlayer::calcFighterLR(g_GameGlobal->m_modeMelee, i);
             g_ftManager->getCameraRange(player->m_characterKind, lr, player->m_scale, &pos, &ranges[num].m_left, &rangePos[num]);
             num++;
         }

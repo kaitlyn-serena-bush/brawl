@@ -17,7 +17,6 @@ stOperatorRuleTargetBreak::~stOperatorRuleTargetBreak() { }
 // (main) and the text "collection[%d] add Kind %d Variation %d\n" that the units of the module share.
 extern "C" void fn_27_2498DC(stOperatorRuleMelee* rule);
 extern "C" u16 fn_80051844(u8 kind);
-extern const char lbl_27_data_4D330[];
 
 inline void stOperatorRuleTargetBreak::addEntryPlayer(int player) {
     if (m_condition->m_playersInitData[player].m_state != 3) {
@@ -125,17 +124,6 @@ void stOperatorRuleTargetBreak::calcScore() {
             player->m_unk248 = m_brokenTargetCount;
             player->m_unk24C = m_leftTime;
         }
-    }
-}
-
-// Writes an item that the player won down in the collection of the game.
-static inline void addCollection(int itemKind, u16 variation) {
-    gmStageData::ItemCollection* collection = &g_GameGlobal->m_stageData->m_itemCollection;
-    if (collection->m_num < 0x100) {
-        collection->m_kinds[collection->m_num] = itemKind;
-        collection->m_variations[collection->m_num] = variation;
-        OSReport(lbl_27_data_4D330, collection->m_num, itemKind, variation);
-        collection->m_num++;
     }
 }
 
@@ -272,9 +260,9 @@ void stOperatorRuleTargetBreak::calcHighScore() {
         const u16 coins[5] = {40, 60, 80, 100, 120};
         if (100.0f * randf() > 5.0f) {
             if (100.0f * randf() > 20.0f) {
-                addCollection(0xF, coins[m_level]);
+                g_GameGlobal->m_stageData->m_itemCollections[0].add(0xF, coins[m_level]);
             } else {
-                addCollection(0x33, fn_80051844(m_level));
+                g_GameGlobal->m_stageData->m_itemCollections[0].add(0x33, fn_80051844(m_level));
                 m_0xDE = true;
             }
         }

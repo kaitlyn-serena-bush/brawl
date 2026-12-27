@@ -66,7 +66,6 @@ extern gfBootItemArchive* lbl_8059FFB8;
 
 // sora_melee: a helper of stLoaderPlayer without a name yet.
 // TODO: clean up - name it.
-extern "C" bool fn_27_23EB6C(stLoaderPlayer* loader);
 extern "C" bool fn_1_385C(bool wait);
 extern "C" u32 fn_1_3C68(scResourceLoader* loader, int heap, const char* path, gfArchive* archive, int size);
 
@@ -153,7 +152,7 @@ s32 scMemoryChange::process() {
                 if (g_stLoaderManager != NULL) {
                     for (int i = 0; i < 7; i++) {
                         if (g_stLoaderManager->m_loaderPlayers[i] != NULL) {
-                            g_stLoaderManager->m_loaderPlayers[i]->_0x54[1] = 0;
+                            g_stLoaderManager->m_loaderPlayers[i]->m_55 = 0;
                         }
                     }
                 }
@@ -216,7 +215,7 @@ s32 scMemoryChange::process() {
         }
         for (m_unk12 = 0; m_unk12 < 7; m_unk12++) {
             if (g_stLoaderManager->m_loaderPlayers[m_unk12] != NULL && !g_stLoaderManager->m_loaderPlayers[m_unk12]->isEmpty()) {
-                while (g_stLoaderManager->m_loaderPlayers[m_unk12]->isLoading() == true) {
+                while (g_stLoaderManager->m_loaderPlayers[m_unk12]->isSubLoaded() == true) {
                     m_handle0 = scMeleeHandle(1, 0x15B);
                     goto wait;
                 case 0x15B:;
@@ -1098,7 +1097,7 @@ s32 scMemoryChange::process() {
                 g_stLoaderManager->m_loaderPlayers[i]->requestOnce();
             }
             if (g_stLoaderManager->m_loaderPlayers[i] != NULL) {
-                g_stLoaderManager->m_loaderPlayers[i]->checkPokemonTrainer();
+                g_stLoaderManager->m_loaderPlayers[i]->requestResetNoContinueFigther();
             }
             if (g_stLoaderManager->m_loaderPlayers[i] != NULL) {
                 g_stLoaderManager->m_loaderPlayers[i]->m_5d_5 = false;
@@ -1262,7 +1261,7 @@ void scMemoryChange::requestPreloadCharacter(int index, u32 kind, u32 color) {
             g_stLoaderManager->m_loaderPlayers[index]->m_mode = stLoaderPlayer::Mode_Entry;
         }
         if (g_stLoaderManager->m_loaderPlayers[index] != NULL) {
-            fn_27_23BB10(g_stLoaderManager->m_loaderPlayers[index]);
+            g_stLoaderManager->m_loaderPlayers[index]->fn_27_23BB10();
         }
     }
 }
@@ -1277,7 +1276,7 @@ extern "C" bool fn_1_385C(bool wait) {
                         return false;
                     }
                 } else {
-                    if (!fn_27_23EB6C(g_stLoaderManager->m_loaderPlayers[i])) {
+                    if (!g_stLoaderManager->m_loaderPlayers[i]->isLoadOnAll()) {
                         return false;
                     }
                 }

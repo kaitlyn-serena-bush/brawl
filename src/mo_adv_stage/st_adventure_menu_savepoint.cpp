@@ -339,14 +339,14 @@ void stAdventureMenuSavepoint::updateCharaSelPhase() {
         } else {
             if (kinds[0] != m_unk54.m_gmKind[0]) {
                 g_stLoaderManager->m_loaderPlayers[0]->removeEntity();
-                g_stLoaderManager->m_loaderPlayers[0]->_0x54[1] = 0;
+                g_stLoaderManager->m_loaderPlayers[0]->m_55 = 0;
                 player0->m_characterKind = m_unk54.m_gmKind[0];
                 player0->m_0x20 = 0;
                 player0->m_startDamage = 0;
             }
             if (isTwoPlayer && kinds[1] != m_unk54.m_gmKind2) {
                 g_stLoaderManager->m_loaderPlayers[1]->removeEntity();
-                g_stLoaderManager->m_loaderPlayers[1]->_0x54[1] = 0;
+                g_stLoaderManager->m_loaderPlayers[1]->m_55 = 0;
                 player1->m_characterKind = m_unk54.m_gmKind2;
                 player1->m_0x20 = 0;
                 player1->m_startDamage = 0;

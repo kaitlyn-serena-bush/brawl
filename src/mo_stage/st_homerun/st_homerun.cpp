@@ -1473,13 +1473,7 @@ void stHomerun::entryFigure(u32 instanceId, int itemKind, int variation) {
     } else if (instanceId == m_figureId[2]) {
         m_figureId[2] = 0;
     }
-    gmStageData::ItemCollection* collection = &g_GameGlobal->m_stageData->m_itemCollection;
-    if (collection->m_num < 0x100) {
-        collection->m_kinds[collection->m_num] = itemKind;
-        collection->m_variations[collection->m_num] = variation;
-        OSReport("collection[%d] add Kind %d Variation %d\n", collection->m_num, (u8)itemKind, (u16)variation);
-        collection->m_num++;
-    }
+    g_GameGlobal->m_stageData->m_itemCollections[0].add(itemKind, variation);
     g_sndSystem->playSE(snd_se_Homerun_figure_get, 0, 0, 0, -1);
 }
 

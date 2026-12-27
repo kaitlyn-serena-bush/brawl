@@ -136,7 +136,7 @@ void scVsResult::start() {
             static_cast<stLoaderPlayer*>(m_loaderPlayers[i])->m_mode = stLoaderPlayer::Mode_Result;
         }
         if (m_loaderPlayers[i] != NULL) {
-            fn_27_23BB10(static_cast<stLoaderPlayer*>(m_loaderPlayers[i]));
+            static_cast<stLoaderPlayer*>(m_loaderPlayers[i])->fn_27_23BB10();
         }
     }
     stOperatorInfo* info = m_operatorInfo;
