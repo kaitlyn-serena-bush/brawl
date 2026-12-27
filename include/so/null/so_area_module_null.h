@@ -17,7 +17,7 @@ public:
     virtual void setup(soSet<soAreaData>*) { }
     virtual void addArea(soSet<soAreaData>*) { }
     virtual void setWhole(bool) { }
-    virtual gfArea::Group getGroup(u32 index) { return static_cast<gfArea::Group>(0); }
+    virtual u8 getGroup(u32 index) { return 0; }
     virtual void enableArea(int, bool, int) { }
     virtual bool isEnableArea(int) { return false; }
     virtual void resetArea(int) { }

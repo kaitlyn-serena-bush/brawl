@@ -1388,7 +1388,7 @@ bool emAreaModuleImpl::checkWaterArea(u32 areaId) {
     }
     // HYPOTHESIS: group 13 is the water area of the enemies (called without the virtual dispatch, as in the original;
     // the result is compared as a byte, the soAreaData field).
-    if ((u8)soAreaModuleImpl::getGroup(areaId) != 13) {
+    if (soAreaModuleImpl::getGroup(areaId) != 13) {
         return false;
     }
     for (int i = 0; i < logNum; i++) {

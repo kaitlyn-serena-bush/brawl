@@ -82,7 +82,7 @@ public:
     virtual void setup(soSet<soAreaData>*) SO_INTERFACE_PURE;
     virtual void addArea(soSet<soAreaData>*) SO_INTERFACE_PURE;
     virtual void setWhole(bool) SO_INTERFACE_PURE;
-    virtual gfArea::Group getGroup(u32 index) SO_INTERFACE_PURE;
+    virtual u8 getGroup(u32 index) SO_INTERFACE_PURE;
 #ifdef SO_TERRITORY_MODULE_IMPL_UNIT
     // BYTES: setEnable forwards its int flag unchanged through this slot.
     virtual void enableArea(int, int, int) SO_INTERFACE_PURE;
@@ -151,7 +151,7 @@ public:
     virtual void setup(soSet<soAreaData>*);
     virtual void addArea(soSet<soAreaData>*);
     virtual void setWhole(bool);
-    virtual gfArea::Group getGroup(u32 index);
+    virtual u8 getGroup(u32 index);
     virtual void enableArea(int, bool, int);
     virtual bool isEnableArea(int);
     virtual void resetArea(int);
@@ -186,6 +186,10 @@ public:
     virtual bool isObserv(char unk1);
     virtual void notifyEventChangeSituation(SituationKind kind, SituationKind prevKind, soModuleAccesser* moduleAccesser);
 
+#ifdef SO_AREA_MODULE_IMPL_FULL
+    // HYPOTHESIS: name; gives every area the team of the first one. Inlined into addArea.
+    void unifyAreaTeam();
+#endif
     // HYPOTHESIS: parameter and return types from the callee's register use.
     s32 getContactLogCount();
     soAreaContactLog* getContactLog(s32 index);
