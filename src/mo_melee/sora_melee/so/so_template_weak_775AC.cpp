@@ -24,7 +24,7 @@
 #include <so/turn/so_turn_module.h>
 #include <types.h>
 
-int soTransitionTerm::checkEstablish(soModuleAccesser* accesserIn, u32* returnWord, void* generalTermCache) {
+u32 soTransitionTerm::checkEstablish(soModuleAccesser* accesserIn, u32* returnWord, void* generalTermCache) {
     soGeneralTermDecideModule* module =
         static_cast<soGeneralTermDecideModule*>(accesserIn->m_enumerationStart->m_generalTermDecideModule);
     s16 idx = m_generalTermIndex;

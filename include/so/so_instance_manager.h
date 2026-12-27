@@ -454,12 +454,81 @@ public:
     // Starts at 0x8, because there are 2 vtables.
     soArray<soInstanceUnitFullProperty<T> >* m_array;
 
+#ifdef SO_TRANSITION_TERM_GROUP_UNIT
+    s32 searchIndex(s32 id) const {
+        for (s32 i = 0; i < m_array->size(); i++) {
+            soInstanceUnitFullProperty<T> unit = m_array->at(i);
+            if (id == unit.m_id)
+                return i;
+        }
+        return -1;
+    }
+
+    soInstanceManagerFullPropertyEccentric(soArray<soInstanceUnitFullProperty<T> >* array) : m_array(array) { }
+    // The index of the first unit with a lower priority than the given one (a negative priority is the lowest).
+    s32 searchInsertIndex(s32 priority) const {
+        if (priority <= -1)
+            return m_array->size();
+        for (s32 i = 0; i < m_array->size(); i++) {
+            s32 current = m_array->at(i).m_10;
+            if (current <= -1)
+                return i;
+            if (current > priority)
+                return i;
+        }
+        return m_array->size();
+    }
+
+    s32 add(T& elm, s32 id, soAttributeFlag attr, s32 priority) {
+        if (id > -1) {
+            if (searchIndex(id) >= 0)
+                return -1;
+        }
+        if (id <= -1)
+            id = -1;
+        if (m_array->isEmpty() == true) {
+            m_array->push(soInstanceUnitFullProperty<T>(elm, id, attr, priority));
+            return id;
+        }
+        s32 idx = m_array->size();
+        if (priority >= 0) {
+            idx = searchInsertIndex(priority);
+            if (idx < 0)
+                return -1;
+        }
+        m_array->insert(idx, soInstanceUnitFullProperty<T>(elm, id, attr, priority));
+        return id;
+    }
+
+    virtual void getAttributeArray(soAttributeFlag mask, soArray<T*>& arr) {
+        for (s32 i = 0; i < m_array->size(); i++) {
+            soInstanceUnitFullProperty<T> unit = m_array->at(i);
+            soAttributeFlag flag = unit.getAttribute();
+            if (flag.m_mask & mask.m_mask) {
+                T* elm = &unit.m_element;
+                arr.push(elm);
+            }
+        }
+    }
+
+    virtual soAttributeFlag getAttribute(s32 id) const {
+        if (searchIndex(id) < 0)
+            return soAttributeFlag();
+        s32 idx = searchIndex(id);
+        if (idx < 0)
+            return soAttributeFlag();
+        return m_array->at(idx).getAttribute();
+    }
+
+    virtual void getPriorityArray(soArray<T*>& arr) {
+        for (s32 i = 0; i < m_array->size(); i++) {
+            T* elm = &m_array->at(i).m_element;
+            arr.push(elm);
+        }
+    }
+#else
     virtual void getPriorityArray(soArray<T*>& arr);
     virtual void getAttributeArray(soAttributeFlag mask, soArray<T*>& arr);
     virtual soAttributeFlag getAttribute(s32) const;
-#ifdef SO_TRANSITION_TERM_GROUP_UNIT
-    // Out-of-line in the term group unit (fn_27_AB900): the term group adds its terms through it.
-    s32 add(T& elm, s32 id, soAttributeFlag attr, s16 p4);
-    s32 unkFindIndex(s32 priority);
 #endif
 };

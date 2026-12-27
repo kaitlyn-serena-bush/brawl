@@ -150,11 +150,17 @@ public:
     soTransitionTerm() : m_flags(1), m_targetKind(0), m_generalTermIndex(-1) { }
     u8 m_flags : 1;
     u8 : 7;
+#elif defined(SO_TRANSITION_TERM_GROUP_UNIT)
+    soEnable m_enable; // the first bit of m_flags
 #else
     u8 m_flags;
     u8 _pad01;
 #endif
+#ifdef SO_TRANSITION_TERM_GROUP_UNIT
+    s16 m_targetKind;
+#else
     u16 m_targetKind;
+#endif
     s16 m_generalTermIndex;
 #ifndef SO_MOTION_MODULE_IMPL_UNIT // six bytes: the locals of the motion module sit at 4-byte offsets
     u8 _pad06[2];
@@ -169,7 +175,7 @@ public:
 
     // Checks if term currently has all of its soGeneralTerms satisfied.
     // HYPOTHESIS: the cache parameter is mangled as void* (checkEstablish__16soTransitionTermFP16soModuleAccesserPUlPv).
-    int checkEstablish(soModuleAccesser* accesserIn, u32* returnWord, void* generalTermCache);
+    u32 checkEstablish(soModuleAccesser* accesserIn, u32* returnWord, void* generalTermCache);
     void addGeneralTerm(soGeneralTerm* termIn);
     void clearGeneralTerm();
 };
@@ -210,6 +216,11 @@ public:
     void addGeneralTermLastTerm(soGeneralTerm termIn);
     void enableTerm(int unitId);
     void unableTerm(int unitId);
+#ifdef SO_TRANSITION_TERM_GROUP_UNIT
+    // HYPOTHESIS: names; both are expanded in their two callers.
+    void addGeneralTermSub(int unitID, soGeneralTerm* term);
+    void clearTransitionTermAllSub();
+#endif
     void clearTransitionTermAll();
     void enableTermAll();
     void unableTermAll();
