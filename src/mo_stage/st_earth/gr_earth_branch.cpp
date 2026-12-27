@@ -1,13 +1,14 @@
+// The branch walks the lines of a joint by their index.
+#define GR_COLL_LINE_MATERIAL_BYTE
+#define GR_COLL_LINE_NO_PAD
 #include <gr/gr_calc_world_callback.h>
 #include <memory.h>
 #include <nw4r/g3d/g3d_scnmdl.h>
 #include <nw4r/math/math_triangular.h>
+#include <st/stage.h>
 #include <types.h>
 
 #include <st_earth/gr_earth.h>
-
-// sora_melee's constant of the speed of the game (1.0 at 60 frames in a second)
-extern "C" float lbl_27_data_547E0;
 
 grEarthBranch::grEarthBranch(const char* taskName) : grEarth(taskName) {
     m_node[0] = 0;
@@ -174,36 +175,41 @@ void grEarthBranch::receiveCollMsg_Landing(grCollStatus* collStatus, grCollision
             m_pos[i].m_z = 0.0f;
             m_phase[i] = 0.0f;
         }
+        Vec3f nodePos[5];
         Vec2f fighterPos;
         collStatus->getPos(&fighterPos);
-        Vec3f nodePos[5];
-        for (int i = 0; i < 5; i++) {
-            getNodePosition(&nodePos[i], 0, m_node[i]);
-        }
-        u32 nearest = 0xFFFFFFFF;
+        getNodePosition(&nodePos[0], 0, m_node[0]);
+        getNodePosition(&nodePos[1], 0, m_node[1]);
+        getNodePosition(&nodePos[2], 0, m_node[2]);
+        getNodePosition(&nodePos[3], 0, m_node[3]);
+        getNodePosition(&nodePos[4], 0, m_node[4]);
+        int nearest = -1;
         float best = 1000000.0f;
         for (int i = 0; i < 5; i++) {
-            if (__fabsf(fighterPos.m_x - nodePos[i].m_x) < best) {
+            float distance = __fabsf(fighterPos.m_x - nodePos[i].m_x);
+            if (distance < best) {
+                best = distance;
                 nearest = i;
-                best = __fabsf(fighterPos.m_x - nodePos[i].m_x);
             }
         }
-        if (nearest != 0xFFFFFFFF) {
+        if (nearest != -1) {
             m_posLeft = nodePos[0];
-            m_posLeft.m_x = nodePos[0].m_x - 15.0f;
+            m_posLeft.m_x -= 15.0f;
             m_posRight = nodePos[4];
-            m_posRight.m_x = nodePos[4].m_x + 15.0f;
-            float origin = nodePos[nearest].m_x;
+            m_posRight.m_x += 15.0f;
+            float leftLength = m_posLeft.m_x - nodePos[nearest].m_x;
+            float rightLength = m_posRight.m_x - nodePos[nearest].m_x;
             for (u8 i = 0; i < 5; i++) {
                 if (nearest == i) {
                     m_phase[i] = 0.0f;
-                } else if (static_cast<int>(nearest) < static_cast<int>(i)) {
-                    m_phase[i] = (nodePos[i].m_x - nodePos[nearest].m_x) / ((nodePos[4].m_x + 15.0f) - origin);
-                } else if (static_cast<int>(i) < static_cast<int>(nearest)) {
-                    m_phase[i] = (nodePos[i].m_x - nodePos[nearest].m_x) / ((nodePos[0].m_x - 15.0f) - origin);
+                } else if (nearest < i) {
+                    m_phase[i] = (nodePos[i].m_x - nodePos[nearest].m_x) / rightLength;
+                } else if (nearest > i) {
+                    m_phase[i] = (nodePos[i].m_x - nodePos[nearest].m_x) / leftLength;
                 }
             }
-            m_swing = lbl_27_data_547E0 * -3.5f;
+            float rate = g_stGameFrame.m_frameDelta;
+            m_swing = -3.5f * rate;
             m_state = 2;
             m_swingSpeed = 0.25f;
         }
@@ -212,34 +218,41 @@ void grEarthBranch::receiveCollMsg_Landing(grCollStatus* collStatus, grCollision
 
 // The line of the collision follows the nodes: the joint is turned into a line of five points that are as high as the nodes
 // of the branch.
+// TODO(match): 6 words, registers only: m_lines and the pointer that walks over m_pos have r5 and r6 swapped. The pointer
+// comes from strength reduction and is coloured before every named local, so the order of the declarations does not help.
 void grEarthBranch::translateCollision() {
-    grCollisionJoint* joint = m_joint;
-    if (joint != NULL) {
-        // MATCH-ONLY: the bits 0x30000 of the flags are set on the joint (the other bits of the byte are cleared)
-        u32* flags = reinterpret_cast<u32*>(reinterpret_cast<u8*>(joint) + 0x48);
-        *flags = (*flags & 0xFF00FFFF) | 0x30000;
-        if (joint->m_vtxDatas != NULL && joint->m_lines != NULL) {
-            // The first vertex is the one of the left end of the line, the others are moved with the nodes.
-            float top = 0.0f;
-            u32 count = joint->m_vtxLen;
-            int index = *reinterpret_cast<s16*>(joint);
-            for (u32 i = 0; i != count; i++) {
-                grCollisionLine* line = joint->getLine((u16)index);
-                if (line == NULL) {
-                    return;
-                }
-                u16 vtx = *reinterpret_cast<u16*>(line);
-                float* vtxPos = reinterpret_cast<float*>(reinterpret_cast<u8*>(joint->m_vtxDatas) + vtx * 8);
-                if (i == 0) {
-                    top = vtxPos[1];
-                } else {
-                    vtxPos[1] = top + m_pos[i - 1].m_y;
-                }
-                index = reinterpret_cast<s16*>(line)[3];
-                if (index < 0) {
-                    return;
-                }
-            }
+    if (m_joint == NULL) {
+        return;
+    }
+    m_joint->m_0x49 = 3;
+    if (m_joint->m_vtxDatas == NULL) {
+        return;
+    }
+    if (m_joint == NULL) {
+        return;
+    }
+    if (m_joint->m_lines == NULL) {
+        return;
+    }
+    // The first vertex is the one of the left end of the line, the others are moved with the nodes.
+    s16 index = m_joint->m_lineStart;
+    u32 count = m_joint->m_lineLen;
+    float top = 0.0f;
+    grCollisionLine* lines = m_joint->m_lines;
+    for (u32 i = 0; i != count; i++) {
+        grCollisionLine* line = &lines[index];
+        if (line == NULL) {
+            return;
+        }
+        grCollData::VtxData* vtx = &m_joint->m_vtxDatas[static_cast<u16>(line->m_point0Index)];
+        if (i == 0) {
+            top = vtx->m_pos.m_y;
+        } else {
+            vtx->m_pos.m_y = top + m_pos[i - 1].m_y;
+        }
+        index = line->m_unk6;
+        if (index < 0) {
+            return;
         }
     }
 }

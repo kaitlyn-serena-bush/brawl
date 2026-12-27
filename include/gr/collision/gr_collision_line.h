@@ -158,7 +158,9 @@ struct grCollisionLine {
 #endif
 
     // 18
+#ifndef GR_COLL_LINE_NO_PAD
     char _pad[2];
+#endif
 #ifdef GR_COLL_LINE_MATERIAL_BYTE
         };
         // 16
@@ -166,4 +168,9 @@ struct grCollisionLine {
     };
 #endif
 };
+#ifdef GR_COLL_LINE_NO_PAD
+// Opt-in (with GR_COLL_LINE_MATERIAL_BYTE): the real size of a line, for the units that index an array of lines.
+static_assert(sizeof(grCollisionLine) == 18, "Class is wrong size!");
+#else
 static_assert(sizeof(grCollisionLine) == 20, "Class is wrong size!");
+#endif
