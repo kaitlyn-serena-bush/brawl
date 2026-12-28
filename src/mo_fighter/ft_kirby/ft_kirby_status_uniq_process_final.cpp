@@ -666,6 +666,12 @@ void ftKirbyStatusUniqProcessFinal::execFixPosAttack(soModuleAccesser* moduleAcc
     }
 }
 
+// BYTES: where the pot hits a fighter, the original keeps the link module in another register than the accesser's own getter gives.
+static inline soLinkModule& getLinkModule(soModuleAccesser* moduleAccesser) {
+    soLinkModule* const link = &moduleAccesser->getLinkModule();
+    return *link;
+}
+
 // HYPOTHESIS: drops the swallowed fighters and food items into the pot one at a time (0x2000000e counts the steps done out of
 // 0x2000000f, 0x2000000d is the wait between two drops, 0x20000016/0x20000017 are the next fighter and item).
 void ftKirbyStatusUniqProcessFinal::execFixPosDownNabe(soModuleAccesser* moduleAccesser) {
@@ -714,11 +720,9 @@ void ftKirbyStatusUniqProcessFinal::execFixPosDownNabe(soModuleAccesser* moduleA
                         int pick = randi(2);
                         soCollisionAttackModule* const attack = &moduleAccesser->getCollisionAttackModule();
                         attack->hitAbsolute(pick, &moduleAccesser->getLinkModule().getParentModelNodeGlobalPosition(6, u32(0), false), taskId, 0, 0);
-                        // MATCH-ONLY: the reference to the link pointer gives the original's register (r28). With plain locals this one register, or the
-                        // order of the two loads, differs.
-                        soLinkModule* const& link = &moduleAccesser->getLinkModule();
+                        soLinkModule& link = getLinkModule(moduleAccesser);
                         soEffectModule& effect = moduleAccesser->getEffectModule();
-                        effect.req(EfID(0xe60008), &link->getParentModelNodeGlobalPosition(6, u32(0), false), &Vec3f(0.0f, 0.0f, 0.0f), 1.0f, 0, -1);
+                        effect.req(EfID(0xe60008), &link.getParentModelNodeGlobalPosition(6, u32(0), false), &Vec3f(0.0f, 0.0f, 0.0f), 1.0f, 0, -1);
                         moduleAccesser->getWorkManageModule().addInt(1, 0x20000016);
                         moduleAccesser->getWorkManageModule().addInt(1, 0x2000000e);
                         switch (soValueAccesser::getConstantInt(moduleAccesser, 0x59e8, 0)) {
