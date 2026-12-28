@@ -6,7 +6,8 @@
 #include <ft/ft_common_data_accesser.h>
 #include <ft/ft_kinetic_energy.h>
 #include <so/so_module_accesser.h>
-namespace ftyoshi { template <class T> T ABS(T); }
+#include <mt/mt_abs.h>
+
 // MATCH-ONLY: the target copies Vec2f members inline; operator= is out of line in this unit.
 static inline void copyVec2f(Vec2f& dst, const Vec2f& src) {
     dst.m_x = src.m_x;
@@ -70,18 +71,18 @@ void ftYoshiStatusUniqProcessSpecialAirSJump::execFixPosCounter(soModuleAccesser
         velocity.m_x *= -param->wallReboundHorizontal;
         velocity.m_y = param->wallReboundVertical;
     } else if (grounded) {
-        velocity.m_y = ftyoshi::ABS(velocity.m_y * param->landingBounceMultiplier);
+        velocity.m_y = ABS(velocity.m_y * param->landingBounceMultiplier);
         if (velocity.m_y < param->landingBounceThreshold) {
             situation.setKind(Situation_Ground, false);
             ground.setCorrect(static_cast<soGroundShapeImpl::CorrectKind>(1), 0);
             ftYoshiStatusUniqProcessSpecialSUtility::audioDash(acc);
             velocity.m_y = 0.0f;
-            if (ftyoshi::ABS(velocity.m_x) < 0.01f) velocity.m_x = 0.01f * lr;
+            if (ABS(velocity.m_x) < 0.01f) velocity.m_x = 0.01f * lr;
             float stick = controller.getStickX();
             speed = stick;
-            if (ftyoshi::ABS(stick) > param->turnStickThreshold) {
+            if (ABS(stick) > param->turnStickThreshold) {
                 lr = stick > 0.0f ? 1.0f : -1.0f;
-                speed = param->unk74 * ftyoshi::ABS(stick);
+                speed = param->unk74 * ABS(stick);
                 velocity.m_x = speed * lr;
                 posture.setLr(lr);
                 posture.updateRotYLr();

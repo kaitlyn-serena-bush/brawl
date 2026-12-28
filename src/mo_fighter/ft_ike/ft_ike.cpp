@@ -225,8 +225,7 @@ bool ftIke::activeArticle(wnIkeSword* weapon, soModuleAccesser* acc) {
 #include <so/so_module_accesser.h>
 #include <cmath>
 #include <mt/mt_vector.h>
-// The magnitude of a value (HYPOTHESIS: the name).
-inline float absValue(float value) __attribute__((never_inline)) { return __fabsf(value); }
+#include <mt/mt_abs.h>
 
 // The sword flies in an arc from the hand to the target of the final smash. The top of the arc lies half way between the two; its
 // height is taken from the lower end when the ends are far apart in height, or else from the higher one.
@@ -256,12 +255,12 @@ bool ftIke::shootArticle(wnIkeSword* weapon, soModuleAccesser* acc) {
         high = end.m_y;
     }
     float limit = soValueAccesser::getConstantFloat(acc, 0xfca, 0);
-    if (absValue(end.m_y - start.m_y) >= limit) {
+    if (ABS(end.m_y - start.m_y) >= limit) {
         middle.m_y = high + soValueAccesser::getConstantFloat(acc, 0xfcb, 0);
     } else {
         middle.m_y = low + soValueAccesser::getConstantFloat(acc, 0xfca, 0);
         float margin = soValueAccesser::getConstantFloat(acc, 0xfcb, 0);
-        if (absValue(high - middle.m_y) < margin) {
+        if (ABS(high - middle.m_y) < margin) {
             middle.m_y = high + soValueAccesser::getConstantFloat(acc, 0xfcb, 0);
         }
     }
@@ -505,18 +504,20 @@ int ftIke::getLoopDamageMotionVariation() {
     return s_loopDamageMotions[variation];
 }
 
-// MATCH-ONLY: the original loads g_Stage again for the first two positions but reuses it in the other branch; no plain spelling found
-// that does so (about 6,000 tried; see the notes of the class-info work).
-#pragma push
-#pragma opt_common_subs off
+// HYPOTHESIS: the original asked the stage through an inline function like this one; the name is a guess.
+static inline void getStageFinalPos(Stage& stage, Vec3f* pos, u32 index) {
+    stage.getKirifudaPos(pos, index);
+}
+
+// Where the final smash is aimed: on three stages the nearer of two positions (at the height of the main one), else the main one.
 Vec3f ftIke::getFinalTargetPosBase(soModuleAccesser* moduleAccesser) {
     Vec3f fighterPos = moduleAccesser->getModelModule().getNodeGlobalPosition(0, false);
     Vec3f result;
     if (g_Stage->m_stageKind == 0x33 || g_Stage->m_stageKind == 0x23 || g_Stage->m_stageKind == 0x2a) {
         Vec3f posA;
         Vec3f posB;
-        g_Stage->getKirifudaPos(&posA, 3);
-        g_Stage->getKirifudaPos(&posB, 4);
+        getStageFinalPos(*g_Stage, &posA, 3);
+        getStageFinalPos(*g_Stage, &posB, 4);
         Vec3f diffA;
         posA.sub(&fighterPos, &diffA);
         float distA = diffA.length();
@@ -528,14 +529,13 @@ Vec3f ftIke::getFinalTargetPosBase(soModuleAccesser* moduleAccesser) {
         } else {
             result = posB;
         }
-        g_Stage->getKirifudaPos(&posA, 1);
+        getStageFinalPos(*g_Stage, &posA, 1);
         result.m_y = posA.m_y;
     } else {
-        g_Stage->getKirifudaPos(&result, 1);
+        getStageFinalPos(*g_Stage, &result, 1);
     }
     return result;
 }
-#pragma pop
 
 void ftIke::setFinalTargetPosBaseWork(soModuleAccesser* moduleAccesser, const Vec3f& position) {
     moduleAccesser->getWorkManageModule().setFloat(position.m_x, 0x2100000c);

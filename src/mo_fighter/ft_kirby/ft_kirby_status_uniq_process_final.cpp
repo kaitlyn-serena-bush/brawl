@@ -24,11 +24,9 @@
 #include <so/status/so_status_module_impl.h>
 #include <wn/weapon.h>
 #include <types.h>
+#include <mt/mt_abs.h>
 
 void ftKineticEnergyDisableAndClear(int index, soModuleAccesser* moduleAccesser);
-
-// HYPOTHESIS: the map names a free function template ABS<f> (no class or namespace) emitted in this unit.
-template <class T> T ABS(T x) __attribute__((never_inline)); // MATCH-ONLY: the original calls its out-of-line instantiation
 
 static ftKirbyUnk8 g_ftKirbyUnk8A(0xff, 0);
 static ftKirbyUnk8 g_ftKirbyUnk8B(0xff, 1);
@@ -187,7 +185,7 @@ void ftKirbyStatusUniqProcessFinal::execStatus(soModuleAccesser* moduleAccesser)
             reach = reach * soValueAccesser::getConstantFloat(moduleAccesser, 0xfc4, 0);
             Vec3f nodePos = moduleAccesser->getLinkModule().getParentModelNodeGlobalPosition(6, u32(0), false);
             Vec3f pos = moduleAccesser->getPostureModule().getPos();
-            float distance = ABS<float>(nodePos.m_x - pos.m_x);
+            float distance = ABS(nodePos.m_x - pos.m_x);
             if (distance < reach) {
                 float remaining = reach - distance;
                 if (remaining < maxMove) {
@@ -311,12 +309,6 @@ void ftKirbyStatusUniqProcessFinal::execStatus(soModuleAccesser* moduleAccesser)
         break;
     }
 }
-
-template <class T> T ABS(T x) {
-    return __fabsf(x);
-}
-
-template float ABS<float>(float);
 
 void ftKirbyStatusUniqProcessFinal::execStop(soModuleAccesser* moduleAccesser) {
 }
@@ -884,7 +876,7 @@ Vec3f ftKirbyStatusUniqProcessFinal::getCurvePosition(Vec3f* start, Vec3f* mid, 
     Vec3f r = *end;
     bool spread = false;
     float det = (p.m_x - r.m_x) * (p.m_x * p.m_x - q.m_x * q.m_x) - (p.m_x - q.m_x) * (p.m_x * p.m_x - r.m_x * r.m_x);
-    if (0.0f == det || ABS<float>(p.m_x - r.m_x) < 0.1f) {
+    if (0.0f == det || ABS(p.m_x - r.m_x) < 0.1f) {
         q.m_x = 0.05f + p.m_x;
         r.m_x = 0.05f + q.m_x;
         det = (p.m_x - r.m_x) * (p.m_x * p.m_x - q.m_x * q.m_x) - (p.m_x - q.m_x) * (p.m_x * p.m_x - r.m_x * r.m_x);
