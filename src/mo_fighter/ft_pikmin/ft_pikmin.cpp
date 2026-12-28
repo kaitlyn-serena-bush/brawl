@@ -148,12 +148,9 @@ inline soDamageEventObserver::~soDamageEventObserver() { }
 inline wnKineticEnergyGravity::~wnKineticEnergyGravity() { }
 template <> soArrayVector<soInstanceUnitFullProperty<soTransitionTerm>, 16>::~soArrayVector(); // sora_melee's copy
 
-// MATCH-ONLY: the constructor reaches the common data accesser through an out-of-line getter.
+// HYPOTHESIS: the name; the original's constructor calls such a getter, whose own copy sits in this unit.
 inline ftCommonDataAccesser* ftPikminGetCommonDataAccesser() { return &g_ftCommonDataAccesser; }
 
-// MATCH-ONLY: the native constructor and destructor call the member constructors, the accessors and the status process
-// destructors out of line.
-#pragma dont_inline on
 ftPikmin::ftPikmin(s32 entryId,
                  Heaps::HeapType instHeap,
                  Heaps::HeapType nwModelInstHeap,
@@ -193,16 +190,18 @@ ftPikmin::ftPikmin(s32 entryId,
     getModuleAccesser()->getStatusModule().setUniqProc(0x38, &m_catch);
     getModuleAccesser()->getStatusModule().setUniqProc(0x39, &m_catchWait);
     getModuleAccesser()->getStatusModule().setUniqProc(0x3a, &m_catchWait);
+    // HYPOTHESIS: the locals. The compiler stops expanding inline functions in a function with this many statements, which is why
+    // the original calls every member constructor and accessor of this constructor out of line.
+    s32 slotS = 1;
+    s32 slotHi = 2;
+    s32 slotNum = 10;
     soStatusUniqProcess* special[10] = {0};
-    special[1] = &m_specialS;
-    special[2] = &m_specialHi;
-    getModuleAccesser()->getStatusModule().addRangeUniqProc(special, 10);
+    special[slotS] = &m_specialS;
+    special[slotHi] = &m_specialHi;
+    getModuleAccesser()->getStatusModule().addRangeUniqProc(special, slotNum);
 }
 
-#pragma dont_inline off
-
 // ---- the fighter overrides ------------------------------------------------------------------------------------------
-extern "C" void __ct__5Vec2fFff(Vec2f* self, float x, float y);
 // A Pikmin article (slot 0) that leaves the pool leaves the line too.
 // BYTES: the id goes through a local of an inline getter, so it is read before the address of the troops is made.
 static inline int pikminArticleTaskId(soModuleAccesser* accesser) {
@@ -649,7 +648,7 @@ void ftPikmin::reduceHideWaitPikmin(int status) {
         Vec3f position = m_moduleAccesser->getPostureModule().getPos();
         Vec2f pos(position);
         int condition = ftPikminUtility::getPikminOwnerCondition(m_moduleAccesser, 0.0f);
-        getOwners().at(0).unkc.bits.condition = condition;
+        getOwners().at(0).m_condition = condition;
         float lr = m_moduleAccesser->getPostureModule().getLr();
         for (int i = 0; i < num; i++) {
             wnPikminPikmin* pikmin = hold->at(i);
@@ -784,9 +783,7 @@ void ftPikmin::updateHoldPikmin() {
             Vec2f handPos(m_moduleAccesser->getModelModule().getNodeGlobalPosition(0, false));
             Vec2f handPosAgain(m_moduleAccesser->getModelModule().getNodeGlobalPosition(0, false));
             soModuleAccesser* acc = m_moduleAccesser;
-            float offsetY = soValueAccesser::getConstantFloat(acc, 0xfa9, 0);
-            Vec2f offset;
-            __ct__5Vec2fFff(&offset, soValueAccesser::getConstantFloat(acc, 0xfa8, 0), offsetY);
+            Vec2f offset(soValueAccesser::getConstantFloat(acc, 0xfa8, 0), soValueAccesser::getConstantFloat(acc, 0xfa9, 0));
             float scale = m_moduleAccesser->getPostureModule().getScale();
             offset.m_x *= scale;
             offset.m_y *= scale;
@@ -808,15 +805,6 @@ void ftPikmin::updateHoldPikmin() {
         break;
     }
 }
-
-// MATCH-ONLY: Vec2f::Vec2f(float, float) is a function of the REL that this unit calls; the class keeps it inline (the kinetic
-// energy helpers of the unit need the inline one), so the out-of-line copy is spelled as a function of its own.
-#pragma dont_inline on
-extern "C" void __ct__5Vec2fFff(Vec2f* self, float x, float y) {
-    self->m_x = x;
-    self->m_y = y;
-}
-#pragma dont_inline off
 
 void ftPikmin::notifyEventOnDamage(soDamage* damage, bool unk2, soModuleAccesser* moduleAccesser) {
     Fighter::notifyEventOnDamage(damage, unk2, moduleAccesser);
