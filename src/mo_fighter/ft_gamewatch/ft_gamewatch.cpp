@@ -93,10 +93,6 @@ inline soStatusModuleImpl::~soStatusModuleImpl() { }
 extern int g_soValueVariation;
 inline int soValueAccesser::getValueVariation() { return g_soValueVariation; }
 
-// MATCH-ONLY: an inline function in a header of the original casts a stage object to the article class; the cast puts the type
-// names of the article among the first data of the unit (link order).
-static inline Weapon& ftGameWatchArticleOwner(StageObject& object) { return dynamic_cast<Weapon&>(object); }
-
 // The status process instances of the other units of the module.
 extern soStatusUniqProcess g_ftGamewatchStatusUniqProcessSpecialS;
 extern soStatusUniqProcess g_ftGamewatchStatusUniqProcessSpecialHiStart;
@@ -140,10 +136,6 @@ static itGenSheetKind s_genSheetKindLevel0(Stages::srStageKind(0xff), 0);
 static itGenSheetKind s_genSheetKindLevel1(Stages::srStageKind(0xff), 1);
 
 ftClassInfoImpl<Fighter_GameWatch, ftGameWatch> g_ftClassInfoGameWatch;
-
-// MATCH-ONLY: never emitted. Some inline function of the original names ftClassInfo's type information after the class info
-// object; a cast is the only use found that puts the record between gfTask's and soNullable's.
-static inline ftClassInfo* ftGameWatchNameClassInfo(soNullable* info) { return dynamic_cast<ftClassInfo*>(info); }
 
 // ---- the article holders --------------------------------------------------------------------------------------------
 struct ftGameWatchArticleKind : wnArticleKindInfo {
