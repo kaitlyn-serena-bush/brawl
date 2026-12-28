@@ -105,11 +105,8 @@ void wnWarioBikeStatusUniqProcessDrive::execFixPos(soModuleAccesser* a) {
             status.changeStatusRequest(3, a);
             angle += increase;
         } else {
-            // MATCH-ONLY: initialize before the sign test so the native zero can serve both uses.
             float acceleration = 0.0f;
-            int stickSign = stickX < 0.0f ? -1 : 1;
-            if (lr == (float)stickSign)
-                acceleration = param->unk54 * stickX;
+            if (lr == (float)(stickX < 0.0f ? -1 : 1)) acceleration = param->unk54 * stickX;
             normal.m_accel = Vec2f(acceleration, 0.0f);
             if (!work.isFlag(0x2200000c) && stickX * lr >= param->unk94) {
                 work.onFlag(0x2200000c);
@@ -126,7 +123,7 @@ void wnWarioBikeStatusUniqProcessDrive::execFixPos(soModuleAccesser* a) {
                 }
             } else if (!front && rear) {
                 angle -= param->unk64;
-                // MATCH-ONLY: retain the native support test in each wheel-only path.
+                // The original tests touch again in both one-wheel paths, although it is always false here.
                 if (touch) {
                     if (angle < groundAngle) angle = groundAngle;
                 } else if (angle < -45.0f) angle = -45.0f;

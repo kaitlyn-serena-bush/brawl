@@ -1,5 +1,3 @@
-// MATCH-ONLY: preserve the original DF08 vector-assignment calls.
-#define MT_VEC2F_ASSIGN_NOINLINE
 #define SO_STATUS_UNIQ_PROCESS_OUT_OF_LINE
 #include <ft/yoshi/ft_yoshi_status_uniq_process.h>
 #include <ft/yoshi/ft_yoshi_special_s_param.h>

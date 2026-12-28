@@ -1,9 +1,4 @@
-// MATCH-ONLY: use the existing vector guard to preserve both original constructor calls.
-#define FT_MARTH_COLLISION_VEC3F_NOINLINE
-// BYTES: preserve the shared out-of-line vector constructor calls.
-#pragma dont_inline on
-#include <mt/mt_vector.h>
-#pragma dont_inline reset
+#define MT_VEC3F_CTOR_NOINLINE // BYTES: the original calls the out-of-line Vec3f constructor.
 #include <ft/yoshi/ft_yoshi_status_uniq_process.h>
 #include <ft/yoshi/ft_yoshi_special_s_param.h>
 #include <ft/ft_common_data_accesser.h>
