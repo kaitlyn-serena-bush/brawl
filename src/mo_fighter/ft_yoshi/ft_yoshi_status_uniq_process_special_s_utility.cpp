@@ -7,8 +7,6 @@
 #include <math.h>
 #include <mt/mt_abs.h>
 
-// Original module-owned template specialization, identified by map and call relocations.
-// HYPOTHESIS: source namespace spelling inferred from the original map.
 int g_ftYoshiSpecialSBodyChange[15] = {0, 1, 0, 0, 0, 1, 1, 0, 0, 1, 1, 1, 0, 1, 1};
 float g_ftYoshiSpecialSBodyScaleY[4] = {0.65f, 0.7f, 0.8f, 1.0f};
 float g_ftYoshiSpecialSBodyScaleZ[4] = {1.1f, 1.35f, 1.3f, 1.2f};

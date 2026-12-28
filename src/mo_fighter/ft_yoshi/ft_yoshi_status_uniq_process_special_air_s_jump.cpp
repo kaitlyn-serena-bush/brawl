@@ -1,5 +1,5 @@
-// MATCH-ONLY: preserve the original DF08 vector-assignment call.
-#define MT_VEC2F_ASSIGN_NOINLINE
+#define MT_VEC2F_ASSIGN_NOINLINE // BYTES: execFixPosCounter calls the out-of-line Vec2f::operator=
+#define MT_VEC2F_COPY_MEMBERWISE // BYTES: Vec2f::copy moves the two floats
 #define SO_STATUS_UNIQ_PROCESS_OUT_OF_LINE
 #include <ft/yoshi/ft_yoshi_status_uniq_process.h>
 #include <ft/yoshi/ft_yoshi_special_s_param.h>
@@ -8,10 +8,10 @@
 #include <so/so_module_accesser.h>
 #include <mt/mt_abs.h>
 
-// MATCH-ONLY: the target copies Vec2f members inline; operator= is out of line in this unit.
-static inline void copyVec2f(Vec2f& dst, const Vec2f& src) {
-    dst.m_x = src.m_x;
-    dst.m_y = src.m_y;
+// HYPOTHESIS: the native speed store in initStatus expands this member setter, as in wn_diddy_barrel_status_uniq_process.cpp.
+inline void soKineticEnergyNormal::setSpeed(Vec2f* speed) {
+    m_speed.m_x = speed->m_x;
+    m_speed.m_y = speed->m_y;
 }
 
 void ftYoshiStatusUniqProcessSpecialAirSJump::initStatus(soModuleAccesser* acc) {
@@ -24,12 +24,12 @@ void ftYoshiStatusUniqProcessSpecialAirSJump::initStatus(soModuleAccesser* acc) 
         speed.m_x = work.getFloat(0x21000006) * posture.getLr();
         speed.m_y = 0.0f;
     } else {
-        copyVec2f(speed, kinetic.getSumSpeed(soKineticEnergy::AttributeFlag(-1)));
+        Vec2f::copy(speed, kinetic.getSumSpeed(soKineticEnergy::AttributeFlag(-1)));
     }
     kinetic.changeKinetic(0x65, acc);
     ftKineticEnergyController& control = dynamic_cast<ftKineticEnergyController&>(*kinetic.getEnergy(2));
     ftKineticEnergyGravity& gravity = dynamic_cast<ftKineticEnergyGravity&>(*kinetic.getEnergy(1));
-    copyVec2f(control.m_speed, Vec2f(speed.m_x, 0.0f));
+    control.setSpeed(&Vec2f(speed.m_x, 0.0f));
     gravity.m_speedY = speed.m_y;
     work.setInt(-1, 0x20000008);
 }
