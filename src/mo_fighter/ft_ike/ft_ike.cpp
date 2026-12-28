@@ -74,6 +74,7 @@ template <typename List, typename Transactors> class soKineticMediatorImpl;
 #include <gf/gf_task_scheduler.h>
 #include <it/item.h>
 #include <it/it_gen_archive.h>
+#include <it/kinetic/it_kinetic_energy.h>
 #include <so/so_external_value_accesser.h>
 #include <ft/ft_external_value_accesser.h>
 
@@ -623,15 +624,6 @@ void ftIke::sendFinalFinishEvent(soModuleAccesser* moduleAccesser) {
         i++;
         task = gfTaskScheduler::getInstance()->getTask(gfTask::Category_Fighter, i);
     }
-}
-
-// MATCH-ONLY: never emitted. The original refers to the kinetic energy's speed getter and destructor here, ahead of the
-// class vtables.
-static Vec3f ftIkeKineticSpeed(const soKineticEnergy* energy) {
-    return energy->soKineticEnergy::getSpeed3f();
-}
-static void ftIkeKineticEnd(soKineticEnergy* energy) {
-    energy->soKineticEnergy::~soKineticEnergy();
 }
 
 // ---- the article mediator -------------------------------------------------------------------------------------------

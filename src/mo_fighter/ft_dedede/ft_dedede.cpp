@@ -328,9 +328,10 @@ bool ftDedede::activeArticle(wnDededeStarmissile* weapon, soModuleAccesser* acc)
     return ftDededeTransactor::getInstance()->activeArticle(weapon, acc, etcResId);
 }
 
-// MATCH-ONLY: without this switch the status module takes another register in notifyEventLink.
-#pragma push
-#pragma opt_dead_assignments off
+static inline soCatchModule& getDededeCatchModule(soModuleAccesser* acc) {
+    return *static_cast<soCatchModule*>(acc->m_enumerationStart->m_catchModule);
+}
+
 // Events from the fighter that Dedede inhales and from the followers.
 // HYPOTHESIS: statuses 0x112/0x117 are the inhale, 0x119/0x11a the catch, 0x11b-0x126 the held states and 0x128 the spit.
 void ftDedede::notifyEventLink(soLinkEventArgs* eventInfo, soModuleAccesser* moduleAccesser, StageObject* stageObj, int unk4) {
@@ -343,38 +344,38 @@ void ftDedede::notifyEventLink(soLinkEventArgs* eventInfo, soModuleAccesser* mod
         if (status.getStatusKind() == 0x112 || status.getStatusKind() == 0x117) {
             float scl = soExternalValueAccesser::getScl(stageObj);
             if (scl <= moduleAccesser->getPostureModule().getScale()) {
-                status.changeStatusRequest(0x119, m_moduleAccesser);
-                event->m_catchNode = m_moduleAccesser->getModelModule().getCorrectNodeId(300);
+                status.changeStatusRequest(0x119, getModuleAccesser());
+                event->m_catchNode = getModuleAccesser()->getModelModule().getCorrectNodeId(300);
                 event->_0x4 = true;
             }
             return;
         }
         break;
     case 0x14:
-        status.changeStatusRequest(0x11a, m_moduleAccesser);
+        status.changeStatusRequest(0x11a, getModuleAccesser());
         break;
     case 9:
         if (status.getStatusKind() >= 0x11b && status.getStatusKind() <= 0x126) {
-            static_cast<soCatchModule*>(m_moduleAccesser->m_enumerationStart->m_catchModule)->setSendCutEvent(false);
-            static_cast<soCatchModule*>(m_moduleAccesser->m_enumerationStart->m_catchModule)->catchCut(false, true);
+            getDededeCatchModule(getModuleAccesser()).setSendCutEvent(false);
+            getDededeCatchModule(getModuleAccesser()).catchCut(false, true);
             if (moduleAccesser->getSituationModule().getKind() == 0) {
-                status.changeStatusRequest(0, m_moduleAccesser);
+                status.changeStatusRequest(0, getModuleAccesser());
             } else {
-                status.changeStatusRequest(0xe, m_moduleAccesser);
+                status.changeStatusRequest(0xe, getModuleAccesser());
             }
             return;
         }
         if (status.getStatusKind() != 0x119 && status.getStatusKind() != 0x11a && status.getStatusKind() == 0x128) {
             if (moduleAccesser->getWorkManageModule().isFlag(0x22000016)) {
-                static_cast<soCatchModule*>(moduleAccesser->m_enumerationStart->m_catchModule)->setSendCutEvent(false);
-                static_cast<soCatchModule*>(moduleAccesser->m_enumerationStart->m_catchModule)->catchCut(false, false);
+                getDededeCatchModule(moduleAccesser).setSendCutEvent(false);
+                getDededeCatchModule(moduleAccesser).catchCut(false, false);
             } else {
-                static_cast<soCatchModule*>(m_moduleAccesser->m_enumerationStart->m_catchModule)->setSendCutEvent(false);
-                static_cast<soCatchModule*>(m_moduleAccesser->m_enumerationStart->m_catchModule)->catchCut(false, true);
+                getDededeCatchModule(getModuleAccesser()).setSendCutEvent(false);
+                getDededeCatchModule(getModuleAccesser()).catchCut(false, true);
                 if (moduleAccesser->getSituationModule().getKind() == 0) {
-                    status.changeStatusRequest(0, m_moduleAccesser);
+                    status.changeStatusRequest(0, getModuleAccesser());
                 } else {
-                    status.changeStatusRequest(0xe, m_moduleAccesser);
+                    status.changeStatusRequest(0xe, getModuleAccesser());
                 }
             }
             return;
@@ -388,16 +389,15 @@ void ftDedede::notifyEventLink(soLinkEventArgs* eventInfo, soModuleAccesser* mod
     case Link::Event_Disconnect_Parent:
         if (unk4 == 1 && dynamic_cast<Weapon&>(*stageObj).soGetSubKind() == 0x33) {
             if (dynamic_cast<wnDededeFollower&>(*stageObj).isFinal()) {
-                m_moduleAccesser->getWorkManageModule().subInt(1, 0x10000042);
+                getModuleAccesser()->getWorkManageModule().subInt(1, 0x10000042);
             } else {
-                m_moduleAccesser->getWorkManageModule().subInt(1, 0x10000040);
+                getModuleAccesser()->getWorkManageModule().subInt(1, 0x10000040);
             }
         }
         break;
     }
     Fighter::notifyEventLink(eventInfo, moduleAccesser, stageObj, unk4);
 }
-#pragma pop
 
 // The removal of an article goes straight to the stage object.
 void ftDedede::notifyArticleEventRemove(int unk1, int* unk2) { StageObject::notifyArticleEventRemove(unk1, unk2); }

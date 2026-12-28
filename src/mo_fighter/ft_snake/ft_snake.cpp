@@ -71,6 +71,7 @@ template <typename List, typename Transactors> class soKineticMediatorImpl;
 #include <ft/snake/ft_snake_extend_param_accesser.h>
 #pragma force_active reset
 #include <it/item.h> // link order: before ftClassInfo
+#include <it/kinetic/it_kinetic_energy.h>
 #include <ft/ft_class_info_impl.h>
 #include <ft/ft_owner.h>
 #include <ft/ft_resource_id_accesser_impl.h>
@@ -769,11 +770,6 @@ void ftSnake::onEndFinal() {
     soWorkManageModule& work = m_moduleAccesser->getWorkManageModule();
     soPostureModule& posture = m_moduleAccesser->getPostureModule();
     posture.setScale(work.getFloat(0x1100000b));
-}
-
-// MATCH-ONLY: never emitted. The original refers to the kinetic energy's speed getter here, ahead of the class vtables.
-static Vec3f ftSnakeKineticSpeed(const soKineticEnergy* energy) {
-    return energy->soKineticEnergy::getSpeed3f();
 }
 
 // ---- the article mediator -------------------------------------------------------------------------------------------
