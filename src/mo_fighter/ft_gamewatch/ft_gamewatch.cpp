@@ -78,6 +78,7 @@ template <typename List, typename Transactors> class soKineticMediatorImpl;
 #include <math.h>
 #include <so/collision/so_collision_log.h>
 #include <so/so_slow.h>
+#include <so/turn/so_turn_module.h>
 #include <wn/gamewatch/wn_game_watch_octopus_link_event_collision.h>
 
 // The fighter owns the shared out-of-line kinetic teardown.
@@ -109,25 +110,6 @@ extern soStatusUniqProcess g_ftGameWatchStatusUniqProcessFinalTurnRun;
 extern soStatusUniqProcess g_ftGameWatchStatusUniqProcessFinalLanding;
 extern soStatusUniqProcess g_ftGameWatchStatusUniqProcessFinalSwim;
 extern soStatusUniqProcess g_ftGamewatchStatusUniqProcessSpecialLw;
-
-// HYPOTHESIS: the turn module's second interface is not declared yet; the constructor calls slot 0x30 of its vtable with 1
-// (MATCH-ONLY placeholder virtuals put the called slot where the original has it).
-struct ftTurnIface {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual void slot4();
-    virtual void slot5();
-    virtual void slot6();
-    virtual void slot7();
-    virtual void slot8();
-    virtual void slot9();
-    virtual void slot10(int arg);
-};
-static inline void ftTurnModuleCall30(void* module, int arg) {
-    static_cast<ftTurnIface*>(module)->slot10(arg);
-}
 
 ftGameWatchExtendParamAccesser g_ftGameWatchExtendParamAccesser;
 
@@ -214,7 +196,7 @@ ftGameWatch::ftGameWatch(s32 entryId,
     soCollisionShieldModule& absorber = m_moduleAccesser->getCollisionAbsorberModule();
     absorber.add(&group, 0);
     absorber.setStatus(0, 0, 0);
-    ftTurnModuleCall30(m_moduleAccesser->m_enumerationStart->m_turnModule, 1);
+    static_cast<soTurnModule*>(m_moduleAccesser->m_enumerationStart->m_turnModule)->setOmitIntermediate(true);
 }
 
 void* ftGameWatch::getExtendParam() { return reinterpret_cast<u8*>(m_data) + 0x7C; }

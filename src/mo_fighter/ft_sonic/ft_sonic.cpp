@@ -57,6 +57,7 @@ template <typename List, typename Transactors> class soKineticMediatorImpl;
 #define SO_GIMMICK_EVENT_OBSERVER_INLINE
 #define FT_CLASS_ORDER_KINETIC_NORMAL
 #define FT_LINK_ORDER // BYTES: the shared headers in the form that gives the order of the original (ft/builder/ft_class_order.h)
+#define SO_GLOW_MODULE_FULL
 #include <ft/builder/ft_class_order.h>
 #include <ft/builder/ft_dol_array_list.h>
 #include <ft/sonic/ft_sonic.h>
@@ -328,12 +329,12 @@ void ftSonic::notifyEventChangeSituation(SituationKind kind, SituationKind prevK
 }
 
 void ftSonic::analyzeSeal(void* seal) {
-    // HYPOTHESIS: the seal record starts with its kind; kind 0x41 carries a float that is halved into the glow time.
+    // HYPOTHESIS: the seal record starts with its kind; kind 0x41 carries a float that is halved and added to the glow attack of status 0x117.
     s32* record = reinterpret_cast<s32*>(seal);
     if (record[0] == 0x41) {
         float amount = *reinterpret_cast<float*>(&record[1]);
-        int frames = (int)(amount / 2.0f);
-        reinterpret_cast<ftSonicGlowView*>(m_moduleAccesser->m_enumerationStart->m_glowModule)->setGlow(0x117, frames);
+        int add = (int)(amount / 2.0f);
+        static_cast<soGlowModule*>(m_moduleAccesser->m_enumerationStart->m_glowModule)->setGlowAttackStatus(0x117, add);
     }
 }
 
@@ -355,7 +356,7 @@ void ftSonic::onSetMetal(bool metal, float health, int frames) {
 void ftSonic::notifyEventChangeMotion(int motionKind, int prevMotionKind, void* motionData, soModuleAccesser* moduleAccesser) {
     soMotionEventObserver::notifyEventChangeMotion(motionKind, prevMotionKind, motionData, moduleAccesser);
     if ((u32)(motionKind - 0x14e) <= 1) {
-        reinterpret_cast<ftSonicVisibilityView*>(m_moduleAccesser->m_enumerationStart->m_visibilityModule)->notifyEventChangeMotion(motionKind, prevMotionKind, motionData, moduleAccesser);
+        m_moduleAccesser->getVisibilityModule().setDefaultAll();
     }
 }
 

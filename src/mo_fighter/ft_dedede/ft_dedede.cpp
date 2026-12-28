@@ -321,10 +321,14 @@ inline ftDededeTransactor* ftDededeTransactor::getInstance() {
     static ftDededeTransactor instance;
     return &instance;
 }
-// MATCH-ONLY: never emitted. The original has the getter here, ahead of every function that calls it, while its local
-// static sits at the end of .bss with the weak ones: an inline function first used at this point (the user is gone).
-static ftDededeTransactor* ftDededeTransactorFirstUse() { return ftDededeTransactor::getInstance(); }
+// HYPOTHESIS: the star missile had an activeArticle of its own like the other articles, here; the original refers to the
+// transactor's getter at this place, and the linker drops the function because its caller inlines it.
+bool ftDedede::activeArticle(wnDededeStarmissile* weapon, soModuleAccesser* acc) {
+    u32 etcResId = acc->getResourceModule().getResourceIdAccesser()->getEtcResId();
+    return ftDededeTransactor::getInstance()->activeArticle(weapon, acc, etcResId);
+}
 
+// MATCH-ONLY: without this switch the status module takes another register in notifyEventLink.
 #pragma push
 #pragma opt_dead_assignments off
 // Events from the fighter that Dedede inhales and from the followers.
@@ -526,10 +530,7 @@ template <> struct ftDededeArticleActivator<wnDededeJethammer> {
     static bool activate(wnDededeJethammer* weapon, soModuleAccesser* acc) { return ftDedede::activeArticle1(weapon, acc); }
 };
 template <> struct ftDededeArticleActivator<wnDededeStarmissile> {
-    static bool activate(wnDededeStarmissile* weapon, soModuleAccesser* acc) {
-        u32 etcResId = acc->getResourceModule().getResourceIdAccesser()->getEtcResId();
-        return ftDededeTransactor::getInstance()->activeArticle(weapon, acc, etcResId);
-    }
+    static bool activate(wnDededeStarmissile* weapon, soModuleAccesser* acc) { return ftDedede::activeArticle(weapon, acc); }
 };
 template <> struct ftDededeArticleActivator<wnDededeWaddledooBeam> {
     static bool activate(wnDededeWaddledooBeam* weapon, soModuleAccesser* acc) { return wnDededeFollower::activeArticle(weapon, acc); }

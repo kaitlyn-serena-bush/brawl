@@ -51,13 +51,10 @@ template <typename List, typename Transactors> class soKineticMediatorImpl;
 #define FT_LINK_ORDER // BYTES: the shared headers in the form that gives the order of the original (ft/builder/ft_class_order.h)
 // The constructor casts to the actor damage module: this unit holds its type information (ft_class_order.h places it).
 #define SO_DAMAGE_MODULE_ACTOR_FULL
+#define SO_EVENT_PRESENTER_UPDATE_IS_LOOKUP // BYTES: so/event/so_event_presenter.h
 #include <ft/builder/ft_class_order.h>
-#include <so/event/so_event_presenter.h>
-class ftEntryEventObserver;
-// MATCH-ONLY: the entry presenter's lookup is the one its constructor uses (soEventPresenter::lookupObserverList), not the shared
-// updateObserverList body.
-template <>
-bool soEventPresenter<ftEntryEventObserver>::updateObserverList() { return lookupObserverList(); }
+// BYTES, link order: the entry observers' event unit is complete here (its type information follows the sound generator's).
+static_assert(sizeof(soEventUnitWrapper<ftEntryEventObserver>) == 8, "Event unit wrapper extent");
 #include <ft/builder/ft_dol_array_list.h>
 // The capacities of this fighter whose vectors live in sora_melee (the REL calls their constructors and destructors).
 FT_DOL_ARRAY_VECTOR(soCollisionHitPart, 12);

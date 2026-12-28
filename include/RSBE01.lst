@@ -93141,7 +93141,7 @@ CC008000:WGPIPE
 119,1,12B68:__dt__10wnIkeSwordFv
 119,1,12BD8:activate__10wnIkeSwordFiiiP5Vec3ffibb
 119,1,12DE4:__ct__14wnActivateDescFUlUlbRC5Vec3ffiiiiiiUlUlibi
-119,1,12ED0:toShoot__10wnIkeSwordFP5Vec3fP5Vec3fP5Vec3fiff
+119,1,12ED0:toShoot__10wnIkeSwordFP5Vec3ffP5Vec3fP5Vec3fif
 119,1,13238:notifyEventCollisionAttackCheck__10wnIkeSwordFUl
 119,1,13240:getArticleId__6WeaponFv
 119,1,13248:getTaskId__6WeaponFv

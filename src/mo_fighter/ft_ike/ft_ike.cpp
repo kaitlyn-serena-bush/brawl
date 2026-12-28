@@ -230,10 +230,6 @@ namespace jj_7980 {
 extern "C" {
 Vec3f getFinalTargetPosBaseWork__5ftIkeFP16soModuleAccesser(soModuleAccesser*);
 float fn_119_7C5C(float);
-// wnIkeSword::toShoot(start, middle, end, frames, lr, angle).
-// MATCH-ONLY: declared with the argument order of the call (self, start, lr, middle, end, angle, frames) instead of the
-// member's; the register assignment is the same, and only this order gives the original scheduling of the float moves.
-void toShoot__10wnIkeSwordFP5Vec3fP5Vec3fP5Vec3fiff(void*, Vec3f*, float, Vec3f*, Vec3f*, float, int);
 }
 
 extern "C" int shootArticle__5ftIkeFP10wnIkeSwordP16soModuleAccesser(void* self, soModuleAccesser* accesser) {
@@ -272,7 +268,7 @@ extern "C" int shootArticle__5ftIkeFP10wnIkeSwordP16soModuleAccesser(void* self,
     middle.m_z = start.m_z;
     float value = soValueAccesser::getConstantFloat(accesser, 0xfce, 0);
     int id = soValueAccesser::getConstantInt(accesser, 0x5dc9, 0);
-    toShoot__10wnIkeSwordFP5Vec3fP5Vec3fP5Vec3fiff(self, &start, scale, &middle, &end, value, id);
+    static_cast<wnIkeSword*>(self)->toShoot(&start, scale, &middle, &end, id, value);
     return 1;
 }
 }

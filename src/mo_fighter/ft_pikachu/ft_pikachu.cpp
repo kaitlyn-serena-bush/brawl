@@ -69,10 +69,10 @@ template <typename List, typename Transactors> class soKineticMediatorImpl;
 #include <so/so_value_accesser.h>
 #include <wn/wn_article_pool.h>
 
-// Quick Attack aim: the controller energy takes the stick speed. The other modes keep a dead flag and update normally.
+// Quick Attack aim: the controller energy takes the stick speed. The other modes update normally.
 // Defined before the builder instantiations so the call inlines into updateEnergy.
-inline void ftPikachuEnergyModeUpdate<0x64, ftKineticEnergyController>::update(ftKineticEnergyController* energy, soModuleAccesser* acc) {
-    volatile bool dead = false;
+template <>
+inline void ftPikachuEnergyModeUpdate<0x64, ftKineticEnergyController>::updateSub(const ftKineticModeTag&, ftKineticEnergyController* energy, soModuleAccesser* acc) {
     bool passed = false;
     ftPikachuKineticTransactor::updateEnergySub(energy, &passed, acc);
 }

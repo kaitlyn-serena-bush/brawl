@@ -39,8 +39,7 @@ template <typename List, typename Transactors> class soKineticMediatorImpl;
 #define FT_BUILDER_TERRITORY_PARAM_FIRST
 #define WN_KINETIC_GENERIC_BUILDER
 #define WN_KINETIC_GENERIC_IN_FIGHTER_TU
-// MATCH-ONLY: the weapon kinetic builder inlines the empty mediator destructor.
-#define WN_KINETIC_MEDIATOR_INLINE_DTOR
+#define WN_KINETIC_MEDIATOR_INLINE_DTOR // BYTES: the kinetic module builder destructor of the weapons inlines the null mediator teardown
 // BYTES: the fire breath calls the weak copy of the three-float vector constructor.
 #define MT_VEC3F_CTOR_NOINLINE
 #define FT_PARAM_ACCESSER_TYPED_DTOR

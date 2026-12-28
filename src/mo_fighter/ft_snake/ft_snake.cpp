@@ -321,22 +321,18 @@ void ftSnake::updateNodeSRT() {
     }
 }
 
-// MATCH-ONLY: never emitted. The original refers to the vector constructor before processFixCamera.
-static Vec3f ftSnakeMakeVec3f(float x, float y, float z) {
-    return Vec3f(x, y, z);
-}
-
 extern float lbl_27_rodata_EF8; // Shared 30-degree reference camera angle (see ft_snake_status_uniq_process_final_common.cpp).
 extern float lbl_27_rodata_EFC;
 
 // While the grenade launcher is raised the fighter follows the camera: he stands at the offset of the constants in front of
 // the main camera and turns with it.
 // HYPOTHESIS: the offset constants (0xFA9-0xFAB); the x offset is scaled by the camera's aspect ratio.
-// HYPOTHESIS: the rotation (degrees) was set through an inline helper; its arguments are evaluated last to first.
+// HYPOTHESIS: the rotation (degrees) was set through a static helper that the compiler inlined; its arguments are evaluated
+// last to first, and the vector constructor it uses comes out ahead of processFixCamera.
 static inline float ftSnakeRadToDeg(float rad) {
     return 57.29578f * rad;
 }
-static inline void ftSnakeSetRot(soPostureModule& posture, float x, float y, float z) {
+static void ftSnakeSetRot(soPostureModule& posture, float x, float y, float z) {
     posture.setRot(&Vec3f(x, y, z), 0);
 }
 void ftSnake::processFixCamera() {

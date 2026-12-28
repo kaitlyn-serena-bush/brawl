@@ -57,7 +57,7 @@ template <typename List, typename Transactors> class soKineticMediatorImpl;
 #define FT_LINK_ORDER // BYTES: the shared headers in the form that gives the order of the original (ft/builder/ft_class_order.h)
 #include <ft/builder/ft_class_order.h>
 #include <ft/builder/ft_dol_array_list.h>
-#include <ft/metaknight/ft_metaknight_builder.h>
+#include <ft/metaknight/ft_metaknight.h>
 // BYTES: the original REL keeps the parameter accesser's weak copies (Ex setup and destructor) that nothing references.
 #pragma force_active on
 #include <ft/metaknight/ft_metaknight_extend_param_accesser.h>
