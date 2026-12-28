@@ -1173,8 +1173,8 @@ bool ftKirby::isCopyStatus() {
 }
 
 // HYPOTHESIS: the fighter data holds a table of up to 0x35 (stage kind, limit) pairs; the check passes when the current stage
-// has an entry whose limit is at least the value of the query.
-bool ftKirby::checkKirbyFinalRayCheck(ftKirbyFinalRayQuery* query) {
+// has an entry whose limit is at least the height of the position.
+bool ftKirby::checkKirbyFinalRayCheck(Vec3f pos) {
     ftKirbyFinalRayEntry* entries;
     u32 count = *reinterpret_cast<u32*>(reinterpret_cast<u8*>(m_data) + 0x188);
     if (count > 0x35) {
@@ -1189,7 +1189,7 @@ bool ftKirby::checkKirbyFinalRayCheck(ftKirbyFinalRayQuery* query) {
         if (entry.stageKind < 0 || entry.stageKind > 0x35) {
             return false;
         }
-        if (entry.stageKind == g_Stage->m_stageKind && query->limit <= entry.limit) {
+        if (entry.stageKind == g_Stage->m_stageKind && pos.m_y <= entry.limit) {
             return true;
         }
     }

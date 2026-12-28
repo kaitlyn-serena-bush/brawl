@@ -143,13 +143,9 @@ struct ftKirbyLinkEventIn : soLinkEventArgs {
     };
 };
 
-// HYPOTHESIS: entry of the Final Ray table in the fighter data (stage kind, limit) and the query of the check.
+// HYPOTHESIS: entry of the Final Ray table in the fighter data (stage kind, limit).
 struct ftKirbyFinalRayEntry {
     int stageKind;
-    float limit;
-};
-struct ftKirbyFinalRayQuery {
-    int unk0;
     float limit;
 };
 
@@ -230,7 +226,7 @@ public:
     int getCopyKind();
     int getCopySlotNo();
     bool isCopyStatus();
-    bool checkKirbyFinalRayCheck(ftKirbyFinalRayQuery* query);
+    bool checkKirbyFinalRayCheck(Vec3f pos);
     // (overrides of the ftEntryEventObserver events: they get their own slots in the primary vtable)
     virtual void notifyEventKirbyResourceLoaded(int index);
     virtual void notifyEventKirbyResourceUnLoaded(int index);
