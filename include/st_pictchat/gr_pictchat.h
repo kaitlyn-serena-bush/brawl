@@ -1,5 +1,25 @@
 #pragma once
 
+#ifdef GR_UNIT_CLASS_FIRST // BYTES: the unit defines these classes before the so/yk classes (lean includes, opt-in)
+#include <StaticAssert.h>
+#include <so/area/so_area_data.h>
+#include <so/so_set.h>
+#include <yk/yk_data.h>
+#include <gr/collision/gr_collision_joint.h>
+#include <gr/gr_calc_world_callback.h>
+#include <gr/gr_gimmick.h>
+#include <gr/gr_gimmick_ladder.h>
+#include <gr/gr_gimmick_spring.h>
+#include <gr/gr_yakumono.h>
+#include <math.h>
+#include <mt/mt_vector.h>
+#include <snd/snd_3d_generator.h>
+#include <st/st_data_container.h>
+#include <st/st_trigger.h>
+#include <string.h>
+#include <types.h>
+class Message;
+#else
 #include <StaticAssert.h>
 #include <ai/ai_mgr.h>
 #include <gf/gf_archive.h>
@@ -28,6 +48,7 @@
 #include <yk/yakumono.h>
 
 #include <st_pictchat/st_pictchat.h>
+#endif
 
 // The base ground of the stage. The grounds that move have the state (the step of their sequence) and a timer.
 class grPictchat : public grYakumono {
@@ -72,6 +93,8 @@ public:
     static grPictchatBg* create(int mdlIndex, const char* tgtNodeName, const char* taskName);
 };
 static_assert(sizeof(grPictchatBg) == 0x16C, "Class is wrong size!");
+
+#include <st/se_util.h> // BYTES: the sound sequence is defined after grPictchat (its RTTI comes before it in .data)
 
 // The data of the collision that a picture has (the frames at which its parts get hard).
 struct grPictchatCollCtrl {
@@ -157,7 +180,7 @@ public:
     grPictchatPict007(const char* taskName);
     virtual ~grPictchatPict007();
     virtual bool setNode();
-    virtual void updateJoint(float deltaFrame);
+    virtual void updateJoint(float deltaFrame) { }
     virtual void updatePictLoopDetails(float deltaFrame);
     virtual void updatePictElaseDetails(float deltaFrame);
     virtual void updateYakumono(float deltaFrame);
@@ -256,7 +279,7 @@ public:
     grPictchatPict013(const char* taskName);
     virtual ~grPictchatPict013();
     virtual void onInflict(const soCollisionLog* collisionLog, u32 unk1, float unk2);
-    virtual void updateJoint(float deltaFrame);
+    virtual void updateJoint(float deltaFrame) { }
     virtual void updatePictWait(float deltaFrame);
     virtual void updatePictDrawDetails(float deltaFrame);
     virtual void updatePictLoop(float deltaFrame);

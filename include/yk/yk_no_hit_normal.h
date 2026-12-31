@@ -61,6 +61,11 @@ public:
           m_buildConfig(&moduleAccesser, ykGetTaskId(this), (gfTask::Category)(u8)m_taskCategory,
                         ykGetObserverRegistrationDesc()) {
         postInitialize();
+#ifdef YK_NO_HIT_ABSOLUTE_IN_CTOR // BYTES: zero code; the absolute attack part's destructor is first used here (weak copy order, opt-in)
+        if (false) {
+            soCollisionAttackAbsolute absolute;
+        }
+#endif
         activate(info->m_pos, -1.0f, 0.0f);
         m_attackPosXWork = NULL;
         m_hitPosXWork = NULL;

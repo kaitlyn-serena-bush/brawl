@@ -1,3 +1,5 @@
+#define SO_ARRAY_FIXED_PURE_IS_NULL // BYTES: the original soArrayFixed leaves isNull pure (its vtable slot is 0 in the array vtables)
+#define IP_NULL_INPUT_CONT_NO // the REL emits Input::getContNo inline (and with it the vtable of Input)
 #define GR_G3D_DYNAMIC_CAST
 #define GR_GROUND_GET_MODEL // Ground::getModel is called from here
 #define YK_STAGE_INLINE // inline members of the shared SO headers that the stage RELs emit themselves
@@ -7,6 +9,46 @@
 #define SO_COLLISION_GROUP_ALIGNED // the hit object embeds soArrayVector<soCollisionGroup, 1> with 4-byte aligned elements
 #define SO_COLLISION_GROUP_MEMBERWISE // ... and copies the group member by member
 #define SO_COLLISION_GROUP_MEMBERWISE_PAIRS // BYTES: the original copies eight word pairs of the group as two-word aggregates
+#define YK_NO_HIT_ABSOLUTE_IN_CTOR // BYTES: weak order of the absolute attack part's destructor (see yk_no_hit_normal.h)
+#define GR_UNIT_CLASS_FIRST // BYTES: the stage class is defined before the so/yk classes (their weak vtables and RTTI come first in .data)
+#define SO_ARRAY_VECTOR_CTORS_FIRST // BYTES: weak order of the vector members (see so_array.h)
+#define SO_ARRAY_VECTOR_NATIVE // BYTES: native declaration order of the array overriders
+#define SO_ARRAY_NULL_IN_CLASS // BYTES: the null array's members come out before the vectors' (see so_array.h)
+#define SO_COLLISION_ATTACK_BUILD_CONFIG_CTOR_OUT_OF_CLASS // BYTES: weak order of the attack-object arrays (see so_collision_attack_module_impl.h)
+#define SO_EVENT_OBSERVER_PRIVATE_OUT_OF_CLASS // BYTES: the event unit wrappers' RTTI come with the template instances (see so_event_presenter.h)
+#define SO_COLLISION_ATTACK_OBSERVER_ADD_LATE // BYTES: ... the attack observer's one last of all
+
+// BYTES: the original declares these two array templates first: the template sweep then emits the array base
+// destructors (referenced only by their vtables) with the other destructors, template by template.
+template <class T> class soArrayFixed;
+template <class T> class soArrayContractible;
+
+#include <types.h>
+#include <st_pictchat/gr_pictchat.h>
+#include <so/so_array.h>
+
+// BYTES: never called (no code). The original instantiates these array classes first, in this order: their RTTI follow
+// the vector instances in .data in reverse order, and the isEmpty copies of the fixed arrays come out in the same order
+// (template instantiation order, as so_motion_module_impl's instantiateMotionChangeParams).
+class soCollisionGroup;
+class soCollisionAttackPart;
+class soCollisionAttackAbsolute;
+class clTarget;
+inline s32 instantiateGroupArray(soArray<soCollisionGroup>* array) { return array->size(); }
+inline s32 instantiatePartArray(soArray<soCollisionAttackPart>* array) { return array->size(); }
+inline s32 instantiateAbsoluteArray(soArrayNull<soCollisionAttackAbsolute>* array) { return static_cast<soArray<soCollisionAttackAbsolute>*>(array)->size(); }
+inline s32 instantiateTargetArray(soArray<clTarget>* array) { return array->size(); }
+
+// BYTES: the so classes in the original's definition order (their RTTI and vtables are placed in reverse order)
+#include <so/event/so_event_system.h>
+#include <so/anim/so_anim_cmd_event_presenter.h>
+#include <ip/input.h>
+#include <ip/ip_null.h>
+#include <so/link/so_link_event_presenter.h>
+#include <so/stageobject.h>
+#include <so/collision/so_collision_attack_event_presenter.h>
+#include <so/so_module_accesser.h>
+#include <yk/yakumono.h>
 
 #include <ai/ai_mgr.h>
 #include <ec/ec_mgr.h>
@@ -21,6 +63,7 @@
 #include <yk/yk_no_hit_normal.h>
 
 #include <st_pictchat/gr_pictchat.h>
+#include <st_pictchat/st_pictchat.h> // BYTES: after the yk headers (GR_UNIT_CLASS_FIRST: gr_pictchat.h no longer includes it)
 #include <st_pictchat/gr_pictchat_anim.h>
 
 // Yakumono::clearAttackAll (sora_melee, unnamed)
@@ -30,6 +73,15 @@
     setAttackGimmickDetails(&attack, power, &offset, size, vector, effect, fix, add, 1.0f, 1.0f, 1.0f, node, 0x3FF, 7, false, 15, \
                             attribute, soundLevel, soundAttr, false, false, false, true, false, false, 0, detection, false, false, \
                             false, lrCheck, false, false, false, false, false, soCollisionAttackData::Region_None, true)
+
+grPictchatPict* grPictchatPict::create(int mdlIndex, const char* tgtNodeName, const char* taskName) {
+    grPictchatPict* ground = new (Heaps::StageInstance) grPictchatPict(taskName);
+    if (ground != NULL) {
+        ground->setMdlIndex(mdlIndex);
+        ground->setTgtNode(tgtNodeName);
+    }
+    return ground;
+}
 
 // The picture is a ground that is made from the model of it: it waits for the stage to say that its id is the one that is
 // drawn, then the model is shown with its animation (0, it is drawn), loops (1) and is erased (2).
@@ -62,15 +114,6 @@ grPictchatPict::grPictchatPict(const char* taskName) : grPictchat(taskName) {
     callback->m_nodeCallbackDatas[0].m_flags |= 1;
 }
 
-grPictchatPict* grPictchatPict::create(int mdlIndex, const char* tgtNodeName, const char* taskName) {
-    grPictchatPict* ground = new (Heaps::StageInstance) grPictchatPict(taskName);
-    if (ground != NULL) {
-        ground->setMdlIndex(mdlIndex);
-        ground->setTgtNode(tgtNodeName);
-    }
-    return ground;
-}
-
 grPictchatPict::~grPictchatPict() {
     if (m_data != NULL) {
         delete m_data;
@@ -99,10 +142,11 @@ void grPictchatPict::update(float deltaFrame) {
 // picture 0x14 has two for each node.
 void grPictchatPict::updateJoint(float deltaFrame) {
     if (m_pictID != 0 && m_joints == NULL && m_collCtrlTbl != NULL) {
-        // MATCH-ONLY: One-element arrays keep the collision pointer and joint count in the original registers.
+        // MATCH-ONLY: the one-element array colours the collision pointer before the offset of the joint table.
         grCollision* collision[1];
         collision[0] = m_collision;
         if (collision[0] != NULL) {
+            u16 jointLen;
             grPictchatCollCtrl* ctrl = reinterpret_cast<grPictchatCollCtrl*>(m_collCtrlTbl->getData(0));
             if (ctrl != NULL) {
                 m_jointNum = ctrl->m_count;
@@ -110,8 +154,8 @@ void grPictchatPict::updateJoint(float deltaFrame) {
                     m_joints = new (Heaps::StageInstance) grCollisionJoint*[m_jointNum];
                     if (m_joints != NULL) {
                         nw4r::g3d::ResMdl model;
-                        if (*m_sceneModels != NULL) {
-                            model = (*m_sceneModels)->m_resMdl;
+                        if (getModel(0) != NULL) {
+                            model = getModel(0)->m_resMdl;
                             if (model.IsValid()) {
                                 u32 nodeNum = 0;
                                 u32 i = 0;
@@ -146,9 +190,8 @@ void grPictchatPict::updateJoint(float deltaFrame) {
                                         break;
                                     }
                                     if (getNodeIndex(&nodeIndex, 0, name) == 1) {
-                                        u16 jointLen[1];
-                                        jointLen[0] = collision[0]->m_jointLen;
-                                        for (u32 j = 0; j != jointLen[0]; j++) {
+                                        jointLen = collision[0]->m_jointLen;
+                                        for (u32 j = 0; j != jointLen; j++) {
                                             grCollisionJoint* found = collision[0]->getJoint(j);
                                             if (found != NULL && found->m_ground == reinterpret_cast<Ground*>(this) && found->_0x4E == 0 &&
                                                 nodeIndex == found->m_nodeIndex && found != prev) {
@@ -518,9 +561,6 @@ bool grPictchatPict007::setNode() {
     getNodeIndex(&m_nodeDamage[4], 0, "P007damage05");
     getNodeIndex(&m_nodeDamage[5], 0, "P007damage06");
     return result;
-}
-
-void grPictchatPict007::updateJoint(float deltaFrame) {
 }
 
 void grPictchatPict007::setAttack() {
@@ -893,6 +933,15 @@ void grPictchatPict012::setAttack1(int index) {
 
 // ----- P013: the missile -----
 
+grPictchatPict013* grPictchatPict013::create(int mdlIndex, const char* tgtNodeName, const char* taskName) {
+    grPictchatPict013* ground = new (Heaps::StageInstance) grPictchatPict013(taskName);
+    if (ground != NULL) {
+        ground->setMdlIndex(mdlIndex);
+        ground->setTgtNode(tgtNodeName);
+    }
+    return ground;
+}
+
 grPictchatPict013::grPictchatPict013(const char* taskName) : grPictchatPict(taskName), m_snd() {
     m_posBombWork = NULL;
     m_rot.m_x = 0.0f;
@@ -910,15 +959,6 @@ grPictchatPict013::grPictchatPict013(const char* taskName) : grPictchatPict(task
     callback->m_nodeCallbackDatas[0].m_flags |= 2;
     m_seHandle = -1;
     m_dangerZone = -1;
-}
-
-grPictchatPict013* grPictchatPict013::create(int mdlIndex, const char* tgtNodeName, const char* taskName) {
-    grPictchatPict013* ground = new (Heaps::StageInstance) grPictchatPict013(taskName);
-    if (ground != NULL) {
-        ground->setMdlIndex(mdlIndex);
-        ground->setTgtNode(tgtNodeName);
-    }
-    return ground;
 }
 
 grPictchatPict013::~grPictchatPict013() {
@@ -1087,9 +1127,6 @@ void grPictchatPict013::elase() {
     }
 }
 
-void grPictchatPict013::updateJoint(float deltaFrame) {
-}
-
 // ----- P014: the breath -----
 
 inline grPictchatPict014::grPictchatPict014(const char* taskName) : grPictchatPict(taskName), m_snd() {
@@ -1139,6 +1176,15 @@ void grPictchatPict014::updatePictLoopDetails(float deltaFrame) {
 
 // ----- P015: the flower -----
 
+grPictchatPict015* grPictchatPict015::create(int mdlIndex, const char* tgtNodeName, const char* taskName) {
+    grPictchatPict015* ground = new (Heaps::StageInstance) grPictchatPict015(taskName);
+    if (ground != NULL) {
+        ground->setMdlIndex(mdlIndex);
+        ground->setTgtNode(tgtNodeName);
+    }
+    return ground;
+}
+
 grPictchatPict015::grPictchatPict015(const char* taskName) : grPictchatPict(taskName), m_seSeq(), m_snd() {
     m_seSeqId[0] = static_cast<SndID>(0x1D28);
     m_seSeqId[1] = static_cast<SndID>(0x1D29);
@@ -1159,15 +1205,6 @@ grPictchatPict015::grPictchatPict015(const char* taskName) : grPictchatPict(task
     m_seSeq.m_sndGenerator = &m_snd;
     Vec3f pos(0.0f, 0.0f, 0.0f);
     m_snd.setPos(&pos);
-}
-
-grPictchatPict015* grPictchatPict015::create(int mdlIndex, const char* tgtNodeName, const char* taskName) {
-    grPictchatPict015* ground = new (Heaps::StageInstance) grPictchatPict015(taskName);
-    if (ground != NULL) {
-        ground->setMdlIndex(mdlIndex);
-        ground->setTgtNode(tgtNodeName);
-    }
-    return ground;
 }
 
 grPictchatPict015::~grPictchatPict015() {
@@ -1566,20 +1603,7 @@ void grPictchatPict027::setAttack1(int index) {
     }
 }
 
-// TODO: clean up, give variables real names
-namespace jj_39CC {
-extern "C" int getModel__6GroundFUl(void* obj, int index) {
-    int** slot = (int**)((char*)obj + 0x44);
-    return (*slot)[index];
-}
-}
 
-// TODO: clean up, give variables real names
-namespace jj_96E4 {
-extern "C" s32 getContNo__5InputCFv(void) {
-    return -0x1;
-}
-}
 
 // TODO: clean up - this only reproduces the loop of the inlined soArrayVectorAbstract<soCollisionAttackPart>::set without its guard;
 // find where the original sets this (it is the state of the optimizer when the weak functions are compiled).
