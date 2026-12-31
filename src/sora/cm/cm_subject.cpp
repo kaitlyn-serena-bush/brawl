@@ -42,30 +42,37 @@ void cmSubject::setRange(Rect2D* range) {
     m_range.m_down = down;
 }
 
+// MSL's float fabs shape: the double result is its own value, then narrowed.
+static inline double fabsDouble(double x) {
+    return __fabs(x);
+}
+static inline float fabsFloat(float x) {
+    return fabsDouble(x);
+}
+
 extern const float lbl_805A1E64;
 extern const float lbl_805A1E68;
 extern const float lbl_805A1E78; // 0.01f
 
 // Moves the camera range a step towards the target range (m_60): each edge moves by its whole distance, or by
 // 10% * scale of it when the distance is over 20% * scale; m_76 keeps the remaining distance.
-// NONMATCHING: float register allocation of the fabs temporaries
 void cmSubject::shiftRange(float scale) {
     float left = m_60.m_left - m_range.m_left;
-    float limit = lbl_805A1E64 * scale;
-    float rate = lbl_805A1E68 * scale;
     float right = m_60.m_right - m_range.m_right;
     float up = m_60.m_up - m_range.m_up;
     float down = m_60.m_down - m_range.m_down;
-    if ((float)fabs(left) > limit) {
+    float limit = lbl_805A1E64 * scale;
+    float rate = lbl_805A1E68 * scale;
+    if (fabsFloat(left) > limit) {
         left *= rate;
     }
-    if ((float)fabs(right) > limit) {
+    if (fabsFloat(right) > limit) {
         right *= rate;
     }
-    if ((float)fabs(up) > limit) {
+    if (fabsFloat(up) > limit) {
         up *= rate;
     }
-    if ((float)fabs(down) > limit) {
+    if (fabsFloat(down) > limit) {
         down *= rate;
     }
     m_range.m_left += left;
