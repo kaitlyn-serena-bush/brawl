@@ -108,8 +108,8 @@ void stScnObjCallBack::setFogColor(int index, stFogColor* color) {
 
 
 static inline bool stIsFogColorDelta(stFogColor& c) {
-    float r = c.m_c[0];
     float g = c.m_c[1];
+    float r = c.m_c[0];
     float b = c.m_c[2];
     float a = c.m_c[3];
     return (stFogAbs(r) > 0.0001f) | (stFogAbs(g) > 0.0001f) | (stFogAbs(b) > 0.0001f) | (stFogAbs(a) > 0.0001f);
