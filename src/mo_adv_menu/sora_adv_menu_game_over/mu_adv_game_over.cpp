@@ -6,6 +6,7 @@
 #include <gf/gf_pad_system.h>
 #include <gf/gf_task.h>
 #include <gm/gm_global.h>
+#include <gm/gm_stage_data.h>
 #include <it/it_figure_manager.h>
 #include <it/it_manager.h>
 #include <mu/adv/mu_adv_game_over.h>
@@ -306,9 +307,9 @@ void muAdvGameOverTask::createModel() {
     g_gfSceneRoot->add(gfSceneRoot::Layer_Info, unk25C->m_sceneModel);
     setCursorAnim(this, 0);
     unk22C = 0;
-    // HYPOTHESIS: the two volumes of the game record that the game over screen turns up again.
-    (*(float**)((u8*)g_GameGlobal + 0x44))[1] = 1.0f;
-    (*(float**)((u8*)g_GameGlobal + 0x44))[2] = 1.0f;
+    // The stage animations run at their normal speed again.
+    g_GameGlobal->m_stageData->m_motionRatio = 1.0f;
+    g_GameGlobal->m_stageData->m_motionSubRatio = 1.0f;
 }
 
 static inline MuObject* getModel(muAdvGameOverTask* task, u32 no) {
@@ -698,61 +699,34 @@ s32 muAdvGameOverTask::getSelection() const {
     return selection;
 }
 
-// One kind of model of the scene: its name, the objects it is made for (all of them, or one for begin == end), and its
-// draw priority.
-struct muAdvGameOverModel {
-    const char* name;
-    u8 begin;
-    u8 end;
-    u8 kind;
-};
 
-// TODO: clean up, give variables real names
-namespace jj_24E4 {
-typedef unsigned char u8;
-
-typedef muAdvGameOverModel Entry;
-
-struct Owner {
-    char pad[0x35c];
-    void* objs[1];
-};
-
-extern "C" {
-void* create__8MuObjectFPQ34nw4r3g3d7ResFilePCciPQ34nw4r3g3d7ResFileQ25Heaps8HeapType(void*, const char*, int, void*, int);
-void changeAnimN__8MuObjectFPCc(void*, const char*);
-void setUpdateRate__16gfModelAnimationFf(void*, float);
-char* strcpy(char*, const char*);
-char* strcat(char*, const char*);
-}
-
-extern "C" void fn_33_24E4(void* self, const Entry* entries, int count, void* resFile) {
-    char buf[64];
+// Makes the objects of each kind of model and stops their animations at the first frame.
+// HYPOTHESIS: the name.
+void muAdvGameOverTask::createObjects(const muAdvGameOverModel* models, int count, nw4r::g3d::ResFile* file) {
+    char name[64];
     int n;
-    const Entry* entry = entries;
-    void* obj;
+    const muAdvGameOverModel* model = models;
+    MuObject* object;
     int i;
     int j;
 
-    for (i = 0; i < count; i++, entry++) {
+    for (i = 0; i < count; i++, model++) {
         n = 1;
-        if (entry->begin < entry->end) {
-            n = entry->end - entry->begin;
+        if (model->begin < model->end) {
+            n = model->end - model->begin;
         }
         for (j = 0; j < n; j++) {
-            obj = create__8MuObjectFPQ34nw4r3g3d7ResFilePCciPQ34nw4r3g3d7ResFileQ25Heaps8HeapType(
-                resFile, entry->name, entry->kind, 0, 0x2a);
-            const char* name = entry->name;
-            ((Owner*)self)->objs[entry->begin + j] = obj;
-            strcpy(buf, name);
-            strcat(buf, "__0");
-            changeAnimN__8MuObjectFPCc(obj, buf);
-            if (*(void**)((char*)obj + 0x14) != 0) {
-                setUpdateRate__16gfModelAnimationFf(*(void**)((char*)obj + 0x14), 0.0f);
+            object = MuObject::create(file, model->name, model->kind, NULL, Heaps::MenuInstance);
+            const char* modelName = model->name;
+            unk35C[model->begin + j] = object;
+            strcpy(name, modelName);
+            strcat(name, "__0");
+            object->changeAnimN(name);
+            if (object->m_modelAnim != NULL) {
+                object->m_modelAnim->setUpdateRate(0.0f);
             }
         }
     }
-}
 }
 
 // Puts a texture of a file on a material of an object.
@@ -772,7 +746,7 @@ void muAdvGameOverTask::mainStepDataSetInit() {
         { "MenAdvOver0012_TopN", 21, 31, 9 },
     };
     MEMAllocator* allocator = gfHeapManager::getMEMAllocator(Heaps::MenuInstance);
-    jj_24E4::fn_33_24E4(this, models, 4, &unk248);
+    createObjects(models, 4, &unk248);
     unk284 = nw4r::g3d::ScnMdlExpand::Construct(allocator, NULL, 30, unk35C[0]->m_sceneModel);
     g_gfSceneRoot->add(gfSceneRoot::Layer_Info, (nw4r::g3d::ScnMdl*)unk284);
 

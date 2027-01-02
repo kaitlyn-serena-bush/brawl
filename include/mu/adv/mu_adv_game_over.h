@@ -49,6 +49,15 @@ public:
 };
 static_assert(sizeof(muAdvSaveDialogTask) == 0x1DC, "Class is wrong size!");
 
+// One kind of model of the scene: its name, the objects it is made for (all of them, or one for begin == end), and its
+// draw priority.
+struct muAdvGameOverModel {
+    const char* name;
+    u8 begin;
+    u8 end;
+    u8 kind;
+};
+
 struct muAdvGameOverTask : public utility::StandardMenu {
     s32 unk1AC;                         // 0x1AC the scene leaves when it is set
     bool unk1B0;                        // 0x1B0 the game can be continued on the map (the menu has three entries)
@@ -107,6 +116,7 @@ struct muAdvGameOverTask : public utility::StandardMenu {
     void updateDropFigure();
     int moveCursor();
     s32 getSelection() const;
+    void createObjects(const muAdvGameOverModel* models, int count, nw4r::g3d::ResFile* file);
     void mainStepDataSetInit();
 
     static muAdvGameOverTask* create(const muAdvGameOverTaskParam* param);
