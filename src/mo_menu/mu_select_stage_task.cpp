@@ -1732,6 +1732,13 @@ inline int getAltButton(const gfPadStatus* pad) {
     return (pad->m_buttonsCurrentFrame2.bits & s_altButtons[pad->m_controllerType][1]) ? 2 : 0;
 }
 
+// Whether the pointer is on the icon of that thumbnail.
+static inline int isIconPointed(muSelectStageTask* task, int index) {
+    Vec2f pos;
+    pos = task->getPointerPos();
+    return task->isObjPointed(&pos, task->m_objs[muSelectStageTask::Obj_Icon + index], -1);
+}
+
 // The pad that pressed A or Start in this frame.
 inline int findDecidePad() {
     for (int i = 0; i < 8; i++) {
@@ -1825,18 +1832,10 @@ int muSelectStageTask::buttonProc() {
             top = m_objs[Obj_ScrollBar]->getGlobalPosition("upN");
             bottom = m_objs[Obj_ScrollBar]->getGlobalPosition("downN");
             top.m_y = (top.m_y + bottom.m_y) / 2.0f;
-            {
-                // MATCH-ONLY: temporaries, so that they lie below the other vectors.
-                Vec3f* trans = &Vec3f();
-                Vec2f* pos = &Vec2f();
-                pos->m_x = top.m_x;
-                pos->m_y = top.m_y;
-                MuObject* cursor = m_objs[Obj_Pointer];
-                *trans = cursor->m_trans;
-                trans->m_x = pos->m_x;
-                trans->m_y = pos->m_y;
-                cursor->setTrans(trans);
-            }
+            Vec2f pos;
+            pos.m_x = top.m_x;
+            pos.m_y = top.m_y;
+            setPointerPos(pos);
         }
     }
     if ((status.m_buttonsPressedThisFrame.bits & GF_PAD_BUTTON_BIT_A) || (status.m_buttonsPressedThisFrame.bits & GF_PAD_BUTTON_BIT_START)) {
@@ -1951,14 +1950,7 @@ int muSelectStageTask::buttonProc() {
                         m_selKind = Sel_Stage;
                         m_selStage = exchangeMuStageKindToSrStageKind__6muMenuFiii(stage);
                     }
-                    // MATCH-ONLY: temporaries, as above.
-                    Vec3f* trans = &Vec3f();
-                    *trans = m_objs[Obj_Pointer]->m_trans;
-                    Vec2f* temp = &Vec2f(trans->m_x, trans->m_y);
-                    Vec2f* cursor = &Vec2f(*temp);
-                    Vec2f* pos = &Vec2f();
-                    *pos = *cursor;
-                    if (!isObjPointed(pos, m_objs[Obj_Icon + index], -1)) {
+                    if (!isIconPointed(this, index)) {
                         m_pointerJump.m_isRequested = 1;
                         m_pointerJump.m_isEditLine = 0;
                         m_pointerJump.m_index = m_pointedThumb;
