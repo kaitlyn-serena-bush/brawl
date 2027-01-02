@@ -1300,8 +1300,6 @@ void muWifiWatchTask::dispNumPayOutCoin(int num) {
     unk24C->printData(7, text, end + 1);
 }
 
-// MATCH-ONLY: the original keeps the copies of the pointers.
-#pragma opt_propagation off
 void muWifiWatchTask::initStepAppear(muWifiWatchTask* task) {
     MuObject* obj;
     nw4r::g3d::ScnMdlExpand* group;
@@ -1322,7 +1320,6 @@ void muWifiWatchTask::initStepAppear(muWifiWatchTask* task) {
     task->unk514 = 0;
     lbl_805A01D8->playBGM(0x2A, 0, 0);
 }
-#pragma opt_propagation reset
 
 int muWifiWatchTask::mainStepAppear(muWifiWatchTask* task) {
     int no;
