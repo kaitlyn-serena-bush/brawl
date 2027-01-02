@@ -1302,7 +1302,7 @@ void muSelCharTask::removeCursor(MuObject* cursor) {
 }
 
 // The motions of the background, one line per group of kinds of the screen: not ready, ready.
-static const u8 sReadyBgMotions[4][2] = { { 0, 1 }, { 2, 3 }, { 4, 5 }, { 4, 5 } };
+extern const u8 sReadyBgMotions[4][2];
 
 void muSelCharTask::setReadyState(int state) {
     MuObject* object = m_objs[Obj_ReadyButton];
@@ -1341,6 +1341,8 @@ void muSelCharTask::dispCanceled() {
     obj->setFrameMatCol(15.0f);
     obj->m_modelAnim->m_anmObjMatClrRes->SetUpdateRate(0.0f);
 }
+
+const u8 sReadyBgMotions[4][2] = { { 0, 1 }, { 2, 3 }, { 4, 5 }, { 4, 5 } };
 
 void muSelCharTask::readyStateMain() {
     if (m_readyState == 1) {
