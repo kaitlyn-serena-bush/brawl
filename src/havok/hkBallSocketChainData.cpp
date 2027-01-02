@@ -223,6 +223,14 @@ static inline hkVelocityAccumulatorOffset hkMakeVelocityAccumulatorOffset(const 
     return result;
 }
 
+// HYPOTHESIS: the island's first accumulator, from the chain's first entity, through a function that returns it.
+static inline const hkVelocityAccumulator* hkChainBaseAccumulator(const hkConstraintQueryIn& in, const hkConstraintChainInstance* instance) {
+    return (const hkVelocityAccumulator*)hkAddByteOffsetConst(in.m_bodyA.m_value, -int(instance->m_entities[0]->m_solverData));
+}
+// HYPOTHESIS: the link query is a 16-byte aligned type (its size rounds up to 0x60 in the frame).
+struct hkChainLinkQueryIn : hkConstraintQueryIn {
+} __attribute__((aligned(16)));
+
 // hkBallSocketChainData::buildJacobian: one stabilized ball-socket row triple per link (the schemas they write are
 // dropped again), with the query rewritten for each pair of chained entities, then the chain solver's data over
 // all links.
@@ -230,7 +238,7 @@ void hkBallSocketChainData::buildJacobian(const hkConstraintQueryIn& in, hkConst
     hkBeginConstraints(in, out, in.unk44, 8);
     hkJacobianSchema* schemas = out.m_jacobianSchemas;
 
-    hkConstraintQueryIn linkIn __attribute__((aligned(16)));
+    hkChainLinkQueryIn linkIn;
     hkChainCopyQueryIn(linkIn, in);
     linkIn.unk40 = 0;
     linkIn.unk44 = 0;
@@ -238,7 +246,7 @@ void hkBallSocketChainData::buildJacobian(const hkConstraintQueryIn& in, hkConst
     hkInplaceArray<hkVelocityAccumulatorOffset, 32> accumulatorOffsets;
     hkJacobianElement* jacobians = out.m_jacobians;
     hkConstraintChainInstance* instance = (hkConstraintChainInstance*)in.unk40.m_value;
-    const hkVelocityAccumulator* accumulators = (const hkVelocityAccumulator*)hkAddByteOffsetConst(in.m_bodyA.m_value, -int(instance->m_entities[0]->m_solverData));
+    const hkVelocityAccumulator* accumulators = hkChainBaseAccumulator(in, instance);
 
     const hkArray<hkEntity*>& entities = instance->m_chainedEntities;
     int numConstraints = entities.getSize() - 1;
