@@ -2715,6 +2715,19 @@ extern "C" bool fn_800CCF30(muWifiInterfaceTask* self, int maxNodes, int mode, i
     }
     return true;
 }
+// HYPOTHESIS: the two default values of a selection rule (third and fourth byte) come from an inline that returns
+// a one-byte record.
+// BYTES: both records are kept in locals. The scheduler then sees a copy of each constant, loads 2 and 1 ahead of the
+// 0xFF of the parent AID, and that constant takes over r3 from the character-accept word (a plain 2 / 1 leaves it in r7).
+struct MuWifiRuleValue {
+    u8 m_value;
+};
+static inline MuWifiRuleValue muWifiMakeRuleValue(u8 value) {
+    MuWifiRuleValue result;
+    result.m_value = value;
+    return result;
+}
+
 extern "C" bool fn_800CD340(muWifiInterfaceTask* self) {
     muWifiInterfaceTask::Unk1000Rule* rule;
     Network* network = &g_Network;
@@ -2835,18 +2848,20 @@ extern "C" bool fn_800CD340(muWifiInterfaceTask* self) {
     self->unkFCF = 0;
     own->unk78_b4 = 0;
     own->unk7B_8 = self->unk6CData;
+    MuWifiRuleValue ruleDefault2 = muWifiMakeRuleValue(2);
+    MuWifiRuleValue ruleDefault3 = muWifiMakeRuleValue(1);
     own->unk64_b2 = 0;
     own->unk65_b1 = 0;
-    own->unk66 = 2;
-    own->unk67 = 1;
+    own->unk66 = ruleDefault2.m_value;
+    own->unk67 = ruleDefault3.m_value;
     own->unk7D_b2_6 = 0;
     own->unk7E_b1 = 0;
-    own->unk7F = 2;
-    own->unk80 = 1;
+    own->unk7F = ruleDefault2.m_value;
+    own->unk80 = ruleDefault3.m_value;
     self->unkFFCData[0] &= 3;
     self->unkFFD_b1 = 0;
-    self->unkFFE = 2;
-    self->unkFFF = 1;
+    self->unkFFE = ruleDefault2.m_value;
+    self->unkFFF = ruleDefault3.m_value;
     NtMatching* matching = lbl_805A0434;
     fn_8014BF68(matching, 0);
     matching->unk3430 = 0;
