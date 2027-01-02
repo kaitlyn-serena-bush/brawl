@@ -726,12 +726,30 @@ bool muWifiWatchTask::dropCoinMainOne(WatchNode* node) {
         }
     }
     bool falling = !(pos.m_y < bottom);
-    // MATCH-ONLY: the pool has the constants of a function that is not in the module any more at this place.
-    (void)1.8f;
-    (void)2.8f;
-    (void)3.8f;
-    (void)1.0;
     return falling;
+}
+
+static inline int calcPayOut(int bet, float rate) {
+    int payOut = bet * rate;
+    if (0.0f != static_cast<float>(fmod(bet * rate, 1.0))) {
+        payOut++;
+    }
+    return payOut;
+}
+
+// The pay-out of a bet: the rate depends on the number of players (only the inlined copies are left in the module).
+int getPayOutCoin(muWifiWatchTask* task, int bet) {
+    float rate;
+    if (task->unk434.unk0 == 0) {
+        switch (task->unk434.unk8) {
+        case 2: rate = 1.8f; break;
+        case 3: rate = 2.8f; break;
+        case 4: rate = 3.8f; break;
+        }
+    } else {
+        rate = 1.8f;
+    }
+    return calcPayOut(bet, rate);
 }
 
 void muWifiWatchTask::fn_15_1424(int num) {
@@ -1194,13 +1212,6 @@ void muWifiWatchTask::dispAllPlayerPanel(bool visible) {
     unk500 = visible;
 }
 
-static inline int calcPayOut(int bet, float rate) {
-    int payOut = bet * rate;
-    if (0.0f != static_cast<float>(fmod(bet * rate, 1.0))) {
-        payOut++;
-    }
-    return payOut;
-}
 
 void unkInline3(muWifiWatchTask* task) {
     // MATCH-ONLY: the one-element arrays only give the locals the registers of the original.
@@ -1422,17 +1433,7 @@ void muWifiWatchTask::initStepBet(muWifiWatchTask* task) {
     task->dispNumBetCoin(bet);
     task->m_obj4C[11]->setFrameVisible(bet);
     task->m_obj4C[11]->setFrameNode(bet);
-    float rate;
-    if (task->unk434.unk0 == 0) {
-        switch (task->unk434.unk8) {
-        case 2: rate = 1.8f; break;
-        case 3: rate = 2.8f; break;
-        case 4: rate = 3.8f; break;
-        }
-    } else {
-        rate = 1.8f;
-    }
-    task->dispNumPayOutCoin(calcPayOut(bet, rate));
+    task->dispNumPayOutCoin(getPayOutCoin(task, bet));
     task->unk528 = fn_800DA15C(2, task->unk524, task->m_group190[0], "pos05", 9, Heaps::MenuInstance, Heaps::MenuResource);
     task->unk528->setCounter(task->unk52C, 0);
     if (task->m_battle.m_unk0 != 0) {
@@ -1630,17 +1631,7 @@ int muWifiWatchTask::mainStepBet(muWifiWatchTask* task) {
             task->dispNumBetCoin(bet);
             task->m_obj4C[11]->setFrameVisible(bet);
             task->m_obj4C[11]->setFrameNode(bet);
-            float rate;
-            if (task->unk434.unk0 == 0) {
-                switch (task->unk434.unk8) {
-                case 2: rate = 1.8f; break;
-                case 3: rate = 2.8f; break;
-                case 4: rate = 3.8f; break;
-                }
-            } else {
-                rate = 1.8f;
-            }
-            int payOut = calcPayOut(bet, rate);
+            int payOut = getPayOutCoin(task, bet);
             task->dispNumPayOutCoin(payOut);
             task->fn_15_1424(task->unk50C - bet);
         }
