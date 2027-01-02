@@ -1020,8 +1020,6 @@ inline int colorFile(int kind, int col) {
     return m == 0x28 ? 0 : muMenu::getFighterColorFileNo(m, col);
 }
 
-// MATCH-ONLY: the callers do not inline it.
-#pragma auto_inline off
 void muWifiWatchTask::preLoadFightersByReplayDataProperty(Copy5C* match) {
     if (!m_downloaded) {
         muWifiWatchPlayerInfo* player = match->unkC;
@@ -1038,7 +1036,8 @@ void muWifiWatchTask::preLoadFightersByReplayDataProperty(Copy5C* match) {
                 } else {
                     c = 0;
                 }
-                scMemoryChange::requestPreloadCharacter(player->unk0, static_cast<u8>(kind), static_cast<u8>(c));
+                int id = player->unk0;
+                scMemoryChange::requestPreloadCharacter(id, static_cast<u8>(kind), static_cast<u8>(c));
             }
         }
     }
@@ -1081,8 +1080,6 @@ void muWifiWatchTask::updateNextReplayDataProperty() {
             qsort(unk490.unkC, count, sizeof(muWifiWatchPlayerInfo), playerInfoAreaSortCompare);
     }
 }
-
-#pragma auto_inline reset
 
 int muWifiWatchTask::playerTeamSortCompare(const muWifiWatchPlayerInfo* a, const muWifiWatchPlayerInfo* b) {
     return a->m_team - b->m_team;
@@ -1279,8 +1276,6 @@ void muWifiWatchTask::dispNumBetCoin(int num) {
     }
 }
 
-// MATCH-ONLY: the callers do not inline it.
-#pragma auto_inline off
 void muWifiWatchTask::dispNumPayOutCoin(int num) {
     int length1;
     int length2;
@@ -1294,16 +1289,16 @@ void muWifiWatchTask::dispNumPayOutCoin(int num) {
     int length = length1;
     int end;
     int value = num > 0 ? num : 0;
-    int size = sprintf(number, "%3d", value < 999 ? value : 999);
-    memcpy(text + length, number, size);
+    int shown = value < 999 ? value : 999;
+    int size = sprintf(number, "%3d", shown);
+    char* dst = text + length;
+    memcpy(dst, number, size);
     end = length + size;
     memcpy(text + end, data2, length2);
     end += length2;
     text[end] = '\0';
     unk24C->printData(7, text, end + 1);
 }
-
-#pragma auto_inline reset
 
 // MATCH-ONLY: the original keeps the copies of the pointers.
 #pragma opt_propagation off
