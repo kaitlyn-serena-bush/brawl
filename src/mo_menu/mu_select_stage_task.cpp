@@ -1217,16 +1217,7 @@ void muSelectStageTask::processDefaultWithScreen() {
         } else {
             pos = m_objs[Obj_EditLine + m_pointerJump.m_index]->getGlobalPosition();
         }
-        {
-            const Vec2f& cursorPos = Vec2f(pos.m_x, pos.m_y);
-            MuObject* cursor = m_objs[Obj_Pointer];
-            // MATCH-ONLY: a temporary, so that it lies below the pairs.
-            Vec3f* trans = &Vec3f();
-            *trans = cursor->m_trans;
-            trans->m_x = cursorPos.m_x;
-            trans->m_y = cursorPos.m_y;
-            cursor->setTrans(trans);
-        }
+        setPointerPos(Vec2f(pos.m_x, pos.m_y));
         m_pointerJump.m_isRequested = 0;
     }
     if (isOnline()) {
@@ -1456,8 +1447,7 @@ void muSelectStageTask::onlineProc() {
         msgId = -1;
         if (m_joinState == 0) {
             switch (fn_800CCA9C(wifi, &error, &errorCode)) {
-            // MATCH-ONLY: the empty case gives the original's compare tree.
-            case 1:
+            case 1: // still waiting: nothing to do yet
                 break;
             case 2:
                 m_joinState = 1;
@@ -1974,58 +1964,14 @@ int muSelectStageTask::buttonProc() {
                         m_pointerJump.m_index = m_pointedThumb;
                     }
                     playSE(0x13);
-                    if (m_mode != Mode_MyMusic) {
-                        // MATCH-ONLY: startRumble written out; expanded from the helper, the player and the index swap registers.
-                        int i;
-                        gmPlayerInitData* player = g_GameGlobal->m_selCharData->m_playersInitData;
-                        for (i = 0; i < 4; i++, player++) {
-                            if (player->m_state == 0 && (u8)player->m_controllerNo - 1 == padNo) {
-                                break;
-                            }
-                        }
-                        if (i < 4) {
-                            int name = player->m_nameIndex;
-                            if (name == 0x78) {
-                                name = -1;
-                            }
-                            muMenu::startRumbleController(padNo, 10, name);
-                        }
-                    }
-                    {
-                        gfPadStatus status;
-                        g_gfPadSystem->getSysPadStatus(padNo, &status);
-                        m_altButton = getAltButton(&status);
-                    }
-                    m_padNo = padNo;
+                    setDecisionPad(padNo);
                     result = 1;
                 }
             } else if (m_pointedEdit >= 0) {
                 m_selStage = m_pointedEdit;
                 m_selKind = Sel_CustomStage;
                 playSE(0x13);
-                if (m_mode != Mode_MyMusic) {
-                    // MATCH-ONLY: as above.
-                    int i;
-                    gmPlayerInitData* player = g_GameGlobal->m_selCharData->m_playersInitData;
-                    for (i = 0; i < 4; i++, player++) {
-                        if (player->m_state == 0 && (u8)player->m_controllerNo - 1 == padNo) {
-                            break;
-                        }
-                    }
-                    if (i < 4) {
-                        int name = player->m_nameIndex;
-                        if (name == 0x78) {
-                            name = -1;
-                        }
-                        muMenu::startRumbleController(padNo, 10, name);
-                    }
-                }
-                {
-                    gfPadStatus status;
-                    g_gfPadSystem->getSysPadStatus(padNo, &status);
-                    m_altButton = getAltButton(&status);
-                }
-                m_padNo = padNo;
+                setDecisionPad(padNo);
                 result = 1;
             }
             if (result != 1) {
