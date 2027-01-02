@@ -1700,6 +1700,8 @@ void muSelectStageTask::randomProc() {
 }
 
 void muSelectStageTask::editLoadingProc() {
+    // Not read, but the original has this third copy of the team table in .rodata here (after selectingProc's pool).
+    static const u8 s_teamColors[] = {0, 1, 3};
     m_loadWait--;
     muSelectStageEditRequest::State state = s_fileTask->m_edit.m_state;
     if (state != muSelectStageEditRequest::State_None) {
