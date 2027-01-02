@@ -718,9 +718,58 @@ static inline muAdvSaveDialogState getSaveDialogState(muAdvGameOverTask* task) {
     return state;
 }
 
-// BYTES: read through a const view, so that getSelection() uses the same load.
-static inline bool canContinue(const muAdvGameOverTask* task) {
-    return task->unk1B0;
+// What the save dialog holds in unk1AC and in unk1B4.
+enum muAdvSaveDialogStep {
+    muAdvSaveDialogStep_Open,
+    muAdvSaveDialogStep_Done
+};
+enum muAdvSaveDialogEntry {
+    muAdvSaveDialogEntry_Save,
+    muAdvSaveDialogEntry_NoSave
+};
+
+// BYTES: the step that shows the list of the rewards gets the entry in a struct (as the flag above) and reads the two
+// states of the dialog into enum locals. A struct temporary is given its register before the loads and an enum local
+// after them; with getSelection() the entry (r0 in the original) and the two states (r3) swap their registers there.
+// The other steps and getSelection() itself need the plain form.
+struct muAdvGameOverSelection {
+    s32 m_entry;
+};
+
+// The same entry as getSelection().
+static inline muAdvGameOverSelection getSelectionEntry(const muAdvGameOverTask* task) {
+    muAdvGameOverSelection selection;
+    selection.m_entry = task->unk234[task->unk22C];
+    if (selection.m_entry == 1) {
+        if (!task->unk1B0) {
+            selection.m_entry = 5;
+        } else {
+            muAdvSaveDialogTask* dialog = task->unk2BC.get();
+            if (dialog != NULL) {
+                muAdvSaveDialogStep step = static_cast<muAdvSaveDialogStep>(dialog->unk1AC);
+                if (step == muAdvSaveDialogStep_Done) {
+                    selection.m_entry = 5;
+                    muAdvSaveDialogEntry entry = static_cast<muAdvSaveDialogEntry>(dialog->unk1B4);
+                    if (entry == muAdvSaveDialogEntry_Save) {
+                        selection.m_entry = 4;
+                    }
+                }
+            }
+        }
+    }
+    return selection;
+}
+
+// The list of the rewards is shown when the game can go on, an entry other than the first one was taken and there is
+// something to show.
+static inline void showRewardList(const muAdvGameOverTask* task) {
+    if (task->unk1B0) {
+        if (getSelectionEntry(task).m_entry != 0) {
+            if (task->unk220->count() + task->unk224->count() + task->unk228->count() != 0) {
+                task->unk260->show();
+            }
+        }
+    }
 }
 
 void muAdvGameOverTask::update() {
@@ -790,11 +839,7 @@ void muAdvGameOverTask::controllProc() {
         if (!unk260->isLoadFinish()) {
             break;
         }
-        if (canContinue(this) && getSelection() != 0) {
-            if (unk220->count() + unk224->count() + unk228->count() != 0) {
-                unk260->show();
-            }
-        }
+        showRewardList(this);
         unk3D8 = 0x1ED;
         break;
     case 0x1ED:
