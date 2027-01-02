@@ -664,8 +664,12 @@ static inline void nameUTF8(GameGlobal* global, int index, char* dst) {
     }
 }
 
+// BYTES: the word is read into a local and written back (not `&=`), and the caller keeps the array pointer in a local:
+// with both, the pointers of the unrolled loop in setSaveData take the volatile registers, as in the original.
 static inline void gmResetBit(u32* bits, int bit) {
-    bits[bit / 32] &= ~(1 << (bit % 32));
+    int index = bit / 32;
+    u32 value = bits[index];
+    bits[index] = value & ~(1 << (bit % 32));
 }
 
 // HYPOTHESIS: every hidden fighter has three bits; this is the number of its first one.
@@ -1286,7 +1290,8 @@ void GameGlobal::setSaveData(const void* data) {
 
     // the "has been seen" bit of every hidden fighter starts clear
     for (int i = 0; i < 14; i++) {
-        gmResetBit(g_GameGlobal->getCharaAppFlag(), getCharaSeenBit(i));
+        u32* flags = g_GameGlobal->getCharaAppFlag();
+        gmResetBit(flags, getCharaSeenBit(i));
     }
 }
 
