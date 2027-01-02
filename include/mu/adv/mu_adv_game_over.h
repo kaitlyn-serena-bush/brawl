@@ -94,6 +94,7 @@ struct muAdvGameOverTask : public utility::StandardMenu {
     gfArchive* unk3F0;                  // 0x3F0 the pack of the menu
     scResourceLoader* unk3F4;           // 0x3F4 reads the pack of the menu
 
+    muAdvGameOverTask(const muAdvGameOverTaskParam* param);
     virtual ~muAdvGameOverTask();
     virtual bool preLoad();
     virtual void loadResource();
