@@ -183,7 +183,8 @@ void muAdvGameOverTask::loadResource() {
     char path[24];
     unk3F0 = new (Heaps::MenuInstance) gfArchive;
     unk3F4 = new (Heaps::MenuInstance) scResourceLoader;
-    fn_1_3C68(unk3F4, Heaps::MenuInstance, "menu2/sc_adv_gameover.pac", unk3F0, 0x7D000);
+    const int archiveSize = 0x7D000;
+    fn_1_3C68(unk3F4, Heaps::MenuInstance, "menu2/sc_adv_gameover.pac", unk3F0, archiveSize);
     for (int i = 0; i < 3U; i++) {
         if (i < unk1C4) {
             tyFigListData* data = unk27C->getFigDataId(unk1B8[i]);
@@ -598,34 +599,37 @@ void muAdvGameOverTask::initRewardList() {
     }
 }
 
-static inline void playPitched(float volume) {
+static inline void playPitched(float volume, float pitch) {
     s32 handle = g_sndSystem->playSE(static_cast<SndID>(0x228F), -1, 0, 0, -1);
     if (handle >= 0) {
         g_sndSystem->setVol(handle, volume, 0);
-        g_sndSystem->setPitch(handle, 0.9f);
+        g_sndSystem->setPitch(handle, pitch);
     }
 }
 
 // Plays the sounds of the figures of the fighters that fall to the ground and hit it twice.
 void muAdvGameOverTask::updateDropFigure() {
+    const float pitch = 0.9f;
+    const float firstHitVolume = 0.75f;
+    const float secondHitVolume = 0.65f;
     int frame = getSceneFrame(this);
     if (frame == 0x8A) {
-        playPitched(0.75f);
+        playPitched(firstHitVolume, pitch);
     } else if (frame == 0x9E) {
-        playPitched(0.65f);
+        playPitched(secondHitVolume, pitch);
     }
     if (unk1C4 >= 1) {
         if (frame == 0x96) {
-            playPitched(0.75f);
+            playPitched(firstHitVolume, pitch);
         } else if (frame == 0xA9) {
-            playPitched(0.65f);
+            playPitched(secondHitVolume, pitch);
         }
     }
     if (unk1C4 >= 2) {
         if (frame == 0xA0) {
-            playPitched(0.75f);
+            playPitched(firstHitVolume, pitch);
         } else if (frame == 0xB5) {
-            playPitched(0.65f);
+            playPitched(secondHitVolume, pitch);
         }
     }
 }
@@ -729,14 +733,16 @@ static inline nw4r::g3d::ScnMdl* getScnMdl(MuObject* object) {
 }
 
 void muAdvGameOverTask::mainStepDataSetInit() {
-    static const muAdvGameOverModel models[4] = {
+    const float figureScale = 0.1f;
+    const int modelCount = 4;
+    static const muAdvGameOverModel models[modelCount] = {
         { "MenAdvOver0000_TopN", 0, 0, 8 },
         { "MenAdvOver0010_TopN", 1, 11, 9 },
         { "MenAdvOver0011_TopN", 11, 21, 9 },
         { "MenAdvOver0012_TopN", 21, 31, 9 },
     };
     MEMAllocator* allocator = gfHeapManager::getMEMAllocator(Heaps::MenuInstance);
-    createObjects(models, 4, &unk248);
+    createObjects(models, modelCount, &unk248);
     unk284 = nw4r::g3d::ScnMdlExpand::Construct(allocator, NULL, 30, unk35C[0]->m_sceneModel);
     g_gfSceneRoot->add(gfSceneRoot::Layer_Info, (nw4r::g3d::ScnMdl*)unk284);
 
@@ -776,7 +782,7 @@ void muAdvGameOverTask::mainStepDataSetInit() {
         nw4r::g3d::ResFile::Init(&resFile);
         resFile.Bind(resFile);
         nw4r::g3d::ResTex tex = resFile.GetResTex(name);
-        Vec3f scale(0.1f * tex.ref().m_width, 0.1f * tex.ref().m_height, 1.0f);
+        Vec3f scale(figureScale * tex.ref().m_width, figureScale * tex.ref().m_height, 1.0f);
         unk35C[i + 21]->setObjScale(&scale);
         figure = unk35C[i + 21];
         figure->changeMaterialTex(figure->m_resMdl.GetResMat(material).ref().m_id, name, &resFile);
