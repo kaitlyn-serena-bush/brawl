@@ -1458,6 +1458,25 @@ static inline int unkInline24() {
     return neutral;
 }
 
+static void hideBetCoin(muWifiWatchTask* task) {
+    nw4r::g3d::ScnMdlExpand* group = task->m_group190[1];
+    nw4r::g3d::ScnMdlExpand* coin = task->m_group190[2];
+    group->Remove(task->m_obj4C[11]->m_sceneModel);
+    group->Remove(coin);
+}
+
+static void setBetCoinPos(muWifiWatchTask* task, int cursor) {
+    nw4r::g3d::ScnMdlExpand* group = task->m_group190[1];
+    nw4r::g3d::ScnMdlExpand* coin = task->m_group190[2];
+    MuObject* obj = task->m_obj4C[11];
+    group->Remove(obj->m_sceneModel);
+    group->Remove(coin);
+    char name[8];
+    sprintf(name, "pos%02d", cursor);
+    group->PushBack(obj->m_sceneModel, name);
+    group->PushBack(coin, name);
+}
+
 int muWifiWatchTask::mainStepBet(muWifiWatchTask* task) {
     static int lbl_15_bss_18;
     gfPadStatus pad;
@@ -1680,27 +1699,10 @@ int muWifiWatchTask::mainStepBet(muWifiWatchTask* task) {
         task->m_obj4C[10]->setFrameTex(frame);
         int num;
         if (cursor != 0) {
-            // MATCH-ONLY: the array and the comma expressions only give the registers of the original.
-            nw4r::g3d::ScnMdlExpand* group[1];
-            MuObject* obj[1];
-            nw4r::g3d::ScnMdlExpand* coin;
-            group[0] = task->m_group190[1];
-            obj[0] = (0, task->m_obj4C[11]);
-            coin = (0, task->m_group190[2]);
-            group[0]->Remove(obj[0]->m_sceneModel);
-            group[0]->Remove(coin);
-            char name[8];
-            sprintf(name, "pos%02d", cursor);
-            group[0]->PushBack(obj[0]->m_sceneModel, name);
-            group[0]->PushBack(coin, name);
+            setBetCoinPos(task, cursor);
             num = task->unk50C - (task->unk514 == 0 ? 0 : task->unk520);
         } else {
-            nw4r::g3d::ScnMdlExpand* coin;
-            nw4r::g3d::ScnMdlExpand* group;
-            coin = (0, task->m_group190[2]);
-            group = task->m_group190[1];
-            group->Remove(task->m_obj4C[11]->m_sceneModel);
-            group->Remove(coin);
+            hideBetCoin(task);
             num = task->unk50C;
         }
         task->fn_15_1424(num);
@@ -2029,9 +2031,6 @@ void muWifiWatchTask::initStepNextBattle(muWifiWatchTask* task) {
 }
 
 int muWifiWatchTask::mainStepNextBattle(muWifiWatchTask* task) {
-    // MATCH-ONLY: the one-element arrays only give the locals the registers of the original.
-    nw4r::g3d::ScnMdlExpand* coin[1];
-    nw4r::g3d::ScnMdlExpand* group;
     int ret;
     if (--task->m_unkD54 < 0) {
         unkInline4(task, 0);
@@ -2048,14 +2047,10 @@ int muWifiWatchTask::mainStepNextBattle(muWifiWatchTask* task) {
             ret = 9;
             break;
         }
-        int i[1];
-        for (i[0] = 0; i[0] < 4; i[0]++) {
-            unkInline6(task, i[0], false);
+        for (int i = 0; i < 4; i++) {
+            unkInline6(task, i, false);
         }
-        group = task->m_group190[1];
-        coin[0] = task->m_group190[2];
-        group->Remove(task->m_obj4C[11]->m_sceneModel);
-        group->Remove(coin[0]);
+        hideBetCoin(task);
     } else {
         if (task->m_unkD54 == 4) {
             g_sndSystem->playSE(static_cast<SndID>(0x1EFD), -1, 0, 0, -1);
