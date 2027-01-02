@@ -30,8 +30,18 @@ class scResourceLoader;
 class tyFigListDataManager;
 class tySealListDataManager;
 
-// The dialog that asks if the game is saved before it is left (class name from the RTTI). Its functions are still the fn_33_
-// ones of mu_adv_game_over.cpp, so only the layout is here. HYPOTHESIS: the meaning of the fields.
+// What the dialog is made from (its create copies it).
+struct muAdvSaveDialogParam {
+    s32 m_padNo;                            // 0x00
+    void* m_cameraRes;                      // 0x04
+    void* m_resFile;                        // 0x08
+    void* m_msgData;                        // 0x0C
+    s32 m_msgs[3];                          // 0x10
+    u8 m_unk1C;                             // 0x1C
+};
+
+// The dialog that asks if the game is saved before it is left (class name from the RTTI). Everything of it is inline:
+// its functions and vtable come after __sinit in the module. HYPOTHESIS: the meaning of the fields.
 class muAdvSaveDialogTask : public utility::StandardMenu {
 public:
     s32 unk1AC;                         // 0x1AC the dialog is done
@@ -45,7 +55,17 @@ public:
     muAutoPtr<MuMsg> unk1D4;            // 0x1D4 the texts of the window
     s32 unk1D8;                         // 0x1D8 the state (a source line of the original)
 
-    virtual ~muAdvSaveDialogTask();
+    // BYTES: the original calls create, the constructor and controllProc out of line (weak copies after __sinit).
+    inline static muAdvSaveDialogTask* create(const muAdvSaveDialogParam* param) __attribute__((never_inline));
+    inline muAdvSaveDialogTask(const muAdvSaveDialogParam* param) __attribute__((never_inline));
+    inline virtual ~muAdvSaveDialogTask();
+    virtual bool preLoad() { return true; }
+    virtual void loadResource() { }
+    virtual bool checkLoadFinish() const { return true; }
+    inline virtual void createModel();
+    virtual void update() { controllProc(); }
+    inline void controllProc() __attribute__((never_inline));
+    int getCursor() const { return unk1B4; }
 };
 static_assert(sizeof(muAdvSaveDialogTask) == 0x1DC, "Class is wrong size!");
 

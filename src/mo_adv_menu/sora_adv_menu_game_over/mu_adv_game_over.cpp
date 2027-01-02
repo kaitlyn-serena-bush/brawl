@@ -231,16 +231,6 @@ struct muAdvGameOverWords {
     s32 m_words[N];
 };
 
-// What the dialog is made from (fn_33_2AE0 copies it).
-struct muAdvSaveDialogParam {
-    s32 m_padNo;                            // 0x00
-    void* m_cameraRes;                      // 0x04
-    void* m_resFile;                        // 0x08
-    void* m_msgData;                        // 0x0C
-    s32 m_msgs[3];                          // 0x10
-    u8 m_unk1C;                             // 0x1C
-};
-extern "C" muAdvSaveDialogTask* fn_33_2AE0(const muAdvSaveDialogParam* param);
 
 // A name that is put together from a text and numbers; each step works on a copy (as in mu_vc_trial.cpp).
 template <int N>
@@ -359,7 +349,7 @@ static inline void openSaveDialog(muAdvGameOverTask* task, int msg) {
     param.m_resFile = task->unk24C.ptr();
     param.m_msgData = task->unk250;
     param.m_msgs[0] = msg;
-    task->unk2BC.reset(fn_33_2AE0(&param));
+    task->unk2BC.reset(muAdvSaveDialogTask::create(&param));
 }
 
 // BYTES: the flag is returned in a struct; as a plain bool it gets another register.
@@ -819,23 +809,8 @@ struct muAdvGameOverStatic {
 static muAdvGameOverStatic sStaticA(0xFF, 0);
 static muAdvGameOverStatic sStaticB(0xFF, 1);
 
-// TODO: clean up, give variables real names
-namespace jj_2AE0 {
-extern "C" void* __nw__FUlQ25Heaps8HeapType(unsigned long, int);
-extern "C" void* fn_33_2B24(void* obj, const void* self);
-
-extern "C" void fn_33_2AE0(void* self) {
-    void* p = __nw__FUlQ25Heaps8HeapType(0x1dc, 0x2a);
-    if (p) {
-        fn_33_2B24(p, self);
-    }
-}
-}
-
-extern "C" {
-extern u8 lbl_33_data_3E8[]; // "muAdvSave"
-extern u8 lbl_33_data_420[]; // the vtable of muAdvSaveDialogTask
-void __ct__Q27utility12StandardMenuFPCciQ25Heaps8HeapType(void* self, const char* name, int pads, int heap);
+inline muAdvSaveDialogTask* muAdvSaveDialogTask::create(const muAdvSaveDialogParam* param) {
+    return new (Heaps::MenuInstance) muAdvSaveDialogTask(param);
 }
 
 // Gives a resource holder a file that belongs to somebody else.
@@ -852,71 +827,16 @@ static inline void copyWords(s32* dst, const s32* src, int count) {
     }
 }
 
-// The constructor of muAdvSaveDialogTask (still a plain function: its vtable has no name here).
-extern "C" void* fn_33_2B24(muAdvSaveDialogTask* self, const muAdvSaveDialogParam* param) {
-    __ct__Q27utility12StandardMenuFPCciQ25Heaps8HeapType(self, (const char*)lbl_33_data_3E8, (u8)param->m_padNo, 0x2B);
-    *(u8**)((u8*)self + 0x3C) = lbl_33_data_420;
-    self->unk1AC = 0;
-    self->unk1B0 = (u8)param->m_padNo;
-    self->unk1B4 = 1;
-    self->unk1C4 = param->m_unk1C;
-    self->unk1C8 = nw4r::g3d::ResFile(param->m_resFile);
-    self->unk1CC = param->m_msgData;
-    *(void**)&self->unk1D0 = NULL;
-    *(void**)&self->unk1D4 = NULL;
-    self->unk1D8 = 0;
-    setResFile(self->m_cameraRes, nw4r::g3d::ResFile(param->m_cameraRes));
-    self->m_unk42_7 = 0;
-    copyWords(self->unk1B8, param->m_msgs, 3);
-    return self;
+inline muAdvSaveDialogTask::muAdvSaveDialogTask(const muAdvSaveDialogParam* param)
+    : StandardMenu("muAdvSave", (u8)param->m_padNo, Heaps::MenuResource), unk1AC(0), unk1B0((u8)param->m_padNo), unk1B4(1),
+      unk1C4(param->m_unk1C), unk1C8(param->m_resFile), unk1CC(param->m_msgData), unk1D8(0) {
+    setResFile(m_cameraRes, nw4r::g3d::ResFile(param->m_cameraRes));
+    m_unk42_7 = 0;
+    copyWords(unk1B8, param->m_msgs, 3);
 }
 
-// TODO: clean up, give variables real names
-namespace jj_2C08 {
-typedef unsigned char u8;
-
-class Obj {
-    char pad[0x5C];
-public:
-    virtual void m(int);
-};
-
-extern "C" {
-extern u8 lbl_33_data_420[];
-void detachMuObject__5MuMsgFP8MuObject(void*, void*);
-void __dt__5MuMsgFv(void*, int);
-void __dt__Q27utility12StandardTaskFv(void*, int);
-void __dl__FPv(void*);
-
-void* fn_33_2C08(u8* object, int deleting)
-{
-    if (object) {
-        *reinterpret_cast<void**>(object + 0x3C) = lbl_33_data_420;
-        detachMuObject__5MuMsgFP8MuObject(*reinterpret_cast<void**>(object + 0x1D4), *reinterpret_cast<void**>(object + 0x1D0));
-        if (object + 0x1D4) {
-            __dt__5MuMsgFv(*reinterpret_cast<void**>(object + 0x1D4), 1);
-        }
-        if (object + 0x1D0) {
-            Obj* t = *reinterpret_cast<Obj**>(object + 0x1D0);
-            if (t) {
-                t->m(1);
-            }
-        }
-        if (object) {
-            __dt__Q27utility12StandardTaskFv(object, 0);
-        }
-        if (deleting > 0) {
-            __dl__FPv(object);
-        }
-    }
-    return object;
-}
-}
-}
-
-// TODO: clean up, give variables real names
-namespace jj_2CC0 {
-extern "C" void fn_33_2CC0(void) {}
+inline muAdvSaveDialogTask::~muAdvSaveDialogTask() {
+    unk1D4->detachMuObject(unk1D0.get());
 }
 
 extern muAdvGameOverWords<3> lbl_33_data_408;   // { 0, 1, 2 }
@@ -941,7 +861,8 @@ static inline void printLines(muAdvSaveDialogTask* self) {
     }
 }
 
-extern "C" void fn_33_2CC4(muAdvSaveDialogTask* self) {
+inline void muAdvSaveDialogTask::createModel() {
+    muAdvSaveDialogTask* self = this;
     const char* modelName = "MenAdvCmn0000_TopN";
     if (self->unk1C8.GetResMdl(modelName).ptr() == NULL) {
         return;
@@ -964,111 +885,53 @@ extern "C" void fn_33_2CC4(muAdvSaveDialogTask* self) {
     printLines(self);
 }
 
-// TODO: clean up, give variables real names
-namespace jj_31CC {
-extern "C" void fn_33_31D0(void);
-
-extern "C" void fn_33_31CC(void) {
-    fn_33_31D0();
-}
-}
-
-// TODO: clean up, give variables real names
-namespace jj_31D0 {
-
-extern "C" {
-int isNodeAnimFinished__8MuObjectFv(void*);
-void DetachFromParent__Q34nw4r3g3d6G3dObjFv(void*);
-extern char lbl_33_data_3E0[];
-extern char lbl_33_data_3E4[];
-}
-
-struct Name { char s[65]; };
-struct Self {
-    char pad0[0x110];
-    int input;
-    char pad114[0x1ac-0x114];
-    int done;
-    int pad;
-    int selection;
-    char pad1b8[0x1d0-0x1b8];
-    MuObject* obj;
-    char pad1d4[4];
-    int state;
-};
-
-extern "C" void fn_33_31D0(Self* self) {
-    switch (self->state) {
+inline void muAdvSaveDialogTask::controllProc() {
+    switch (unk1D8) {
     case 0:
-        self->state = 0xc9;
-    case 0xc9:
-        if (isNodeAnimFinished__8MuObjectFv(self->obj)) self->state = 0xcf;
+        unk1D8 = 0xC9;
+    case 0xC9:
+        if (unk1D0->isNodeAnimFinished()) {
+            unk1D8 = 0xCF;
+        }
         break;
-    case 0xcf:
-        self->state = 0xd0;
+    case 0xCF:
+        unk1D8 = 0xD0;
         break;
-    case 0xd0: {
-        int input = self->input;
-        int selection = self->selection;
-        if ((input & 1) && selection != 0) selection = 0;
-        if ((input & 2) && selection < 1) selection = 1;
-        if (selection != *(int*)((char*)self + 0x1b4)) {
-            g_sndSystem->playSE((SndID)0, -1, 0, 0, -1);
-            self->obj->setFrameMatCol((float)(int)(selection != 0));
-            self->selection = selection;
+    case 0xD0: {
+        int input = m_controller.m_trigger;
+        int cursor = getCursor();
+        if ((input & 1) && cursor != 0) {
+            cursor = 0;
+        }
+        if ((input & 2) && cursor < 1) {
+            cursor = 1;
+        }
+        if (cursor != unk1B4) {
+            g_sndSystem->playSE(static_cast<SndID>(0), -1, 0, 0, -1);
+            setCursor(this, cursor);
         }
         gfPadStatus status;
-        g_gfPadSystem->getSysPadStatus(self->pad, &status);
+        g_gfPadSystem->getSysPadStatus(unk1B0, &status);
         if (status.m_buttonsPressedThisFrame.bits & 0x100) {
-            g_sndSystem->playSE((SndID)1, -1, 0, 0, -1);
+            g_sndSystem->playSE(static_cast<SndID>(1), -1, 0, 0, -1);
         } else if (status.m_buttonsPressedThisFrame.bits & 0x200) {
-            self->selection = 1;
-            g_sndSystem->playSE((SndID)1, -1, 0, 0, -1);
+            unk1B4 = 1;
+            g_sndSystem->playSE(static_cast<SndID>(1), -1, 0, 0, -1);
         } else {
             return;
         }
-        MuObject* obj = self->obj;
-        char* mdl = *(char**)((char*)obj + 8);
-        int off = *(int*)(mdl + 0x3c);
-        const char* src = off ? mdl + off : 0;
-        Name n1;
-        Name n2;
-        Name n3;
-        Name n4;
-        n1.s[0] = 0;
-        strcat(n1.s, src);
-        n2 = n1;
-        strcat(n2.s, lbl_33_data_3E4);
-        n3 = n2;
-        sprintf(n3.s + strlen(n3.s), lbl_33_data_3E0, 1);
-        n4 = n3;
-        obj->changeNodeAnimNIf(n4.s);
-        self->state = 0x102;
+        setNodeAnim(unk1D0.get(), 1);
+        unk1D8 = 0x102;
         break;
     }
     case 0x102:
-        if (isNodeAnimFinished__8MuObjectFv(self->obj)) {
-            self->done = 1;
-            DetachFromParent__Q34nw4r3g3d6G3dObjFv(self->obj->m_sceneModel);
-            self->state = 0x10b;
+        if (unk1D0->isNodeAnimFinished()) {
+            unk1AC = 1;
+            unk1D0->m_sceneModel->DetachFromParent();
+            unk1D8 = 0x10B;
         }
         break;
-    case 0x10b:
+    case 0x10B:
         break;
     }
-}
-}
-
-// TODO: clean up, give variables real names
-namespace jj_34B8 {
-extern "C" s32 checkLoadFinish__13muVCTrialTaskCFv(void) {
-    return 0x1;
-}
-}
-
-// TODO: clean up, give variables real names
-namespace jj_34C0 {
-extern "C" s32 fn_33_34C0(void) {
-    return 0x1;
-}
 }
